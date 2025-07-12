@@ -1,0 +1,42 @@
+.page-wrapper {
+    min-width: 100%;
+
+    .site-header__fixable {
+        min-width: 100%;
+    }
+
+    .site-header__inner__container {
+        min-width: 100%;
+    }
+
+    h1.page-title {
+        font-size: 36px;
+        margin: 0 0 30px;
+        position: relative;
+    }
+}
+ul.tabs.tabs--primary {
+    position: fixed;
+    bottom: 0;
+    right: 0px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.flag-apply {
+    padding: 20px 25px;
+    background-color: #005c81;
+    text-align: center;
+    font-weight: 700;
+
+    a {
+        color: #ffffff;
+    }
+}
+
+.main-content {
+    &__container {
+        min-width: 100%;
+    }
+}

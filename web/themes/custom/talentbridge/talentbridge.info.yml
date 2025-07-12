@@ -1,0 +1,19 @@
+name: 'Talent Bridge'
+type: theme
+description: 'A custom theme for the Job Portal application.'
+core_version_requirement: ^9 || ^10
+package: Custom
+base theme: olivero
+
+regions:
+  header: 'Header'
+  primary_menu: 'Primary menu'
+  secondary_menu: 'Secondary menu'
+  highlighted: 'Highlighted'
+  breadcrumb: 'Breadcrumb'
+  content: 'Content'
+  footer: 'Footer'
+  disable: 'Disable'
+
+libraries:
+  - talentbridge/global-styling

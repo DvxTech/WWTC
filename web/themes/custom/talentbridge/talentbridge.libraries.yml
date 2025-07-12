@@ -1,0 +1,11 @@
+global-styling:
+  version: 1.x
+  css:
+    theme:
+      css/style.css: {}
+      dist/css/styles.min.css: {}
+  js:
+    dist/js/jquery.min.js: {}
+  dependencies:    
+    - core/jquery
+    - core/drupal.dialog.ajax

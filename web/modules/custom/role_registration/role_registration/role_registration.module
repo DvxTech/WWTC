@@ -1,0 +1,85 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\User;
+use Drupal\group\Entity\Group;
+use Drupal\group\Entity\GroupContent;
+
+/**
+ * Alter user register form: show fields based on custom registration path.
+ */
+function role_registration_form_user_register_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  $current_path = \Drupal::service('path.current')->getPath();
+
+  $form['#attached']['library'][] = 'role_registration/gin_form_style';
+  // For Candidate Registration
+  if (strpos($current_path, '/register/candidate') === 0) {
+    $form['#title'] = t('Register as Candidate');
+
+    // Assign role
+    $form['account']['roles'] = [
+      '#type' => 'value',
+      '#value' => ['candidate'],
+    ];
+
+    // Show only relevant fields
+    $allowed_fields = ['field_full_name', 'field_phone_number', 'field_resume'];
+
+    foreach ($form as $key => $element) {
+      if (strpos($key, 'field_') === 0 && !in_array($key, $allowed_fields)) {
+        $form[$key]['#access'] = FALSE;
+      }
+    }
+  }
+
+  // For Company HR Registration
+  if (strpos($current_path, '/register/company') === 0) {
+    $form['#title'] = t('Register Your Business');
+
+    // Assign role
+    $form['account']['roles'] = [
+      '#type' => 'value',
+      '#value' => ['company_admin'],
+    ];
+
+    // Show only relevant fields
+    $allowed_fields = ['field_full_name', 'field_phone_number', 'field_company_name'];
+
+    foreach ($form as $key => $element) {
+      if (strpos($key, 'field_') === 0 && !in_array($key, $allowed_fields)) {
+        $form[$key]['#access'] = FALSE;
+      }
+    }
+
+     // Add submit handler to create group after user registration
+    $form['actions']['submit']['#submit'][] = 'role_registration_register_company_admin_submit';
+  }
+}
+
+/**
+ * Custom submit handler to create group after company_admin user registration.
+ */
+function role_registration_register_company_admin_submit(array &$form, FormStateInterface $form_state) {
+  /** @var \Drupal\user\Entity\User $user */
+  $user = $form_state->getFormObject()->getEntity();
+
+  // Confirm user is company_admin and company name field exists
+  if ($user->hasRole('company_admin') && !$user->get('field_company_name')->isEmpty()) {
+    $company_name = $user->get('field_company_name')->value;
+
+    // Create Group of type 'company'
+    $group = Group::create([
+      'type' => 'company',
+      'label' => $company_name,
+      'uid' => $user->id(),
+    ]);
+    $group->save();
+
+    \Drupal::entityTypeManager()
+  ->getStorage('group_role')
+  ->load('company-comany_admin');
+
+    // Add user as group member with 'company_admin' group role
+    $group->addMember($user, ['group_roles' => ['company-comany_admin']]);
+  }
+}
