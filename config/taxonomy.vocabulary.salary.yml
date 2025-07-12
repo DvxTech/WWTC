@@ -1,0 +1,9 @@
+uuid: 30dd8bb5-20a8-4e04-b7f6-a2b1a6b27c20
+langcode: en
+status: true
+dependencies: {  }
+name: Salary
+vid: salary
+description: null
+weight: 0
+new_revision: false

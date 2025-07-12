@@ -1,0 +1,22 @@
+uuid: db3b4873-19fe-44b8-a926-3c9f8e49bb94
+langcode: en
+status: false
+dependencies:
+  module:
+    - help
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: VfPFqqxfkomud5CO8DUijw85QIl9GIxh_nIxLOYESxg
+id: talentbridge_help
+theme: talentbridge
+region: disable
+weight: -6
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

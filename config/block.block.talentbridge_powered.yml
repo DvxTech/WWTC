@@ -1,0 +1,22 @@
+uuid: 7bf0ead0-7fa6-4ffb-a3b1-d27c80d046ca
+langcode: en
+status: false
+dependencies:
+  module:
+    - system
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: eYL19CLDyinGTWYQfBD1DswWzglEotE_kHnHx3AxTXM
+id: talentbridge_powered
+theme: talentbridge
+region: disable
+weight: -5
+provider: null
+plugin: system_powered_by_block
+settings:
+  id: system_powered_by_block
+  label: 'Powered by Drupal'
+  label_display: '0'
+  provider: system
+visibility: {  }

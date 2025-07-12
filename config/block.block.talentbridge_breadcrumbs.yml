@@ -1,0 +1,22 @@
+uuid: 8fb443d4-8a07-4308-a92b-61eae070d34c
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
+id: talentbridge_breadcrumbs
+theme: talentbridge
+region: disable
+weight: -3
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

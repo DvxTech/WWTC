@@ -1,0 +1,33 @@
+uuid: 16461c97-40f2-4ccb-9a3e-f9b8632bf543
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main-menu-public
+  module:
+    - system
+    - user
+  theme:
+    - olivero
+id: olivero_mainmenupublic
+theme: olivero
+region: primary_menu
+weight: -7
+provider: null
+plugin: 'system_menu_block:main-menu-public'
+settings:
+  id: 'system_menu_block:main-menu-public'
+  label: Main-menu-public
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      anonymous: anonymous

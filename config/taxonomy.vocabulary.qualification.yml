@@ -1,0 +1,9 @@
+uuid: 895fc3ea-749e-446f-a594-972e89a9e0c6
+langcode: en
+status: true
+dependencies: {  }
+name: 'Education Qualification'
+vid: qualification
+description: null
+weight: 0
+new_revision: false

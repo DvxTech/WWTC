@@ -1,0 +1,34 @@
+uuid: dbedc409-8c65-4d7b-b493-2d41df54fbb8
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.company
+    - user.role.company_admin
+id: company-comany_admin
+label: 'Company Admin'
+weight: 105
+admin: false
+scope: insider
+global_role: company_admin
+group_type: company
+permissions:
+  - 'access content overview'
+  - 'administer members'
+  - 'create group_node:job_posting entity'
+  - 'create group_node:job_posting relationship'
+  - 'delete any group_node:job_posting entity'
+  - 'delete any group_node:job_posting relationship'
+  - 'delete own group_node:job_posting entity'
+  - 'delete own group_node:job_posting relationship'
+  - 'edit group'
+  - 'update any group_node:job_posting entity'
+  - 'update any group_node:job_posting relationship'
+  - 'update own group_membership relationship'
+  - 'update own group_node:job_posting entity'
+  - 'update own group_node:job_posting relationship'
+  - 'view group_node:job_posting entity'
+  - 'view group_node:job_posting relationship'
+  - 'view own unpublished group'
+  - 'view own unpublished group_node:job_posting entity'
+  - 'view unpublished group_node:job_posting entity'

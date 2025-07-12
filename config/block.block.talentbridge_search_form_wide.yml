@@ -1,0 +1,23 @@
+uuid: aef977d2-744b-4005-8786-473eb8907700
+langcode: en
+status: true
+dependencies:
+  module:
+    - search
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: imMyHD6LYci0gtXq56qr9ZKGHzbEG9uFydrN5EhKtSU
+id: talentbridge_search_form_wide
+theme: talentbridge
+region: disable
+weight: -7
+provider: null
+plugin: search_form_block
+settings:
+  id: search_form_block
+  label: 'Search form (wide)'
+  label_display: '0'
+  provider: search
+  page_id: ''
+visibility: {  }

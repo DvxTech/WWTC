@@ -1,0 +1,20 @@
+uuid: 0d1cd1d2-038a-4aaa-97a0-b564168d9d04
+langcode: en
+status: true
+dependencies:
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: 6aOgWsNTXjqrDm98TXSAjP6qd2nCijD1xw45MrnbK-Y
+id: talentbridge_page_title
+theme: talentbridge
+region: content
+weight: -8
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

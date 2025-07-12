@@ -1,0 +1,22 @@
+uuid: 0843793e-48f1-4c1c-b5ea-8c0443d2b8f3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - talentbridge
+_core:
+  default_config_hash: BZ5tpW7H8X4PVGRm3MImTIHd2tN0eF7zOtp4SpRYUA0
+id: talentbridge_messages
+theme: talentbridge
+region: highlighted
+weight: -8
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Status messages'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,11 @@
+uuid: 88696606-e665-4dd5-8e01-6f4cb3450499
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.user_link
+label: 'User Link'
+description: ''
+targetEntityType: user
+cache: true

@@ -1,0 +1,23 @@
+uuid: da2d4ad5-7bf8-4671-bdaf-a8efc2fbd7c1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_number_of_vacancy
+    - node.type.job_posting
+id: node.job_posting.field_number_of_vacancy
+field_name: field_number_of_vacancy
+entity_type: node
+bundle: job_posting
+label: 'Number of Vacancy'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

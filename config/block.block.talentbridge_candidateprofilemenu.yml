@@ -1,0 +1,33 @@
+uuid: c3ed25b0-9873-4a28-b447-3ddca754c876
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.candidate-profile-menu
+  module:
+    - system
+    - user
+  theme:
+    - talentbridge
+id: talentbridge_candidateprofilemenu
+theme: talentbridge
+region: primary_menu
+weight: -8
+provider: null
+plugin: 'system_menu_block:candidate-profile-menu'
+settings:
+  id: 'system_menu_block:candidate-profile-menu'
+  label: 'Candidate profile menu'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      candidate: candidate

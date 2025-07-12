@@ -1,0 +1,8 @@
+uuid: f241eb05-4241-4fe0-aba5-ad33028d17ce
+langcode: en
+status: true
+dependencies: {  }
+id: company-admin
+label: Company-Admin
+description: ''
+locked: false

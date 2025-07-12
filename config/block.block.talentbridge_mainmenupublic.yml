@@ -1,0 +1,33 @@
+uuid: 83c50067-b878-4033-99ff-7c05f87d721d
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.main-menu-public
+  module:
+    - system
+    - user
+  theme:
+    - talentbridge
+id: talentbridge_mainmenupublic
+theme: talentbridge
+region: primary_menu
+weight: -9
+provider: null
+plugin: 'system_menu_block:main-menu-public'
+settings:
+  id: 'system_menu_block:main-menu-public'
+  label: Main-menu-public
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      anonymous: anonymous

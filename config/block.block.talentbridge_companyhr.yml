@@ -1,0 +1,33 @@
+uuid: cc8d6d06-97c7-4b06-b5e0-fbd1df0533e4
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.company-hr
+  module:
+    - system
+    - user
+  theme:
+    - talentbridge
+id: talentbridge_companyhr
+theme: talentbridge
+region: primary_menu
+weight: -7
+provider: null
+plugin: 'system_menu_block:company-hr'
+settings:
+  id: 'system_menu_block:company-hr'
+  label: 'Company HR'
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility:
+  user_role:
+    id: user_role
+    negate: false
+    context_mapping:
+      user: '@user.current_user_context:current_user'
+    roles:
+      company_hr: company_hr
