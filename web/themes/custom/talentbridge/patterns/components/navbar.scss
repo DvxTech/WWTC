@@ -1,3 +1,36 @@
+a,p {
+    font-family: "metropolis",sans-serif;
+    font-weight: 100;
+}
+html {
+    font-family: "metropolis",sans-serif;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 2.5rem; /* 40px */
+  }
+
+  h2 {
+    font-size: 2rem;   /* 32px */
+  }
+
+  h3 {
+    font-size: 1.75rem; /* 28px */
+  }
+
+  h4 {
+    font-size: 1.5rem;  /* 24px */
+  }
+
+  h5 {
+    font-size: 1.25rem; /* 20px */
+  }
+
+  h6 {
+    font-size: 1rem;    /* 16px */
+  }
+
 .header-wrapper {
     padding: 20px 40px;
     display: flex;
@@ -11,5 +44,25 @@
         flex-direction: row;
         flex-wrap: wrap;
         gap: 16px;
+    }
+}
+
+.site-header {
+    &__inner {
+        &__container {
+            height: 100px;
+        }
+    }
+    &__fixable {
+        &.is-fixed .site-header__inner__container {
+            height: unset;
+        }
+        &.is-fixed {
+            height: 170px;
+        }
+
+    }
+    .site-branding {
+        display: contents;
     }
 }

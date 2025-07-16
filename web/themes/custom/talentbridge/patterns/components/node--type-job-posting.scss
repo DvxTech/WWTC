@@ -1,0 +1,40 @@
+.node--type-job-posting {
+    header {
+        display: none;
+    }   
+    .node__content {
+        display: flex;
+        flex-wrap: wrap;
+
+    }
+    .field {
+        flex-basis: 50%;
+        .field__label {
+            margin-bottom: 15px;
+        }
+    }
+    .field--name-field{
+        &-job-description {
+            flex-basis: 100%;
+        }
+    }
+    .flag {
+        flex-basis: 100%;
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .flag-apply,.flag-bookmark {
+        margin: 7px 0px;
+    
+        a {
+            color: #ffffff;
+            padding: 20px 25px;
+            background-color: #005c81;
+            text-align: center;
+            font-weight: 700;
+            width: 100%;
+        }
+    }
+}
+
+
