@@ -80,6 +80,6 @@ function role_registration_register_company_admin_submit(array &$form, FormState
   ->load('company-comany_admin');
 
     // Add user as group member with 'company_admin' group role
-    $group->addMember($user, ['group_roles' => ['company-comany_admin']]);
+    // $group->addMember($user, ['group_roles' => ['company-comany_admin']]);
   }
 }
