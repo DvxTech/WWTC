@@ -18,6 +18,8 @@ settings:
       - strikethrough
       - superscript
       - subscript
+      - alignment
+      - underline
       - removeFormat
       - '|'
       - link
@@ -35,6 +37,12 @@ settings:
       - '|'
       - sourceEditing
   plugins:
+    ckeditor5_alignment:
+      enabled_alignments:
+        - center
+        - justify
+        - left
+        - right
     ckeditor5_codeBlock:
       languages:
         -

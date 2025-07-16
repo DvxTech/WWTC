@@ -1,0 +1,11 @@
+uuid: 53523076-5317-4446-8f87-bd8bb3711c81
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.skills
+label: Skills
+description: ''
+targetEntityType: user
+cache: true

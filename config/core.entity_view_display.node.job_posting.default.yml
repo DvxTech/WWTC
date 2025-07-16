@@ -114,24 +114,20 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
-  field_status:
-    type: boolean
-    label: above
-    settings:
-      format: default
-      format_custom_false: ''
-      format_custom_true: ''
-    third_party_settings: {  }
-    weight: 11
-    region: content
   flag_apply:
     settings: {  }
     third_party_settings: {  }
     weight: 13
     region: content
-  links:
+  flag_bookmark:
     settings: {  }
     third_party_settings: {  }
     weight: 12
     region: content
-hidden: {  }
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+hidden:
+  field_status: true

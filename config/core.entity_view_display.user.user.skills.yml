@@ -1,0 +1,54 @@
+uuid: 0ed13adb-5ee0-4559-a74c-9f2ba3f6bc0a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.user.skills
+    - field.field.user.user.field_candidate_profile_visibili
+    - field.field.user.user.field_company_name
+    - field.field.user.user.field_company_website
+    - field.field.user.user.field_education
+    - field.field.user.user.field_experience_summary
+    - field.field.user.user.field_full_name
+    - field.field.user.user.field_languages_known
+    - field.field.user.user.field_linkedin_profile_url
+    - field.field.user.user.field_phone_number
+    - field.field.user.user.field_preferred_locations
+    - field.field.user.user.field_profile_photo
+    - field.field.user.user.field_resume_upload
+    - field.field.user.user.field_skills
+    - field.field.user.user.field_subscription_plan
+    - field.field.user.user.user_picture
+  module:
+    - user
+_core:
+  default_config_hash: mZLyuWM9CQx2ZJVqFGSbzgFnHzudVbHBYmdU256A5Wk
+id: user.user.skills
+targetEntityType: user
+bundle: user
+mode: skills
+content:
+  field_skills:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_candidate_profile_visibili: true
+  field_company_name: true
+  field_company_website: true
+  field_education: true
+  field_experience_summary: true
+  field_full_name: true
+  field_languages_known: true
+  field_linkedin_profile_url: true
+  field_phone_number: true
+  field_preferred_locations: true
+  field_profile_photo: true
+  field_resume_upload: true
+  field_subscription_plan: true
+  member_for: true
+  user_picture: true

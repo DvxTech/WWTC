@@ -19,9 +19,8 @@ dependencies:
     - field.field.user.user.field_skills
     - field.field.user.user.field_subscription_plan
     - field.field.user.user.user_picture
-    - image.style.thumbnail
   module:
-    - image
+    - file
     - user
 _core:
   default_config_hash: 00zr_RBdTjPjBGITD3h4c1ESQZimjdVCcHGt1trLqIY
@@ -30,16 +29,21 @@ targetEntityType: user
 bundle: user
 mode: compact
 content:
-  user_picture:
-    type: image
+  field_full_name:
+    type: string
     label: hidden
     settings:
-      image_link: content
-      image_style: thumbnail
-      image_loading:
-        attribute: lazy
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
+    region: content
+  field_resume_upload:
+    type: file_default
+    label: hidden
+    settings:
+      use_description_as_link_text: true
+    third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   field_candidate_profile_visibili: true
@@ -47,13 +51,12 @@ hidden:
   field_company_website: true
   field_education: true
   field_experience_summary: true
-  field_full_name: true
   field_languages_known: true
   field_linkedin_profile_url: true
   field_phone_number: true
   field_preferred_locations: true
   field_profile_photo: true
-  field_resume_upload: true
   field_skills: true
   field_subscription_plan: true
   member_for: true
+  user_picture: true
