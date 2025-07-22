@@ -1,20 +1,6 @@
 .page-wrapper {
     min-width: 100%;
 
-    // .site-header__fixable {
-    //     min-width: 100%;
-    // }
-
-    // .site-header__inner__container {
-    //     min-width: 100%;
-    // }
-
-    // h1.page-title {
-    //     font-size: 36px;
-    //     margin: 0 0 30px;
-    //     position: relative;
-    // }
-
     .social-bar {
         display: none;
     }
@@ -25,15 +11,6 @@
             padding: 20px 16px;
         }
     }
-}
-ul.tabs.tabs--primary {
-    position: fixed;
-    bottom: 0;
-    right: 0px;
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-    z-index: 111;
 }
 
 .main-content {
