@@ -40,12 +40,13 @@ class OrderPaidSubscriber implements EventSubscriberInterface {
             $user->save();
           }
 
-          // Set role expiration using Role Expire.
-        //   RoleExpire::create([
-        //     'uid' => $user->id(),
-        //     'rid' => $role,
-        //     // 'expire' => \Drupal::time()->getCurrentTime() + ($duration * 86400),
-        //   ])->save();
+        \Drupal::database()->insert('role_expire')
+          ->fields([
+            'uid' => $user->id(),
+            'rid' => $role,
+            'expiry_timestamp' => \Drupal::time()->getCurrentTime() + ($duration * 86400),
+          ])
+          ->execute();
         }
       }
     }
