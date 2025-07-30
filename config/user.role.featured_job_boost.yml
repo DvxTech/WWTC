@@ -1,0 +1,9 @@
+uuid: d2ffbd0a-1a07-41f9-bfc6-623542ea1e7e
+langcode: en
+status: true
+dependencies: {  }
+id: featured_job_boost
+label: 'Featured Job Boost'
+weight: 22
+is_admin: null
+permissions: {  }

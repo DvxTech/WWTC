@@ -1,0 +1,9 @@
+uuid: c121ee16-3f87-4698-a03e-65979ef74a67
+langcode: en
+status: true
+dependencies: {  }
+id: legacy_partner
+label: 'Legacy Partner'
+weight: 15
+is_admin: null
+permissions: {  }

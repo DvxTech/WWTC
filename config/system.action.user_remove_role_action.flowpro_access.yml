@@ -1,0 +1,14 @@
+uuid: 57a16a65-ccc5-4931-aeb5-15381a7ac9c6
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.flowpro_access
+  module:
+    - user
+id: user_remove_role_action.flowpro_access
+label: 'Remove the FlowPro Access role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: flowpro_access

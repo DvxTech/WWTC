@@ -1,0 +1,14 @@
+uuid: 0f485585-e672-4282-8561-f0cc13699e75
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.featured_job_boost
+  module:
+    - user
+id: user_remove_role_action.featured_job_boost
+label: 'Remove the Featured Job Boost role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: featured_job_boost

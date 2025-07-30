@@ -1,0 +1,14 @@
+uuid: e89b0906-8161-425f-9137-162076419b90
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hydroboost
+  module:
+    - user
+id: user_add_role_action.hydroboost
+label: 'Add the HydroBoost role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: hydroboost

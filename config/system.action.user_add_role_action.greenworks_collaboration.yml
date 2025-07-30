@@ -1,0 +1,14 @@
+uuid: 9b235b8f-0f43-4894-bb0d-8109ee676f1b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.greenworks_collaboration
+  module:
+    - user
+id: user_add_role_action.greenworks_collaboration
+label: 'Add the GreenWorks Collaboration role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: greenworks_collaboration

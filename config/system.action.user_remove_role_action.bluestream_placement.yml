@@ -1,0 +1,14 @@
+uuid: f9722d6e-08f1-4ff9-b26e-f1291d2395b8
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.bluestream_placement
+  module:
+    - user
+id: user_remove_role_action.bluestream_placement
+label: 'Remove the BlueStream Placement role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: bluestream_placement

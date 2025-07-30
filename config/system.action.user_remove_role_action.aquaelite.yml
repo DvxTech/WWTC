@@ -1,0 +1,14 @@
+uuid: 8b33f806-eca6-4f81-815d-91579380d313
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.aquaelite
+  module:
+    - user
+id: user_remove_role_action.aquaelite
+label: 'Remove the AquaElite role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: aquaelite

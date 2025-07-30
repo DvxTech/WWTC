@@ -1,0 +1,17 @@
+uuid: 61fe6e22-b41b-42bb-bd84-3ab0656b6455
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+  enforced:
+    module:
+      - commerce_cart
+      - commerce_product
+_core:
+  default_config_hash: xtrHHgI_SwA-1npf3GB0ntU65fMvm4mxImBtkbmZWSk
+id: commerce_product_variation.cart
+label: Cart
+description: ''
+targetEntityType: commerce_product_variation
+cache: true

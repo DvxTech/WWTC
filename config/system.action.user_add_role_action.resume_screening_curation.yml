@@ -1,0 +1,14 @@
+uuid: b7cacda2-074e-4bfb-8883-1aa77e11b34f
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.resume_screening_curation
+  module:
+    - user
+id: user_add_role_action.resume_screening_curation
+label: 'Add the Resume Screening &amp; Curation role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: resume_screening_curation

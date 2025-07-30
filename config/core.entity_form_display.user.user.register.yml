@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_form_mode.user.register
     - field.field.user.user.field_candidate_profile_visibili
+    - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
@@ -54,6 +55,16 @@ content:
     region: content
     settings:
       display_label: true
+    third_party_settings: {  }
+  field_company_description:
+    type: text_textarea_with_summary
+    weight: 18
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
     third_party_settings: {  }
   field_company_name:
     type: string_textfield

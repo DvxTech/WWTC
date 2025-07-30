@@ -1,0 +1,14 @@
+uuid: 2dd124d5-9b3b-4a9d-a8ea-8d664c2db57b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.featured_job_boost
+  module:
+    - user
+id: user_add_role_action.featured_job_boost
+label: 'Add the Featured Job Boost role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: featured_job_boost

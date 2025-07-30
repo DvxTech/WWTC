@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.user.user.field_candidate_profile_visibili
+    - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
@@ -177,3 +178,4 @@ content:
     third_party_settings: {  }
 hidden:
   contact: true
+  field_company_description: true

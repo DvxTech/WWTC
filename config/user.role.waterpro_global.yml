@@ -1,0 +1,9 @@
+uuid: f9ce78fb-0a09-4d35-8003-7d537622af88
+langcode: en
+status: true
+dependencies: {  }
+id: waterpro_global
+label: 'WaterPro Global'
+weight: 11
+is_admin: null
+permissions: {  }

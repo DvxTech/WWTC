@@ -1,0 +1,14 @@
+uuid: bdd5596b-ce95-44ac-ab19-fe6d881bbebd
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.legacy_partner
+  module:
+    - user
+id: user_add_role_action.legacy_partner
+label: 'Add the Legacy Partner role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: legacy_partner

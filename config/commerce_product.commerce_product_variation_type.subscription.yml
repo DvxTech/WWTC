@@ -1,0 +1,10 @@
+uuid: 2f789b57-66d1-40d5-9d2c-b5932cdd963e
+langcode: en
+status: true
+dependencies: {  }
+id: subscription
+label: Subscription
+traits: {  }
+locked: false
+orderItemType: default
+generateTitle: null

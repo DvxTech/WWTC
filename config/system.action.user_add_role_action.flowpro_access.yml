@@ -1,0 +1,14 @@
+uuid: cadd791d-4c34-4191-8e16-bed17e0074ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.flowpro_access
+  module:
+    - user
+id: user_add_role_action.flowpro_access
+label: 'Add the FlowPro Access role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: flowpro_access

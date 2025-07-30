@@ -1,0 +1,14 @@
+uuid: 1049ca1a-dd0f-4b13-8d0e-f0b74ca6cf96
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.aquastart
+  module:
+    - user
+id: user_remove_role_action.aquastart
+label: 'Remove the AquaStart role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: aquastart

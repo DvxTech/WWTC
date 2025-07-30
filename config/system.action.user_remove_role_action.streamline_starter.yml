@@ -1,0 +1,14 @@
+uuid: 90eb8f71-3993-4fa4-96f3-afba9f37dade
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.streamline_starter
+  module:
+    - user
+id: user_remove_role_action.streamline_starter
+label: 'Remove the Streamline Starter role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: streamline_starter

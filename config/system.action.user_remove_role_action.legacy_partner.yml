@@ -1,0 +1,14 @@
+uuid: 1769c220-f668-4631-ab67-4441adfd9109
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.legacy_partner
+  module:
+    - user
+id: user_remove_role_action.legacy_partner
+label: 'Remove the Legacy Partner role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: legacy_partner

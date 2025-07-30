@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.user.user.field_candidate_profile_visibili
+    - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
@@ -41,6 +42,13 @@ content:
       format_custom_true: ''
     third_party_settings: {  }
     weight: 11
+    region: content
+  field_company_description:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 16
     region: content
   field_company_name:
     type: string

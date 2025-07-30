@@ -1,0 +1,13 @@
+uuid: d5b12fa1-90bd-4f8e-882c-6542a68b91ae
+langcode: en
+status: true
+dependencies: {  }
+id: subscription
+label: Subscription
+traits: {  }
+locked: false
+description: ''
+variationTypes:
+  - subscription
+multipleVariations: true
+injectVariationFields: true

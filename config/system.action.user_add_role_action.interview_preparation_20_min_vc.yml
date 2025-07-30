@@ -1,0 +1,14 @@
+uuid: ccc9f8a3-a967-4f08-9b18-732f0c4c97ee
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.interview_preparation_20_min_vc
+  module:
+    - user
+id: user_add_role_action.interview_preparation_20_min_vc
+label: 'Add the Interview Preparation (20 min VC) role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: interview_preparation_20_min_vc

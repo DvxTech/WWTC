@@ -1,0 +1,14 @@
+uuid: ec3043d2-4d25-46f2-bde0-16015c34b480
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.ecochampion
+  module:
+    - user
+id: user_add_role_action.ecochampion
+label: 'Add the EcoChampion role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: ecochampion

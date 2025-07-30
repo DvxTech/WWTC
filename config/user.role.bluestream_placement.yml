@@ -1,0 +1,9 @@
+uuid: 5d56043a-6248-4de5-a2ef-dba5689ed600
+langcode: en
+status: true
+dependencies: {  }
+id: bluestream_placement
+label: 'BlueStream Placement'
+weight: 9
+is_admin: null
+permissions: {  }

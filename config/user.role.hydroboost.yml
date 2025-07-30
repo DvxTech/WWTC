@@ -1,0 +1,9 @@
+uuid: e1fb66c3-a940-4297-83b6-745c7b7f8037
+langcode: en
+status: true
+dependencies: {  }
+id: hydroboost
+label: HydroBoost
+weight: 8
+is_admin: null
+permissions: {  }

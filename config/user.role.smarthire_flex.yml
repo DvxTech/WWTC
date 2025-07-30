@@ -1,0 +1,9 @@
+uuid: 75a9eb30-50bf-4bdd-b045-7a83445b6efa
+langcode: en
+status: true
+dependencies: {  }
+id: smarthire_flex
+label: 'SmartHire Flex'
+weight: 16
+is_admin: null
+permissions: {  }

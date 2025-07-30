@@ -1,0 +1,54 @@
+uuid: a30a0184-b711-4af9-87ce-c469d1e94626
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.subscription
+    - field.field.commerce_product_variation.subscription.field_duration_days
+    - field.field.commerce_product_variation.subscription.field_target_role
+  module:
+    - commerce_price
+id: commerce_product_variation.subscription.default
+targetEntityType: commerce_product_variation
+bundle: subscription
+mode: default
+content:
+  field_duration_days:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_target_role:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: -1
+    region: content
+  price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  product_id: true
+  sku: true
+  title: true

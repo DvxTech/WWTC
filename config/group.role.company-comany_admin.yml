@@ -27,6 +27,7 @@ permissions:
   - 'update own group_membership relationship'
   - 'update own group_node:job_posting entity'
   - 'update own group_node:job_posting relationship'
+  - 'view group'
   - 'view group_node:job_posting entity'
   - 'view group_node:job_posting relationship'
   - 'view own unpublished group'

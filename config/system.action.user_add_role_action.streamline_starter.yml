@@ -1,0 +1,14 @@
+uuid: f8c9dbc1-1b3d-4d52-8f01-ef81d9b2c6da
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.streamline_starter
+  module:
+    - user
+id: user_add_role_action.streamline_starter
+label: 'Add the Streamline Starter role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: streamline_starter

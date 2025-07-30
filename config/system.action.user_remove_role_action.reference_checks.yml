@@ -1,0 +1,14 @@
+uuid: ec389b7c-a2c3-4a24-8903-f56edc638f00
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.reference_checks
+  module:
+    - user
+id: user_remove_role_action.reference_checks
+label: 'Remove the Reference Checks role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: reference_checks

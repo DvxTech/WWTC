@@ -1,0 +1,9 @@
+uuid: 8f6d5d97-02f1-494d-9353-3a783a8eb71c
+langcode: en
+status: true
+dependencies: {  }
+id: aquaadvance
+label: AquaAdvance
+weight: 10
+is_admin: null
+permissions: {  }

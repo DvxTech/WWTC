@@ -1,0 +1,9 @@
+uuid: 5b3364e8-8237-492f-887e-1551e745e662
+langcode: en
+status: true
+dependencies: {  }
+id: flowpro_access
+label: 'FlowPro Access'
+weight: 14
+is_admin: null
+permissions: {  }

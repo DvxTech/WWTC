@@ -1,0 +1,28 @@
+uuid: 74accdf9-0316-4a90-a11b-4779f1b8ccf0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_company_description
+    - filter.format.basic_html
+    - filter.format.full_html
+  module:
+    - text
+    - user
+id: user.user.field_company_description
+field_name: field_company_description
+entity_type: user
+bundle: user
+label: 'Company Description '
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - basic_html
+    - full_html
+field_type: text_with_summary

@@ -1,0 +1,11 @@
+uuid: aa6ab188-a19a-4116-8c70-5f0923fef9f5
+langcode: en
+status: true
+dependencies:
+  module:
+    - block
+id: block.token
+label: Token
+description: ''
+targetEntityType: block
+cache: true

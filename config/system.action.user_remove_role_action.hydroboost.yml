@@ -1,0 +1,14 @@
+uuid: 8e1d59fb-1fe4-4b4b-a45b-2128a914b117
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.hydroboost
+  module:
+    - user
+id: user_remove_role_action.hydroboost
+label: 'Remove the HydroBoost role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: hydroboost

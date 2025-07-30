@@ -1,0 +1,11 @@
+uuid: 57fa723d-8ac6-45d7-a4d4-3b1c50df407c
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: group_content.token
+label: Token
+description: ''
+targetEntityType: group_content
+cache: true

@@ -1,0 +1,9 @@
+login_redirection:
+  anonymous: null
+  authenticated: /
+  content_editor: /
+  administrator: /
+  candidate: /
+  company_hr: /
+  company_admin: /
+exclude_urls: ''

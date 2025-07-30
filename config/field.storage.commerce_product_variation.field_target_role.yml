@@ -1,0 +1,20 @@
+uuid: afe15e68-07eb-4112-803e-57476542f8ce
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - user
+id: commerce_product_variation.field_target_role
+field_name: field_target_role
+entity_type: commerce_product_variation
+type: entity_reference
+settings:
+  target_type: user_role
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

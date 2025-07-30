@@ -1,0 +1,14 @@
+uuid: 3c124303-b177-43c1-865d-5bed0e59973a
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.aquaadvance
+  module:
+    - user
+id: user_add_role_action.aquaadvance
+label: 'Add the AquaAdvance role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: aquaadvance

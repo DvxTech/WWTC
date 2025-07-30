@@ -13,7 +13,7 @@ global: false
 flag_short: 'Save for later'
 flag_long: ''
 flag_message: ''
-unflag_short: Remove
+unflag_short: Save
 unflag_long: ''
 unflag_message: ''
 unflag_denied_text: ''

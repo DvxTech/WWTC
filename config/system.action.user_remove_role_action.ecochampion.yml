@@ -1,0 +1,14 @@
+uuid: 74d9bf7f-5162-4fcd-8780-97c98cee7d3b
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.ecochampion
+  module:
+    - user
+id: user_remove_role_action.ecochampion
+label: 'Remove the EcoChampion role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: ecochampion

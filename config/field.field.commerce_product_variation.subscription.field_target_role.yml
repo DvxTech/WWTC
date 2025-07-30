@@ -1,0 +1,23 @@
+uuid: 357f3242-2aee-4308-b4a8-3a77e1959860
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.subscription
+    - field.storage.commerce_product_variation.field_target_role
+id: commerce_product_variation.subscription.field_target_role
+field_name: field_target_role
+entity_type: commerce_product_variation
+bundle: subscription
+label: 'Target Role'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user_role'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+field_type: entity_reference

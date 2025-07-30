@@ -1,0 +1,9 @@
+uuid: 90e7c1bf-7315-42a4-9cb7-06d98bb73bc0
+langcode: en
+status: true
+dependencies: {  }
+id: ecochampion
+label: EcoChampion
+weight: 12
+is_admin: null
+permissions: {  }

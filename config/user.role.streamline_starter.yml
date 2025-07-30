@@ -1,0 +1,9 @@
+uuid: 26cea6a7-c788-4b92-b60f-fda9b67ed751
+langcode: en
+status: true
+dependencies: {  }
+id: streamline_starter
+label: 'Streamline Starter'
+weight: 13
+is_admin: null
+permissions: {  }

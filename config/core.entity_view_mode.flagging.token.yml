@@ -1,0 +1,11 @@
+uuid: b51d74c1-9e3f-4f2c-867c-1bb6c0630b6c
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: flagging.token
+label: Token
+description: ''
+targetEntityType: flagging
+cache: true

@@ -1,0 +1,14 @@
+uuid: e588962e-d65f-4eed-936a-49529963cf04
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.aquastart
+  module:
+    - user
+id: user_add_role_action.aquastart
+label: 'Add the AquaStart role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: aquastart

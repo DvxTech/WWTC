@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.user.user_link
     - field.field.user.user.field_candidate_profile_visibili
+    - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
@@ -38,6 +39,7 @@ content:
     region: content
 hidden:
   field_candidate_profile_visibili: true
+  field_company_description: true
   field_company_name: true
   field_company_website: true
   field_education: true
