@@ -1,0 +1,29 @@
+uuid: fa93eebb-c584-4a86-90a5-94be7dcee7fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - views.view.packages
+  module:
+    - system
+    - views
+  theme:
+    - talentbridge
+id: talentbridge_views_block__packages_block_2
+theme: talentbridge
+region: content
+weight: 0
+provider: null
+plugin: 'views_block:packages-block_2'
+settings:
+  id: 'views_block:packages-block_2'
+  label: ''
+  label_display: '0'
+  provider: views
+  views_label: ''
+  items_per_page: none
+visibility:
+  request_path:
+    id: request_path
+    negate: false
+    pages: /packages

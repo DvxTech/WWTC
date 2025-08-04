@@ -1,9 +1,29 @@
 uuid: 26cea6a7-c788-4b92-b60f-fda9b67ed751
 langcode: en
 status: true
-dependencies: {  }
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.application
+    - node.type.job_posting
+  module:
+    - filter
+    - flag
+    - node
 id: streamline_starter
 label: 'Streamline Starter'
 weight: 13
 is_admin: null
-permissions: {  }
+permissions:
+  - 'access user profiles'
+  - 'administer flags'
+  - 'create job_posting content'
+  - 'delete own job_posting content'
+  - 'edit own job_posting content'
+  - 'flag bookmark'
+  - 'revert job_posting revisions'
+  - 'unflag bookmark'
+  - 'use text format full_html'
+  - 'use text format restricted_html'
+  - 'view application revisions'

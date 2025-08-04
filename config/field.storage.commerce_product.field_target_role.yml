@@ -1,0 +1,20 @@
+uuid: b2b16389-ff68-4873-a106-637c33ffd3eb
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - user
+id: commerce_product.field_target_role
+field_name: field_target_role
+entity_type: commerce_product
+type: entity_reference
+settings:
+  target_type: user_role
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

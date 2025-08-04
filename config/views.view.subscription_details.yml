@@ -4,6 +4,22 @@ status: true
 dependencies:
   config:
     - field.storage.user.field_full_name
+    - user.role.aquaadvance
+    - user.role.aquaelite
+    - user.role.aquastart
+    - user.role.bluestream_placement
+    - user.role.ecochampion
+    - user.role.featured_job_boost
+    - user.role.flowpro_access
+    - user.role.greenworks_collaboration
+    - user.role.hydroboost
+    - user.role.interview_preparation_20_min_vc
+    - user.role.legacy_partner
+    - user.role.reference_checks
+    - user.role.resume_screening_curation
+    - user.role.smarthire_flex
+    - user.role.streamline_starter
+    - user.role.waterpro_global
   module:
     - role_expire
     - user
@@ -256,6 +272,59 @@ display:
           date_format: fallback
           custom_date_format: 'Y-m-d H:i'
           timezone: ''
+        roles_target_id:
+          id: roles_target_id
+          table: user__roles
+          field: roles_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: user
+          entity_field: roles
+          plugin_id: user_roles
+          label: Roles
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          type: separator
+          separator: ', '
       pager:
         type: mini
         options:
@@ -307,6 +376,64 @@ display:
           group: 1
           expose:
             operator: ''
+        roles_target_id:
+          id: roles_target_id
+          table: user__roles
+          field: roles_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: user
+          entity_field: roles
+          plugin_id: user_roles
+          operator: or
+          value:
+            aquastart: aquastart
+            hydroboost: hydroboost
+            bluestream_placement: bluestream_placement
+            aquaadvance: aquaadvance
+            waterpro_global: waterpro_global
+            ecochampion: ecochampion
+            streamline_starter: streamline_starter
+            flowpro_access: flowpro_access
+            legacy_partner: legacy_partner
+            smarthire_flex: smarthire_flex
+            aquaelite: aquaelite
+            greenworks_collaboration: greenworks_collaboration
+            interview_preparation_20_min_vc: interview_preparation_20_min_vc
+            resume_screening_curation: resume_screening_curation
+            reference_checks: reference_checks
+            featured_job_boost: featured_job_boost
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
       filter_groups:
         operator: AND
         groups:
@@ -314,16 +441,36 @@ display:
       style:
         type: table
         options:
-          grouping: {  }
+          grouping:
+            -
+              field: roles_target_id
+              rendered: true
+              rendered_strip: false
           row_class: ''
           default_row_class: true
           columns:
             name: name
-            expiry_timestamp: expiry_timestamp
+            field_full_name: field_full_name
             rid: rid
+            expiry_timestamp: expiry_timestamp
+            roles_target_id: roles_target_id
           default: '-1'
           info:
             name:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            field_full_name:
+              sortable: false
+              default_sort_order: asc
+              align: ''
+              separator: ''
+              empty_column: false
+              responsive: ''
+            rid:
               sortable: false
               default_sort_order: asc
               align: ''
@@ -337,7 +484,7 @@ display:
               separator: ''
               empty_column: false
               responsive: ''
-            rid:
+            roles_target_id:
               sortable: false
               default_sort_order: asc
               align: ''

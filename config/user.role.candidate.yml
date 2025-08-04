@@ -5,7 +5,6 @@ dependencies:
   config:
     - node.type.application
   module:
-    - flag
     - node
 id: candidate
 label: Candidate
@@ -13,7 +12,3 @@ weight: 4
 is_admin: null
 permissions:
   - 'edit own application content'
-  - 'flag apply'
-  - 'flag bookmark'
-  - 'unflag apply'
-  - 'unflag bookmark'

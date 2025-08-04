@@ -4,8 +4,10 @@ global-styling:
     theme:
       css/style.css: {}
       dist/css/styles.min.css: {}
+      https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css: {}
   js:
     dist/js/jquery.min.js: {}
+    https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js: {}
   dependencies:    
     - core/jquery
     - core/drupal.dialog.ajax

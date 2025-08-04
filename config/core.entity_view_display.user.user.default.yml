@@ -41,48 +41,28 @@ content:
       format_custom_false: ''
       format_custom_true: ''
     third_party_settings: {  }
-    weight: 11
+    weight: 9
     region: content
   field_company_description:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 16
-    region: content
-  field_company_name:
-    type: string
-    label: above
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
-    weight: 3
-    region: content
-  field_company_website:
-    type: link
-    label: above
-    settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
-    third_party_settings: {  }
-    weight: 4
+    weight: 14
     region: content
   field_education:
     type: text_default
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 12
+    weight: 10
     region: content
   field_experience_summary:
     type: basic_string
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 6
     region: content
   field_full_name:
     type: string
@@ -98,7 +78,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 13
+    weight: 11
     region: content
   field_linkedin_profile_url:
     type: link
@@ -110,7 +90,7 @@ content:
       rel: ''
       target: ''
     third_party_settings: {  }
-    weight: 15
+    weight: 13
     region: content
   field_phone_number:
     type: string
@@ -118,7 +98,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 10
+    weight: 8
     region: content
   field_preferred_locations:
     type: entity_reference_label
@@ -126,7 +106,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 9
+    weight: 7
     region: content
   field_profile_photo:
     type: entity_reference_entity_view
@@ -143,7 +123,7 @@ content:
     settings:
       use_description_as_link_text: true
     third_party_settings: {  }
-    weight: 6
+    weight: 4
     region: content
   field_skills:
     type: entity_reference_label
@@ -151,7 +131,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 7
+    weight: 5
     region: content
   field_subscription_plan:
     type: entity_reference_label
@@ -159,12 +139,12 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 14
+    weight: 12
     region: content
   member_for:
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 3
     region: content
   user_picture:
     type: image
@@ -177,4 +157,8 @@ content:
     third_party_settings: {  }
     weight: 0
     region: content
-hidden: {  }
+hidden:
+  customer_profiles: true
+  field_company_name: true
+  field_company_website: true
+  role_expire: true

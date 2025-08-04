@@ -2,8 +2,14 @@ uuid: 682a0013-4778-4a7f-8a45-dd174d3f9e3b
 langcode: en
 status: true
 dependencies:
+  config:
+    - user.role.administrator
+    - user.role.candidate
+    - user.role.company_admin
+    - user.role.company_hr
   module:
     - commerce_product
+    - user
 id: packages
 label: Packages
 module: views
@@ -117,8 +123,11 @@ display:
           sort_asc_label: Asc
           sort_desc_label: Desc
       access:
-        type: none
-        options: {  }
+        type: role
+        options:
+          role:
+            administrator: administrator
+            candidate: candidate
       cache:
         type: tag
         options: {  }
@@ -137,6 +146,49 @@ display:
           group: 1
           expose:
             operator: ''
+        field_target_role_target_id:
+          id: field_target_role_target_id
+          table: commerce_product__field_target_role
+          field: field_target_role_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: '='
+          value: Candidate
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
       style:
         type: default
       row:
@@ -162,6 +214,7 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
+        - user.roles
       tags: {  }
   block_1:
     id: block_1
@@ -176,4 +229,87 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
+        - user.roles
+      tags: {  }
+  block_2:
+    id: block_2
+    display_title: Employer
+    display_plugin: block
+    position: 1
+    display_options:
+      access:
+        type: role
+        options:
+          role:
+            administrator: administrator
+            company_hr: company_hr
+            company_admin: company_admin
+      filters:
+        status:
+          id: status
+          table: commerce_product_field_data
+          field: status
+          entity_type: commerce_product
+          entity_field: status
+          plugin_id: boolean
+          value: '1'
+          group: 1
+          expose:
+            operator: ''
+        field_target_role_target_id:
+          id: field_target_role_target_id
+          table: commerce_product__field_target_role
+          field: field_target_role_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: string
+          operator: word
+          value: Company
+          group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+      filter_groups:
+        operator: AND
+        groups:
+          1: AND
+      defaults:
+        access: false
+        filters: false
+        filter_groups: false
+      display_description: ''
+      display_extenders: {  }
+    cache_metadata:
+      max-age: -1
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url.query_args
+        - user.roles
       tags: {  }
