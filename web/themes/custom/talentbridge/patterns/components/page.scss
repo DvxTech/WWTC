@@ -1,3 +1,16 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+body {
+    background-image: none;
+    font-family: 'NunitoSans', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 24px;
+    overflow-x: hidden;
+    color: #444;
+}
+
 .page-wrapper {
     min-width: 100%;
 
@@ -16,6 +29,31 @@
 .main-content {
     &__container {
         min-width: 100%;
+    }
+    .right-sidebar {
+        border: 1px solid #eee;
+        padding: 30px;
+        margin-bottom: 30px;
+
+        .menu--sidebar {
+            padding: 0px;
+
+            .menu__link {
+                padding: 7px 0px;
+                &::after {
+                    display: none;
+                }
+
+                &.is-active {
+                    color: base.$secondary;
+                }
+            }
+        }
+    }
+    .left-side-content {
+        border: 1px solid #eee;
+        padding: 30px;
+        margin-bottom: 30px;
     }
 }
 

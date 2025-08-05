@@ -1,109 +1,104 @@
+@use 'variables' as *;
+
 // Mixin for handling breakpoints
 @mixin breakpoint($breakpoint) {
-    @if $breakpoint == xs {
-      @media (max-width: 575.98px) { @content; }
-    }
-    @else if $breakpoint == sm {
-      @media (min-width: 576px) { @content; }
-    }
-    @else if $breakpoint == md {
-      @media (min-width: 768px) { @content; }
-    }
-    @else if $breakpoint == lg {
-      @media (min-width: 992px) { @content; }
-    }
-    @else if $breakpoint == xl {
-      @media (min-width: 1200px) { @content; }
-    }
-    @else if $breakpoint == xxl {
-        @media (min-width: 1400px) { @content; }
-    }
+  @if $breakpoint == xs {
+    @media (max-width: 575.98px) { @content; }
+  } @else if $breakpoint == sm {
+    @media (min-width: 576px) { @content; }
+  } @else if $breakpoint == md {
+    @media (min-width: 768px) { @content; }
+  } @else if $breakpoint == lg {
+    @media (min-width: 1024px) { @content; }
+  } @else if $breakpoint == xl {
+    @media (min-width: 1200px) { @content; }
+  } @else if $breakpoint == xxl {
+    @media (min-width: 1400px) { @content; }
+  }
 }
 
 @mixin header {
-    font-family: 'Bower';
-    font-size: 34px;
-    line-height: 1.25;
+  font-family: 'Bower';
+  font-size: 34px;
+  line-height: 1.25;
 
-    @include breakpoint('lg') {
-        font-size: 36px;
-    }
+  @include breakpoint('lg') {
+    font-size: 36px;
+  }
 
-    @include breakpoint('xl') {
-        font-size: 42px;
-    }
+  @include breakpoint('xl') {
+    font-size: 42px;
+  }
 
-    @include breakpoint('xxl') {
-        font-size: 45px;
-    }
-    
+  @include breakpoint('xxl') {
+    font-size: 45px;
+  }
 }
 
 @mixin header-text {
-    font-family: 'Bower';
-    font-size: 32px;
-    line-height: 1.25;
+  font-family: 'Bower';
+  font-size: 32px;
+  line-height: 1.25;
 
-    @include breakpoint('lg') {
-        font-size: 34px;
-    }
+  @include breakpoint('lg') {
+    font-size: 34px;
+  }
 
-    @include breakpoint('xl') {
-        font-size: 40px;
-    }
+  @include breakpoint('xl') {
+    font-size: 40px;
+  }
 }
 
 @mixin desc {
-    font-family: 'McKinseySans-light';
-    font-size: 18px;
-    font-weight: 400;
-    line-height: 1.6;
+  font-family: 'McKinseySans-light';
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.6;
 
-    @include breakpoint('lg') {
-        font-size: 22px;
-    }
+  @include breakpoint('lg') {
+    font-size: 22px;
+  }
 }
 
 @mixin title-text {
-    font-family: 'Bower';
-    font-size: 18px;
-    line-height: 1.25;
+  font-family: 'Bower';
+  font-size: 18px;
+  line-height: 1.25;
 
-    @include breakpoint('xl') {
-        font-size: 25px;
-    }
+  @include breakpoint('xl') {
+    font-size: 25px;
+  }
 }
 
-@mixin description-text{
-    font-family: 'McKinseySans-light';
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 1.6;
+@mixin description-text {
+  font-family: 'McKinseySans-light';
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
 
-    @include breakpoint('lg') {
-        font-size: 16px;
-    }
+  @include breakpoint('lg') {
+    font-size: 16px;
+  }
 }
-
 
 @mixin button-white {
-    @include description-text;
-    padding: 10px 15px;
-    color: $color_white;
-    background-color: rgba(256, 256, 256, 0.4);
-    border-radius: 25px;
-    text-decoration: none;
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+  @include description-text;
+  padding: 10px 15px;
+  color: $color_white;
+  background-color: rgba(256, 256, 256, 0.4);
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
 }
 
 @mixin button-blue {
-    @include description-text;
-    padding: 10px 15px;
-    color: $color_white;
-    background-color: $Blue;
-    border-radius: 25px;
-    text-decoration: none;
-    margin-top: 1rem !important;
-    margin-bottom: 1rem !important;
+  @include description-text;
+  padding: 10px 15px;
+  color: $color_white;
+  background-color: $Blue;
+  border-radius: 25px;
+  text-decoration: none;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
 }

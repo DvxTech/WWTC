@@ -1,3 +1,4 @@
+@use 'variables' as *;
 
 h1 {
 	font-size: 36px;
@@ -15,14 +16,10 @@ h3,
 h4,
 h5 {
 	margin-top: 20px;
-}
-
-h3,
-h4,
-h5 {
 	font-size: 18px;
 	margin-bottom: 20px;
 }
+
 // Typsnitt
 @mixin standard-font {
 	font-family: 'Open Sans', sans-serif;
@@ -31,7 +28,11 @@ h5 {
 	line-height: 28px;
 	color: $color_text;
 }
-@mixin banner-font {}
+
+@mixin banner-font {
+	// Add styles as needed
+}
+
 @mixin font-group($size, $color, $font-weight) {
 	font-size: $size;
 	color: $color;
@@ -39,9 +40,16 @@ h5 {
 }
 
 @font-face {
-  font-family: 'Bower-bold';
-  font-style: bold;
-  font-weight: 700;
-  font-stretch: 100%;
-  src: url('../../fonts/Bower-Bold.woff2') format('woff2');
+	font-family: 'Bower-bold';
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: 100%;
+	src: url('../../fonts/Bower-Bold.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'NunitoSans';
+	font-style: normal;
+	font-weight: 700;
+	src: url("../../fonts/Nunito-San.woff2") format('woff2');
 }

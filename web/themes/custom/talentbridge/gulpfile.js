@@ -5,7 +5,8 @@ let gulp = require('gulp'),
   postcss = require('gulp-postcss'),
   autoprefixer = require('autoprefixer'),
   browserSync = require('browser-sync').create()
-  const sass = require('gulp-sass')(require('sass'));
+  // const sass = require('gulp-sass')(require('sass'));
+  const sass = require('gulp-dart-sass');
 
 const paths = {
   scss: {

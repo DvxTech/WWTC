@@ -1,7 +1,5 @@
-/* http://meyerweb.com/eric/tools/css/reset/ 
-   v2.0 | 20110126
-   License: none (public domain)
-*/
+/* RESET: Based on Meyer Reset v2.0 with modern enhancements */
+
 html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
 a, abbr, acronym, address, big, cite, code,
@@ -15,61 +13,82 @@ article, aside, canvas, details, embed,
 figure, figcaption, footer, header, hgroup, 
 menu, nav, output, ruby, section, summary,
 time, mark, audio, video {
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font-size: 100%;
-    font: inherit;
-    vertical-align: baseline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 100%;
+  font: inherit;
+  vertical-align: baseline;
 }
-/* HTML5 display-role reset for older browsers */
+
+/* Set display block for HTML5 elements */
 article, aside, details, figcaption, figure, 
 footer, header, hgroup, menu, nav, section {
-    display: block;
+  display: block;
 }
-html {
-    width: 100%;
-    height: 100%;
+
+/* Core */
+html, body {
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: sans-serif;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
-body {
-    line-height: 1;
-    width: 100%;
-    height: 100%;
-    font-size: 14px;
-}
+
 a {
-    text-decoration: none;
+  text-decoration: none;
+  color: inherit;
 }
+
 b {
-    font-weight: 800;
+  font-weight: 800;
 }
-i{
-    font-style: italic;
+
+i {
+  font-style: italic;
 }
+
 strong {
-    font-weight: bold;
+  font-weight: bold;
 }
+
 ol, ul {
-    list-style: none;
+  list-style: none;
 }
+
 blockquote, q {
-    quotes: none;
+  quotes: none;
 }
-blockquote:before, blockquote:after,
-q:before, q:after {
-    content: '';
-    content: none;
+
+blockquote::before, blockquote::after,
+q::before, q::after {
+  content: '';
 }
+
 table {
-    border-collapse: collapse;
-    border-spacing: 0;
+  border-collapse: collapse;
+  border-spacing: 0;
 }
 
- input[type="submit"],  input[type="button"] {
-    border:none;
-    -webkit-appearance: none;
-    appearance: none;
+/* Inputs */
+input, button, textarea, select {
+  font: inherit;
+  border: none;
+  background: none;
+  outline: none;
 }
 
-/* END RESET */
+input[type="submit"], input[type="button"], button {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
 
+/* Box-sizing border-box globally */
+*, *::before, *::after {
+  box-sizing: border-box;
+}

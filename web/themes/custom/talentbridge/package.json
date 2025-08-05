@@ -29,14 +29,15 @@
     "gulp-autoprefixer": "^4.1.0",
     "gulp-clean-css": "3.9.4",
     "gulp-concat": "^2.6.1",
+    "gulp-dart-sass": "^1.1.0",
     "gulp-html-replace": "^1.6.2",
     "gulp-postcss": "^8.0.0",
     "gulp-rename": "^1.2.2",
-    "gulp-sass": "^5.1.0",
     "gulp-scss-lint": "^1.0.0",
     "gulp-sourcemaps": "^2.6.4",
     "gulp-uglify": "^3.0.0",
     "merge-stream": "^1.0.1",
-    "sass": "^1.68.0"
+    "sass": "^1.89.2",
+    "sass-loader": "^13.3.3"
   }
 }

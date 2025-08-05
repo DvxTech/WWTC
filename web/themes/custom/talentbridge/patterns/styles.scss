@@ -1,11 +1,2 @@
-@use './base/variables';
-@use './base/fonts';
-@use './base/reset';
-@use './base/mixins';
-@use './base/buttons';
-
-@use 'components/page';
-@use 'components/navbar';
-@use 'components/view.scss';
-@use 'components/node--type-job-posting.scss';
-
+@use './base' as *;
+@use './components' as *;
