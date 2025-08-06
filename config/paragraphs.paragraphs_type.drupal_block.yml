@@ -1,0 +1,10 @@
+uuid: 9c28751b-fbb7-4abc-9559-8880f0dacf34
+langcode: en
+status: true
+dependencies: {  }
+id: drupal_block
+label: 'drupal Block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -13,8 +13,8 @@ _core:
   default_config_hash: KWAiziL39uEzmOJEql_wbUP2RtqGceL3WM2CfxhMelE
 id: talentbridge_main_menu
 theme: talentbridge
-region: primary_menu
-weight: -6
+region: sidebar
+weight: -7
 provider: null
 plugin: 'system_menu_block:main'
 settings:

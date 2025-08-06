@@ -11,8 +11,8 @@ dependencies:
     - talentbridge
 id: talentbridge_mainmenupublic
 theme: talentbridge
-region: primary_menu
-weight: -9
+region: sidebar
+weight: -10
 provider: null
 plugin: 'system_menu_block:main-menu-public'
 settings:

@@ -1,0 +1,72 @@
+(function ($, Drupal, once) {
+    Drupal.behaviors.multiTransitionSlider = {
+      attach: function (context, settings) {
+        const sliderElements = once('multi-transition-slider', '.slider', context);
+        if (!sliderElements.length) return;
+  
+        const $slider = $(sliderElements);
+        const slides = $slider.find('.slide').toArray();
+        const $nextBtn = $slider.find('#nextSlide');
+        const $prevBtn = $slider.find('#prevSlide');
+        const $counter = $slider.find('#slideCounter');
+        const $dotsContainer = $slider.find('#sliderDots');
+  
+        let current = 0;
+        let interval = setInterval(showNextSlide, 4500);
+        let dots = [];
+  
+        function createDots() {
+          for (let i = 0; i < slides.length; i++) {
+            const $dot = $('<button></button>');
+            if (i === 0) $dot.addClass('active');
+            $dot.on('click', function () {
+              clearInterval(interval);
+              showSlide(i);
+            });
+            $dotsContainer.append($dot);
+            dots.push($dot);
+          }
+        }
+  
+        function updateDots() {
+          dots.forEach(($dot, i) => {
+            $dot.toggleClass('active', i === current);
+          });
+        }
+  
+        function updateCounter() {
+          $counter.text((current + 1) + ' / ' + slides.length);
+        }
+  
+        function showSlide(index) {
+          slides[current].classList.remove('active');
+          current = (index + slides.length) % slides.length;
+          slides[current].classList.add('active');
+          updateCounter();
+          updateDots();
+        }
+  
+        function showNextSlide() {
+          showSlide(current + 1);
+        }
+  
+        function showPrevSlide() {
+          showSlide(current - 1);
+        }
+  
+        $nextBtn.on('click', function () {
+          clearInterval(interval);
+          showNextSlide();
+        });
+  
+        $prevBtn.on('click', function () {
+          clearInterval(interval);
+          showPrevSlide();
+        });
+  
+        createDots();
+        updateCounter();
+      }
+    };
+  })(jQuery, Drupal, once);
+  

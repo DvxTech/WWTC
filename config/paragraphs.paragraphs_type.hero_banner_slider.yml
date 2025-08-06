@@ -1,0 +1,10 @@
+uuid: ab209c9d-add9-4455-9f77-b9ea5da46ace
+langcode: en
+status: true
+dependencies: {  }
+id: hero_banner_slider
+label: 'Hero banner Slider'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

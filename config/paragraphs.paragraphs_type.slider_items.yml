@@ -1,0 +1,10 @@
+uuid: abcc0f1d-80b4-4fab-97ee-c5792e07fbed
+langcode: en
+status: true
+dependencies: {  }
+id: slider_items
+label: Slider-Items
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

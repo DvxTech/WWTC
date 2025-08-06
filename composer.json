@@ -34,7 +34,9 @@
         "drupal/role_expire": "^4.1",
         "drupal/pathauto": "^1.13",
         "drupal/rules": "^4.0",
-        "drupal/smtp": "^1.4"
+        "drupal/smtp": "^1.4",
+        "drupal/paragraphs": "^1.19",
+        "drupal/block_field": "^1.0@RC"
     },
     "require-dev": {
         "drupal/core-dev": "^10"

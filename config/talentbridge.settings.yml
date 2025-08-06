@@ -5,7 +5,7 @@ features:
   favicon: 1
 logo:
   use_default: 0
-  path: 'public://talenthub.svg'
+  path: 'public://wwtc-logo.svg'
 favicon:
   use_default: 1
 mobile_menu_all_widths: 0

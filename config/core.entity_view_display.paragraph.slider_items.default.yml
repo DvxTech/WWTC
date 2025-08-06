@@ -1,0 +1,55 @@
+uuid: 303ec34b-c899-4709-85f3-d13d4435de8b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.slider_items.field_description
+    - field.field.paragraph.slider_items.field_image
+    - field.field.paragraph.slider_items.field_link
+    - field.field.paragraph.slider_items.field_title
+    - paragraphs.paragraphs_type.slider_items
+  module:
+    - image
+    - link
+    - text
+id: paragraph.slider_items.default
+targetEntityType: paragraph
+bundle: slider_items
+mode: default
+content:
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_image:
+    type: image_url
+    label: hidden
+    settings:
+      image_style: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_link:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

@@ -1,0 +1,18 @@
+uuid: 1f2d3590-83bd-4703-bd7d-ed1d8509eeec
+langcode: en
+status: true
+dependencies:
+  module:
+    - menu_ui
+third_party_settings:
+  menu_ui:
+    available_menus:
+      - main
+    parent: 'main:'
+name: 'Landing Page'
+type: landing_page
+description: null
+help: null
+new_revision: true
+preview_mode: 1
+display_submitted: true

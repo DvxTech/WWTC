@@ -11,8 +11,8 @@ dependencies:
     - talentbridge
 id: talentbridge_companyadmin
 theme: talentbridge
-region: primary_menu
-weight: -5
+region: sidebar
+weight: -6
 provider: null
 plugin: 'system_menu_block:company-admin'
 settings:

@@ -1,0 +1,39 @@
+uuid: 468951f0-b41c-40b7-8c98-13e80a99a3e1
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_contents
+    - node.type.landing_page
+    - paragraphs.paragraphs_type.drupal_block
+    - paragraphs.paragraphs_type.hero_banner_slider
+  module:
+    - entity_reference_revisions
+id: node.landing_page.field_contents
+field_name: field_contents
+entity_type: node
+bundle: landing_page
+label: Contents
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      hero_banner_slider: hero_banner_slider
+      drupal_block: drupal_block
+    negate: 0
+    target_bundles_drag_drop:
+      drupal_block:
+        weight: 4
+        enabled: true
+      hero_banner_slider:
+        weight: 3
+        enabled: true
+      slider_items:
+        weight: 4
+        enabled: false
+field_type: entity_reference_revisions

@@ -1,0 +1,34 @@
+uuid: 211fd8a0-e830-4bde-916e-af82e515f974
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_slider_items
+    - paragraphs.paragraphs_type.hero_banner_slider
+    - paragraphs.paragraphs_type.slider_items
+  module:
+    - entity_reference_revisions
+id: paragraph.hero_banner_slider.field_slider_items
+field_name: field_slider_items
+entity_type: paragraph
+bundle: hero_banner_slider
+label: Slider-Item
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      slider_items: slider_items
+    negate: 0
+    target_bundles_drag_drop:
+      hero_banner_slider:
+        weight: 3
+        enabled: false
+      slider_items:
+        weight: 4
+        enabled: true
+field_type: entity_reference_revisions

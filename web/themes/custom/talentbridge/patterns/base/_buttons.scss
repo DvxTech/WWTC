@@ -25,6 +25,14 @@
     &:hover {
       background-color: $Blue-2;
     }
+
+    a {
+      color: $color_white;
+
+      &:hover {
+        background-color: $Blue-2;
+      }
+    }
   }
 
   &--outline {

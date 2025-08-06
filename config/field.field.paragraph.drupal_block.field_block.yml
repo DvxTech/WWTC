@@ -1,0 +1,24 @@
+uuid: 07f584b8-d566-4ec4-9002-26c9dbeaa1a5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_block
+    - paragraphs.paragraphs_type.drupal_block
+  module:
+    - block_field
+id: paragraph.drupal_block.field_block
+field_name: field_block
+entity_type: paragraph
+bundle: drupal_block
+label: Block
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  selection: blocks
+  selection_settings:
+    plugin_ids: {  }
+field_type: block_field

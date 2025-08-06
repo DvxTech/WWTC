@@ -11,8 +11,8 @@ dependencies:
     - talentbridge
 id: talentbridge_companyhr
 theme: talentbridge
-region: primary_menu
-weight: -7
+region: sidebar
+weight: -8
 provider: null
 plugin: 'system_menu_block:company-hr'
 settings:

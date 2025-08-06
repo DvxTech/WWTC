@@ -6,9 +6,11 @@ global-styling:
       dist/css/styles.min.css: {}
       https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css: {}
   js:
+    dist/js/custom.js: {}
     dist/js/jquery.min.js: {}
     https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js: {}
     https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js: {}
   dependencies:    
     - core/jquery
     - core/drupal.dialog.ajax
+    - core/once

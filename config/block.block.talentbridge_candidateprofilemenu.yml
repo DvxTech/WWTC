@@ -11,8 +11,8 @@ dependencies:
     - talentbridge
 id: talentbridge_candidateprofilemenu
 theme: talentbridge
-region: primary_menu
-weight: -8
+region: sidebar
+weight: -9
 provider: null
 plugin: 'system_menu_block:candidate-profile-menu'
 settings:

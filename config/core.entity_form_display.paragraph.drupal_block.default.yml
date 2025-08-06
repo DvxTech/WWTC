@@ -1,0 +1,26 @@
+uuid: 3561972c-b7a7-4a81-be86-1f2d3d3f2fb9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.drupal_block.field_block
+    - paragraphs.paragraphs_type.drupal_block
+  module:
+    - block_field
+id: paragraph.drupal_block.default
+targetEntityType: paragraph
+bundle: drupal_block
+mode: default
+content:
+  field_block:
+    type: block_field_default
+    weight: 0
+    region: content
+    settings:
+      plugin_id: ''
+      settings: {  }
+      configuration_form: full
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
