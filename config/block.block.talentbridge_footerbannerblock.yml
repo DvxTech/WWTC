@@ -1,0 +1,21 @@
+uuid: 01087f65-2985-4b7d-a324-bf77100991e0
+langcode: en
+status: true
+dependencies:
+  module:
+    - footer_banner_block
+  theme:
+    - talentbridge
+id: talentbridge_footerbannerblock
+theme: talentbridge
+region: footer
+weight: -12
+provider: null
+plugin: footer_banner_block
+settings:
+  id: footer_banner_block
+  label: 'Footer Banner Block'
+  label_display: '0'
+  provider: footer_banner_block
+  footer_text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
+visibility: {  }

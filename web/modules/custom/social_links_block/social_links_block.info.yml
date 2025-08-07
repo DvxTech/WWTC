@@ -1,0 +1,5 @@
+name: 'Social Links Block'
+type: module
+description: 'Provides a configurable block to display social media icons.'
+core_version_requirement: ^10
+package: Custom

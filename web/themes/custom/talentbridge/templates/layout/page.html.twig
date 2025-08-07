@@ -94,25 +94,33 @@
         <div class="main-content">
           <a id="main-content" tabindex="-1"></a>
           {{ page.hero }}
-          <div class="container">
+          <div class="container-fluid">
+            {% if page.highlighted %}
             {{ page.highlighted }}
-            {{ page.breadcrumb }}
-
+            {% endif %}
             {% if page.sidebar %}
-              <div class="row">
-                <div class="col-lg-3 d-none d-lg-block">
-                  <div class="right-sidebar">
-                    {{ page.sidebar }}
-                  </div>
+              <div class="page-header">
+                <div class="row">
+                  <div class="col-md-12 page-title">{{ page['#title'] }}</div>
+                  {# <div class="col-md-12 breadcrumb-wrapper">{{ page.breadcrumb }}</div> #}
                 </div>
-                <main role="main" class="site-main col-lg-9">
-                  <div class="left-side-content">
-                    {{ page.content }}
+              </div>        
+              <div class="container page-content-wrapper">
+                <div class="row">
+                  <div class="col-lg-3 d-none d-lg-block">
+                    <div class="right-sidebar">
+                      {{ page.sidebar }}
+                    </div>
                   </div>
-                </main>
+                  <main role="main" class="site-main col-lg-9">
+                    <div class="left-side-content">
+                      {{ page.content }}
+                    </div>
+                  </main>
+                </div>
               </div>
             {% else %}
-              <main role="main">
+              <main role="main" class="">
                 {{ page.content }}
               </main>
             {% endif %}
@@ -126,7 +134,7 @@
     </div>
 
     <footer class="site-footer">
-      <div class="site-footer__inner container">
+      <div class="container">
         {{ page.footer }}
       </div>
     </footer>

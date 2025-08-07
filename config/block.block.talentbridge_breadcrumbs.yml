@@ -10,8 +10,8 @@ _core:
   default_config_hash: VhBzWb7lMRtIOg9G7VSw_0uopi-7zXeHq4vXqqV1HFE
 id: talentbridge_breadcrumbs
 theme: talentbridge
-region: disable
-weight: -3
+region: breadcrumb
+weight: -12
 provider: null
 plugin: system_breadcrumb_block
 settings:

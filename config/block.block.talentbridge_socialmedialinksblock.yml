@@ -1,0 +1,30 @@
+uuid: 6902579c-91f7-435f-b9d3-dd1110122f6b
+langcode: en
+status: true
+dependencies:
+  module:
+    - social_links_block
+  theme:
+    - talentbridge
+id: talentbridge_socialmedialinksblock
+theme: talentbridge
+region: footer
+weight: -9
+provider: null
+plugin: social_links_block
+settings:
+  id: social_links_block
+  label: 'Social Media Links Block'
+  label_display: '0'
+  provider: social_links_block
+  facebook_url: 'https://www.facebook.com/profile.php?id=61579024893336'
+  youtube_url: 'https://youtube.com/@connect_wwtc?si=wvOTuba6lQuURsSs'
+  instagram_url: 'https://www.instagram.com/connect_wwtc?utm_source=qr&igsh=MWZ5YXgzZDU3ajNuOA=='
+  linkedin_url: 'https://www.linkedin.com/company/connect-wwtc/?viewAsMember=true'
+  twitter_url: ''
+  pinterest_url: ''
+  whatsapp_url: ''
+  telegram_url: ''
+  threads_url: ''
+  x_url: ''
+visibility: {  }

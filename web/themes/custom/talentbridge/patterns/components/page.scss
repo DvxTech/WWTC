@@ -17,6 +17,37 @@ body {
     .social-bar {
         display: none;
     }
+
+    .page-header {
+        background-image: url('./../../img/banner1.jpg');
+        padding: 40px 0;
+        margin: 0;
+        border-top: 1px solid #999;
+        position: relative;
+        margin: 0 -16px;
+
+        .page-title {
+            font-size: 30px;
+            line-height: 38px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .breadcrumb-wrapper {
+            font-size: 14px;
+            color: #ff4f57;
+            border-radius: 0px;
+            background: transparent;
+            padding: 5px 0px;
+        }
+    }
+
+    .page-content-wrapper {
+        padding: 80px 0;
+    }
+
     .main-content {
         margin: 0px;
         width: 100%;
