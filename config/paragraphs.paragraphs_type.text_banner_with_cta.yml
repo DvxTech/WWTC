@@ -1,0 +1,10 @@
+uuid: 296027dd-5eba-42a7-9181-9cfa4d4438c1
+langcode: en
+status: true
+dependencies: {  }
+id: text_banner_with_cta
+label: 'Text Banner with CTA'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

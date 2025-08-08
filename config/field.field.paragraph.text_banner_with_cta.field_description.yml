@@ -1,0 +1,24 @@
+uuid: 1e010453-3cc3-4ab4-87af-b81bc27cd49d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_description
+    - filter.format.full_html
+    - paragraphs.paragraphs_type.text_banner_with_cta
+  module:
+    - text
+id: paragraph.text_banner_with_cta.field_description
+field_name: field_description
+entity_type: paragraph
+bundle: text_banner_with_cta
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text

@@ -101,7 +101,7 @@
       border: none;
       cursor: pointer;
       z-index: 10;
-      border-radius: 5px;
+      border-radius: 0px;
       transition: background-color 0.3s ease;
     }
 
@@ -110,11 +110,11 @@
     }
 
     .nav.prev {
-      left: 15px;
+      left: 0px;
     }
 
     .nav.next {
-      right: 15px;
+      right: 0px;
     }
     .slider-dots {
       position: absolute;

@@ -1,0 +1,55 @@
+uuid: 01340675-ef77-4b40-bab7-6951d2cb91f0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_banner_with_cta.field_cta
+    - field.field.paragraph.text_banner_with_cta.field_description
+    - field.field.paragraph.text_banner_with_cta.field_image
+    - field.field.paragraph.text_banner_with_cta.field_title
+    - paragraphs.paragraphs_type.text_banner_with_cta
+  module:
+    - image
+    - link
+    - text
+id: paragraph.text_banner_with_cta.default
+targetEntityType: paragraph
+bundle: text_banner_with_cta
+mode: default
+content:
+  field_cta:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_image:
+    type: image_url
+    label: hidden
+    settings:
+      image_style: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

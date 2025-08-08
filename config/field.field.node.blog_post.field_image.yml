@@ -1,17 +1,17 @@
-uuid: 669c5153-ec9e-4129-b97e-cc46bb210103
+uuid: 756b002c-7c15-45c9-83a1-96a24b75adf6
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.node.field_company_logo
-    - node.type.company_profile
+    - field.storage.node.field_image
+    - node.type.blog_post
   module:
     - image
-id: node.company_profile.field_company_logo
-field_name: field_company_logo
+id: node.blog_post.field_image
+field_name: field_image
 entity_type: node
-bundle: company_profile
-label: 'Company Logo'
+bundle: blog_post
+label: Image
 description: ''
 required: false
 translatable: false
