@@ -1,22 +1,22 @@
-uuid: ca4e3309-790f-418e-91b5-9a8914d9016f
+uuid: bfa16f86-9a60-468c-be41-e75fe72e1a3f
 langcode: en
 status: true
 dependencies:
   config:
-    - system.menu.footer-quick-links-menu
+    - system.menu.quick-links
   module:
     - system
   theme:
     - talentbridge
-id: talentbridge_footerquicklinksmenu_2
+id: talentbridge_quicklinks
 theme: talentbridge
 region: footer
-weight: -10
+weight: -11
 provider: null
-plugin: 'system_menu_block:footer-quick-links-menu'
+plugin: 'system_menu_block:quick-links'
 settings:
-  id: 'system_menu_block:footer-quick-links-menu'
-  label: 'Quick links menu'
+  id: 'system_menu_block:quick-links'
+  label: 'Quick Links'
   label_display: visible
   provider: system
   level: 1

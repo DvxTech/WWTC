@@ -11,7 +11,7 @@ _core:
 id: talentbridge_powered
 theme: talentbridge
 region: disable
-weight: -5
+weight: -9
 provider: null
 plugin: system_powered_by_block
 settings:

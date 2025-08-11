@@ -1,0 +1,21 @@
+uuid: 7fe11d62-8af5-491c-9339-f33a9954bc7a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.title_block.field_title
+    - paragraphs.paragraphs_type.title_block
+id: paragraph.title_block.default
+targetEntityType: paragraph
+bundle: title_block
+mode: default
+content:
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

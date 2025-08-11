@@ -1,0 +1,23 @@
+uuid: 2a7b6fe9-3a41-478c-9b51-376096c9fa52
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.title_block.field_title
+    - paragraphs.paragraphs_type.title_block
+id: paragraph.title_block.default
+targetEntityType: paragraph
+bundle: title_block
+mode: default
+content:
+  field_title:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

@@ -1,0 +1,27 @@
+uuid: 0c5ca9eb-5372-44d1-be30-3c98c4ebc876
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.text_block.field_text
+    - paragraphs.paragraphs_type.text_block
+  module:
+    - text
+id: paragraph.text_block.default
+targetEntityType: paragraph
+bundle: text_block
+mode: default
+content:
+  field_text:
+    type: text_textarea_with_summary
+    weight: 0
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

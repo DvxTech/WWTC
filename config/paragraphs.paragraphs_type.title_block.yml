@@ -1,0 +1,10 @@
+uuid: 84d09327-957e-4f61-9827-ebdd770350a5
+langcode: en
+status: true
+dependencies: {  }
+id: title_block
+label: 'Title Block'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

@@ -11,7 +11,7 @@ _core:
 id: talentbridge_syndicate
 theme: talentbridge
 region: disable
-weight: -5
+weight: -8
 provider: null
 plugin: node_syndicate_block
 settings:

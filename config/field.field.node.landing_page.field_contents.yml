@@ -8,6 +8,7 @@ dependencies:
     - paragraphs.paragraphs_type.drupal_block
     - paragraphs.paragraphs_type.hero_banner_slider
     - paragraphs.paragraphs_type.text_banner_with_cta
+    - paragraphs.paragraphs_type.text_block
   module:
     - entity_reference_revisions
 id: node.landing_page.field_contents
@@ -27,6 +28,7 @@ settings:
       hero_banner_slider: hero_banner_slider
       drupal_block: drupal_block
       text_banner_with_cta: text_banner_with_cta
+      text_block: text_block
     negate: 0
     target_bundles_drag_drop:
       drupal_block:
@@ -40,5 +42,8 @@ settings:
         enabled: false
       text_banner_with_cta:
         weight: 8
+        enabled: true
+      text_block:
+        weight: 10
         enabled: true
 field_type: entity_reference_revisions
