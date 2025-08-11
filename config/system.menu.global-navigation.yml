@@ -1,0 +1,8 @@
+uuid: 3e313ad2-717a-4f84-93b6-783852e1edf6
+langcode: en
+status: true
+dependencies: {  }
+id: global-navigation
+label: 'global Navigation '
+description: ''
+locked: false

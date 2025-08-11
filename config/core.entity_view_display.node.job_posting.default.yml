@@ -6,6 +6,7 @@ dependencies:
     - field.field.node.job_posting.field_application_deadline
     - field.field.node.job_posting.field_company_reference
     - field.field.node.job_posting.field_experience_required
+    - field.field.node.job_posting.field_image
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
     - field.field.node.job_posting.field_location
@@ -15,9 +16,11 @@ dependencies:
     - field.field.node.job_posting.field_salary_range
     - field.field.node.job_posting.field_skills
     - field.field.node.job_posting.field_status
+    - image.style.wide
     - node.type.job_posting
   module:
     - datetime
+    - image
     - options
     - text
     - user
@@ -50,6 +53,17 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: wide
+      image_loading:
+        attribute: eager
+    third_party_settings: {  }
+    weight: -1
     region: content
   field_job_description:
     type: text_default

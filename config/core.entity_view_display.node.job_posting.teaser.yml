@@ -7,6 +7,7 @@ dependencies:
     - field.field.node.job_posting.field_application_deadline
     - field.field.node.job_posting.field_company_reference
     - field.field.node.job_posting.field_experience_required
+    - field.field.node.job_posting.field_image
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
     - field.field.node.job_posting.field_location
@@ -16,15 +17,33 @@ dependencies:
     - field.field.node.job_posting.field_salary_range
     - field.field.node.job_posting.field_skills
     - field.field.node.job_posting.field_status
+    - image.style.medium
     - node.type.job_posting
   module:
+    - image
     - user
 id: node.job_posting.teaser
 targetEntityType: node
 bundle: job_posting
 mode: teaser
 content:
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: content
+      image_style: medium
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: -1
+    region: content
   flag_apply:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  flag_bookmark:
     settings: {  }
     third_party_settings: {  }
     weight: 10

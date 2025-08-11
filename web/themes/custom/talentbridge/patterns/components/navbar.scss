@@ -2,71 +2,89 @@
 @use '../base/mixins' as *;
 
 .header-wrapper {
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .menu-wrapper nav {
-    ul:not(.contextual-links) {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 16px;
-    }
+  ul:not(.contextual-links) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
 }
 
 .navigation .menu__item a.menu__link {
-    font-size: 14px;
-    font-weight: 700;
-    color: rgb(136, 136, 136);
-    font-family: 'NunitoSans';
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(136, 136, 136);
+  font-family: 'NunitoSans';
 }
 
 .site-header {
   min-height: 0px;
-    &__inner {
-        &__container {
-            height: 100px;
-        }
-        .mobile-buttons {
-          margin-top: 0;
-          display: flex;
-          align-items: center;
-        }
-    }
-    &__fixable {
-        box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
-        
-        &.is-fixed .site-header__inner__container {
-            height: unset;
-        }
-        &.is-fixed {
-          @include breakpoint(xl) { 
-            height: 150px;
-            min-width: 100%;
-          }
-          &:not(.is-expanded) {
-            pointer-events: auto;
-          }
-        }
+  border: none;
 
-    }
-    .site-branding {
-        display: contents;
+  &__inner {
+    background-color: base.$gunmetal;
 
-        &__name a {
-          color: base.$primary;
-        }
+    &__container {
+      height: 100px;
     }
-    .header-nav {
-      .primary-nav__menu {
-        @include breakpoint(xl) { 
-          display: none;
-        }
+
+    .mobile-buttons {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__fixable {
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+
+    &.is-fixed .site-header__inner__container {
+      height: unset;
+    }
+
+    &.is-fixed {
+      @include breakpoint(xl) {
+        height: 150px;
+        min-width: 100%;
+      }
+
+      &:not(.is-expanded) {
+        pointer-events: auto;
       }
     }
+
+  }
+
+  .site-branding {
+    display: contents;
+
+    &__name a {
+      color: base.$primary;
+    }
+    &__logo img {
+      width: 200px;
+      height: auto;
+      object-fit: cover;
+    }
+  }
+
+  .header-nav {
+    background-color: base.$gunmetal;
+    color: base.$color_white;
+
+    .primary-nav__menu {
+      @include breakpoint(xl) {
+        display: none;
+      }
+    }
+  }
 }
 
 @media (min-width: 75rem) {
