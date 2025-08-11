@@ -53,10 +53,14 @@
         <div class="hero-section_background" style="background-image: url('{{ file_url(content.field_image['#items'].entity.uri.value) }}')"></div>
         <div class="container text-center hero-section_content">
           <h1 class="hero-section_title">{{ content.field_title.0 }}</h1>
-          <p class="hero-section_desc">{{ content.field_description.0 }}</p>
-          {% for i in content.field_cta['#items']|keys %}
-            <a class="hero-section_cta button button--secondary" href="{{ content.field_cta[i]['#url'] }}">{{ content.field_cta[i]['#title'] }}</a>
-          {% endfor %}
+          {% if content.field_description.0 %}
+            <p class="hero-section_desc">{{ content.field_description.0 }}</p>
+          {% endif %}
+          {% if content.field_cta %}
+            {% for i in content.field_cta['#items']|keys %}
+              <a class="hero-section_cta button button--secondary" href="{{ content.field_cta[i]['#url'] }}">{{ content.field_cta[i]['#title'] }}</a>
+            {% endfor %}
+          {% endif %}
         </div>
       </section>
     {% endblock %}
