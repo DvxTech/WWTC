@@ -1,0 +1,54 @@
+uuid: 3c469cc5-3f36-4f3c-8131-89c841fbcece
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.testimonial_items.field_description
+    - field.field.paragraph.testimonial_items.field_designation
+    - field.field.paragraph.testimonial_items.field_image
+    - field.field.paragraph.testimonial_items.field_title
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.testimonial_items
+  module:
+    - image
+    - text
+id: paragraph.testimonial_items.default
+targetEntityType: paragraph
+bundle: testimonial_items
+mode: default
+content:
+  field_description:
+    type: text_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_designation:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 3
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

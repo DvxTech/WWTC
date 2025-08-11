@@ -1,0 +1,24 @@
+uuid: 7382d1fc-4fe6-4bc2-94d5-f6d18d0efe7b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_description
+    - filter.format.full_html
+    - paragraphs.paragraphs_type.testimonial_items
+  module:
+    - text
+id: paragraph.testimonial_items.field_description
+field_name: field_description
+entity_type: paragraph
+bundle: testimonial_items
+label: Description
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - full_html
+field_type: text

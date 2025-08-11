@@ -1,0 +1,46 @@
+uuid: d2df87be-55c4-4b46-9090-db455fd203d0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.testimonial_slider.field_image
+    - field.field.paragraph.testimonial_slider.field_items
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.testimonial_slider
+  module:
+    - image
+    - paragraphs
+id: paragraph.testimonial_slider.default
+targetEntityType: paragraph
+bundle: testimonial_slider
+mode: default
+content:
+  field_image:
+    type: image_image
+    weight: 0
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_items:
+    type: paragraphs
+    weight: 1
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      closed_mode: summary
+      autocollapse: none
+      closed_mode_threshold: 0
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+      features:
+        collapse_edit_all: collapse_edit_all
+        duplicate: duplicate
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

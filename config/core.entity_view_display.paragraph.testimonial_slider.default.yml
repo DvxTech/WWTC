@@ -1,0 +1,34 @@
+uuid: 3170f09b-573c-4bf1-bf5a-97ef61e207d9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.testimonial_slider.field_image
+    - field.field.paragraph.testimonial_slider.field_items
+    - paragraphs.paragraphs_type.testimonial_slider
+  module:
+    - entity_reference_revisions
+    - image
+id: paragraph.testimonial_slider.default
+targetEntityType: paragraph
+bundle: testimonial_slider
+mode: default
+content:
+  field_image:
+    type: image_url
+    label: hidden
+    settings:
+      image_style: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_items:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden: {  }

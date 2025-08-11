@@ -1,0 +1,52 @@
+uuid: e0ddb58d-82c3-4bab-9ad8-032f89f3826a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_items
+    - paragraphs.paragraphs_type.testimonial_items
+    - paragraphs.paragraphs_type.testimonial_slider
+  module:
+    - entity_reference_revisions
+id: paragraph.testimonial_slider.field_items
+field_name: field_items
+entity_type: paragraph
+bundle: testimonial_slider
+label: Items
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      testimonial_items: testimonial_items
+    negate: 0
+    target_bundles_drag_drop:
+      drupal_block:
+        weight: 8
+        enabled: false
+      hero_banner_slider:
+        weight: 9
+        enabled: false
+      slider_items:
+        weight: 10
+        enabled: false
+      testimonial_items:
+        weight: 12
+        enabled: true
+      testimonial_slider:
+        weight: 11
+        enabled: false
+      text_banner_with_cta:
+        weight: 12
+        enabled: false
+      text_block:
+        weight: 13
+        enabled: false
+      title_block:
+        weight: 14
+        enabled: false
+field_type: entity_reference_revisions

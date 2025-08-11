@@ -1,0 +1,19 @@
+uuid: ba697611-6a46-44e1-8240-db38d52452cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_designation
+    - paragraphs.paragraphs_type.testimonial_items
+id: paragraph.testimonial_items.field_designation
+field_name: field_designation
+entity_type: paragraph
+bundle: testimonial_items
+label: Designation
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

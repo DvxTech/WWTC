@@ -1,0 +1,10 @@
+uuid: 5aea3b23-1241-4e62-b149-d86df9376b78
+langcode: en
+status: true
+dependencies: {  }
+id: testimonial_items
+label: 'Testimonial items'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

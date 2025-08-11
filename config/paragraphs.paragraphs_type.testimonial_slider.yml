@@ -1,0 +1,10 @@
+uuid: d7a247fb-83a8-44e0-aced-e62a95716497
+langcode: en
+status: true
+dependencies: {  }
+id: testimonial_slider
+label: 'Testimonial slider'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

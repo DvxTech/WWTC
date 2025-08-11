@@ -1,0 +1,19 @@
+uuid: fb2be26f-50f4-4250-9515-4402f8aa6b65
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_title
+    - paragraphs.paragraphs_type.testimonial_items
+id: paragraph.testimonial_items.field_title
+field_name: field_title
+entity_type: paragraph
+bundle: testimonial_items
+label: Name
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

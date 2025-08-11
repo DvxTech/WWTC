@@ -4,7 +4,7 @@
 .block-views {
     margin-bottom: 40px;
     margin-top: 40px; 
-    
+
     .block__title {
         font-size: 36px;
         padding: 0px 0px 30px;
@@ -17,6 +17,8 @@
 .view-blogs {
     
     .blog-item {
+        margin-top: 7px;
+        margin-bottom: 7px;
         .views-field.views-field-nothing {
             height: 100%;
 
@@ -39,7 +41,8 @@
         }
     }
     .blog-item-text{
-        padding: 15px;  
+        padding: 15px; 
+        position: relative; 
     
         h3 {
             line-height: 26px;
@@ -53,6 +56,7 @@
                 text-decoration: none;
             }
         }
+
     }
 
     .blog-item-img {
