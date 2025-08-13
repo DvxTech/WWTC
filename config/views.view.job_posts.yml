@@ -855,7 +855,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"job-card\">\r\n<div class=\"job-card-image\">{{ field_image }}</div>\r\n<div class=\"job-card-content\">\r\n<div class=\"job-card-title\">{{ title }}</div>\r\n<div class=\"job-card-type\">{{ field_job_type }}</div>\r\n<div class=\"job-card-location\">{{ field_location }}</div>\r\n<div class=\"job-card-time\">{{ created }}</div>\r\n<div class=\"job-card-cta\"> {{ view_node }}</div>\r\n</div>\r\n</div>"
+            text: "<div class=\"job-card\">\r\n<div class=\"job-card-image\">{{ field_image }}</div>\r\n<div class=\"job-card-content\">\r\n<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i>  {{ field_location }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-time\"><i class=\"fa-regular fa-calendar\"></i>  {{ created }}</div>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i>  {{ field_job_type }}</div>\r\n<div class=\"job-card-cta\"> <i class=\"fa-solid fa-arrow-right\"></i>{{ view_node }}</div>\r\n</div>\r\n</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -892,6 +892,11 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: false
+      pager:
+        type: some
+        options:
+          offset: 0
+          items_per_page: 3
       filters:
         status:
           id: status
@@ -922,7 +927,7 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: col-md-4
+          row_class: 'col-md-4 job-card-wrapper'
           default_row_class: true
           type: ul
           wrapper_class: 'item-list container'
@@ -931,6 +936,7 @@ display:
         type: fields
         options: {  }
       defaults:
+        pager: false
         style: false
         row: false
         relationships: false
@@ -972,7 +978,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - url.query_args
         - user
         - 'user.node_grants:view'
         - user.permissions

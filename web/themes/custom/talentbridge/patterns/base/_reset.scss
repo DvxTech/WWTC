@@ -39,6 +39,12 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+@media (min-width: 1400px) {
+  .container {
+      width: 1170px !important;
+  }
+}
+
 a {
   text-decoration: none;
   color: inherit;
