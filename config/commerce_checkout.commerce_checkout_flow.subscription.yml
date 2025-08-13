@@ -1,0 +1,15 @@
+uuid: 66d75480-67cb-4a0c-9788-fb087e09779e
+langcode: en
+status: true
+dependencies: {  }
+label: Subscription
+id: subscription
+plugin: multistep_default
+configuration:
+  display_checkout_progress: true
+  display_checkout_progress_breadcrumb_links: false
+  display_sidebar_checkout_complete: false
+  guest_order_assign: false
+  guest_new_account: false
+  guest_new_account_notify: false
+  panes: {  }
