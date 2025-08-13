@@ -1,9 +1,25 @@
 login_redirection:
   anonymous: null
-  authenticated: /
+  authenticated: /user
   content_editor: /
   administrator: /
-  candidate: /
-  company_hr: /
-  company_admin: /
+  candidate: /user
+  company_hr: /user
+  company_admin: /user
+  aquastart: /user
+  hydroboost: /user
+  bluestream_placement: /user
+  aquaadvance: /user
+  waterpro_global: /user
+  ecochampion: /user
+  streamline_starter: /user
+  flowpro_access: /user
+  legacy_partner: /user
+  smarthire_flex: /user
+  aquaelite: /user
+  greenworks_collaboration: /user
+  interview_preparation_20_min_vc: /user
+  resume_screening_curation: /user
+  reference_checks: /user
+  featured_job_boost: /user
 exclude_urls: ''

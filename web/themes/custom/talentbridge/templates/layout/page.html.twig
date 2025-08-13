@@ -120,7 +120,13 @@
                 </div>
               </div>
             {% else %}
-              <main role="main" class="">
+            <div class="page-header">
+                <div class="row">
+                  <div class="col-md-12 page-title">{{ page['#title'] }}</div>
+                  {# <div class="col-md-12 breadcrumb-wrapper">{{ page.breadcrumb }}</div> #}
+                </div>
+              </div>        
+              <main role="main" class="container">
                 {{ page.content }}
               </main>
             {% endif %}

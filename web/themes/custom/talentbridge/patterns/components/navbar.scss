@@ -60,6 +60,45 @@
       }
     }
 
+    .primary-nav{
+      &__menu {
+        &-item {
+          a,
+          span {
+            font-size: 14px;
+            font-weight: 700;
+            color: base.$color_white;
+            font-family: 'NunitoSans';
+          }
+        }
+ 
+        &-link,
+        &-link--nolink {
+          &:hover {
+            span {
+              color: base.$secondary;
+            }
+          }
+        }
+        &-link-inner{
+          &::after {
+            display: none;
+          }
+        }
+
+        &--level-2 {
+          @include breakpoint(lg) {
+            padding: 7px 12px !important;
+            background-color: #282828 !important;
+          }
+        }
+      }
+      &__button-toggle {
+        @include breakpoint(lg) {
+          display: none; 
+        }
+      }
+    }
   }
 
   .site-branding {
@@ -79,11 +118,11 @@
     background-color: base.$gunmetal;
     color: base.$color_white;
 
-    .primary-nav__menu {
-      @include breakpoint(xl) {
-        display: none;
-      }
-    }
+    // .primary-nav__menu {
+    //   @include breakpoint(xl) {
+    //     display: none;
+    //   }
+    // }
   }
 }
 
