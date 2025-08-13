@@ -1,0 +1,10 @@
+uuid: d93af1ec-40cb-411e-8a6c-1960da97c33b
+langcode: en
+status: true
+dependencies: {  }
+id: two_column_paragraph
+label: 'Two column paragraph'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

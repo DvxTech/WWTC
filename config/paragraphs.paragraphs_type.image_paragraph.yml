@@ -1,0 +1,10 @@
+uuid: 1256e591-86dc-4a64-8e88-31981078ba8e
+langcode: en
+status: true
+dependencies: {  }
+id: image_paragraph
+label: 'Image paragraph'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

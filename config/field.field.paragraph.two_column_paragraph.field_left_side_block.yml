@@ -1,0 +1,55 @@
+uuid: 3b9cda64-da9f-4e90-aa87-228cbbd96504
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_left_side_block
+    - paragraphs.paragraphs_type.text_block
+    - paragraphs.paragraphs_type.two_column_paragraph
+  module:
+    - entity_reference_revisions
+id: paragraph.two_column_paragraph.field_left_side_block
+field_name: field_left_side_block
+entity_type: paragraph
+bundle: two_column_paragraph
+label: Left-side-block
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      text_block: text_block
+    negate: 0
+    target_bundles_drag_drop:
+      drupal_block:
+        weight: 10
+        enabled: false
+      hero_banner_slider:
+        weight: 11
+        enabled: false
+      slider_items:
+        weight: 12
+        enabled: false
+      testimonial_items:
+        weight: 13
+        enabled: false
+      testimonial_slider:
+        weight: 14
+        enabled: false
+      text_banner_with_cta:
+        weight: 15
+        enabled: false
+      text_block:
+        weight: 16
+        enabled: true
+      title_block:
+        weight: 17
+        enabled: false
+      two_column_paragraph:
+        weight: 18
+        enabled: false
+field_type: entity_reference_revisions
