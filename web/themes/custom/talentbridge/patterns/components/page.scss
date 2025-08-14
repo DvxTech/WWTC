@@ -11,6 +11,20 @@ body {
     color: #444;
 }
 
+.min-container {
+    max-width: 800px;
+    padding: 16px;
+    margin: 0 auto;
+} 
+
+.user-form {
+    .form-text,
+    .form-email,
+    .form-file {
+        width: 100%;
+    }
+}
+
 .page-wrapper {
     min-width: 100%;
 

@@ -1,8 +1,40 @@
 <?php
 
+/**
+ * @file
+ * role_registration.module
+ */
+
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
 use Drupal\group\Entity\Group;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function role_registration_form_user_login_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form['#form_id'] == 'user_login_form') {
+    // Add our own "Candidate Registration" link section.
+    $form['more-links']['register_button'] = [
+      '#type' => 'link',
+      '#title' => t('Create Candidate Account'),
+      '#url' => Url::fromUri('internal:/register/candidate'),
+      '#attributes' => [
+        'class' => ['register-button', 'button', 'button--secondary'],
+      ],
+    ];
+
+    $form['more-links']['register_company_button'] = [
+      '#type' => 'link',
+      '#title' => t('Register Your Business'),
+      '#url' => Url::fromUri('internal:/register/company'),
+      '#attributes' => [
+        'class' => ['register-button', 'button', 'button--secondary'],
+      ],
+    ];
+  }
+}
 
 /**
  * Alter user register form: show fields based on custom registration path.
@@ -50,7 +82,7 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
       }
     }
 
-     // Add submit handler to create group after user registration
+    // Add submit handler to create group after user registration.
     $form['actions']['submit']['#submit'][] = 'role_registration_register_company_admin_submit';
   }
 }

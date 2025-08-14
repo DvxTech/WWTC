@@ -66,18 +66,33 @@
         &_title {
           letter-spacing: 2px;
           font-weight: 900;
-          font-size: 52px;
+          font-size: 34px;
           color: rgb(255, 255, 255);
           text-transform: uppercase;
           transition: all;
+          padding: 0 16px;
+
+          @include breakpoint(md) {
+            font-size: 46px;
+          }
+          @include breakpoint(xl) {
+            font-size: 52px;
+          }
         }
 
         &_desc {
-          font-size: 14px;
+          font-size: 18px;
           font-family: "Nunito Sans", sans-serif;
           margin: 0;
           line-height: 24px;
           font-weight: 400;
+          padding: 0 16px;
+          @include breakpoint(md) {
+            font-size: 20px;
+          }
+          @include breakpoint(xl) {
+            font-size: 18px;
+          }
         }
       }
     }
@@ -96,8 +111,8 @@
       top: 50%;
       transform: translateY(-50%);
       font-size: 30px;
-      padding: 10px;
-      background-color: rgba(0, 0, 0, 0.5);
+      padding: 10px 15px;
+      background-color: rgba(0, 0, 0, 0.3);
       color: white;
       border: none;
       cursor: pointer;
@@ -138,7 +153,9 @@
     }
 
     .slider-dots button.active {
-      background-color: #ffffff;
+      background-color: base.$color_white;
+      width: 30px;
+      border-radius: 12px;
     }
   }
 }

@@ -79,6 +79,10 @@
               color: base.$secondary;
             }
           }
+
+          &:focus {
+            outline: none;
+          }
         }
         &-link-inner{
           &::after {
@@ -87,15 +91,22 @@
         }
 
         &--level-2 {
-          @include breakpoint(lg) {
+          @include breakpoint(xl) {
             padding: 7px 12px !important;
             background-color: #282828 !important;
           }
         }
       }
       &__button-toggle {
-        @include breakpoint(lg) {
+        @include breakpoint(xl) {
           display: none; 
+        }
+
+        .icon--menu-toggle {
+          &::before,
+          &::after {
+            border-color: base.$color_white;
+          }
         }
       }
     }
@@ -108,9 +119,13 @@
       color: base.$primary;
     }
     &__logo img {
-      width: 200px;
+      width: 150px;
       height: auto;
+      max-height: 100px;
       object-fit: cover;
+        @include breakpoint(md) {
+          width: 200px;
+        }
     }
   }
 
@@ -118,11 +133,53 @@
     background-color: base.$gunmetal;
     color: base.$color_white;
 
-    // .primary-nav__menu {
-    //   @include breakpoint(xl) {
-    //     display: none;
-    //   }
-    // }
+    &.is-active {
+      border-top: 0px;
+      padding-top: 20%;
+
+       @include breakpoint(xl) { 
+        padding-top: 0;
+       }
+    }
+  }
+}
+
+.secondary-nav {
+  &__menu {
+    align-items: flex-start;
+    flex-direction: column;
+
+    @include breakpoint(xl) {
+      flex-direction: row;
+    }
+
+    a {
+      &:hover {
+        color: base.$secondary;
+        text-decoration: none;
+        &::after {
+          border: none;
+        }
+      }
+    }
+  }
+}
+
+.mobile-buttons {
+  .mobile-nav {
+    &-button {
+      &__label {
+        display: none;
+      }
+      &__icon {
+        border-color: base.$color_white;
+
+        &::before,
+        &::after {
+          border-color: base.$color_white;
+        }
+      }
+    }
   }
 }
 
