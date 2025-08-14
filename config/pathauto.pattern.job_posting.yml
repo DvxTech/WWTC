@@ -1,0 +1,22 @@
+uuid: 36dea0ec-61a9-4989-a92c-68ddfda2624e
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: job_posting
+label: 'Job Posts'
+type: 'canonical_entities:node'
+pattern: '/job/[node:title]'
+selection_criteria:
+  9ceb27bc-aa07-4297-b777-358f6b8b0a42:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 9ceb27bc-aa07-4297-b777-358f6b8b0a42
+    context_mapping:
+      node: node
+    bundles:
+      job_posting: job_posting
+selection_logic: and
+weight: -5
+relationships: {  }

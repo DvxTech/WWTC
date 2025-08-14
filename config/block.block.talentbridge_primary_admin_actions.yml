@@ -8,8 +8,8 @@ _core:
   default_config_hash: Q9_2whdOj1YIomfvsIfopROW4FT_X5pY0DjdOiOaQ5U
 id: talentbridge_primary_admin_actions
 theme: talentbridge
-region: primary_menu
-weight: -4
+region: disable
+weight: -5
 provider: null
 plugin: local_actions_block
 settings:

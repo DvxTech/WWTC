@@ -9,7 +9,7 @@ _core:
 id: talentbridge_page_title
 theme: talentbridge
 region: disable
-weight: -11
+weight: -9
 provider: null
 plugin: page_title_block
 settings:

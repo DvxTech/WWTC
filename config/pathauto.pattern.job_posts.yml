@@ -1,0 +1,22 @@
+uuid: 84c520c7-92ed-4521-bca3-3620cb79d1b2
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: job_posts
+label: 'Job Posts'
+type: 'canonical_entities:node'
+pattern: '/blog/[node:title]'
+selection_criteria:
+  b7d533b7-cbda-4052-bbb3-8a2bb62228d4:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: b7d533b7-cbda-4052-bbb3-8a2bb62228d4
+    context_mapping:
+      node: node
+    bundles:
+      blog_post: blog_post
+selection_logic: and
+weight: -5
+relationships: {  }

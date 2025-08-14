@@ -306,7 +306,7 @@ display:
         title: Companies
         description: ''
         weight: -49
-        enabled: true
+        enabled: false
         expanded: false
         menu_name: main
         parent: ''

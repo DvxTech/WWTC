@@ -1,0 +1,22 @@
+uuid: 24294878-168c-491d-ad1d-21eb428df083
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+id: company
+label: Company
+type: 'canonical_entities:group'
+pattern: '/company/[group:title]'
+selection_criteria:
+  262a1566-acf4-4e85-88a9-db79e1ef54c5:
+    id: 'entity_bundle:group'
+    negate: false
+    uuid: 262a1566-acf4-4e85-88a9-db79e1ef54c5
+    context_mapping:
+      group: group
+    bundles:
+      company: company
+selection_logic: and
+weight: -5
+relationships: {  }
