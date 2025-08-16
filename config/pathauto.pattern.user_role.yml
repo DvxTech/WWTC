@@ -7,7 +7,7 @@ dependencies:
 id: user_role
 label: 'User Role'
 type: 'canonical_entities:user'
-pattern: '/[user:name]'
+pattern: '/u/[user:name]'
 selection_criteria: {  }
 selection_logic: and
 weight: 0

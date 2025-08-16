@@ -1,0 +1,14 @@
+uuid: 9b821ad6-bf0f-478b-94eb-16e5959ececa
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.wwtc_editor
+  module:
+    - user
+id: user_add_role_action.wwtc_editor
+label: 'Add the WWTC editor role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: wwtc_editor

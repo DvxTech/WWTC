@@ -1,0 +1,14 @@
+uuid: e8a6b256-ada8-4269-9edf-289651fa2e3d
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.wwtc_editor
+  module:
+    - user
+id: user_remove_role_action.wwtc_editor
+label: 'Remove the WWTC editor role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: wwtc_editor
