@@ -196,3 +196,43 @@
     display: none;
   }
 }
+
+.cart--cart-block {
+  .cart-block {
+    &--summary {
+      &__count {
+        position: absolute;
+        top: -2px;
+        background-color: base.$primary;
+        right: -20px;
+        font-size: 7px;
+        color: #fff;
+        display: block;
+        border-radius: 10px;
+        padding: 0px 3px;
+        border: 1px solid #fff;
+      }
+    }
+    &--contents {
+      &__items {
+        .views-table {
+          margin: 0px;
+          td.views-field {
+            padding: 0px;
+          }
+        }
+      }
+      &__links {
+        a {
+            display: block;
+            padding: 7px;
+            width: 100%;
+            text-align: center;
+            background-color: base.$primary;
+            color: base.$color_white;
+        }
+      }
+    }
+  }
+
+}

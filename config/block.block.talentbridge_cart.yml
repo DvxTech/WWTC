@@ -1,0 +1,22 @@
+uuid: fe3269fb-0972-4e2a-852f-c4a7cc51386e
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_cart
+  theme:
+    - talentbridge
+id: talentbridge_cart
+theme: talentbridge
+region: secondary_menu
+weight: 0
+provider: null
+plugin: commerce_cart
+settings:
+  id: commerce_cart
+  label: Cart
+  label_display: '0'
+  provider: commerce_cart
+  dropdown: true
+  show_if_empty: true
+visibility: {  }

@@ -47,13 +47,13 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
   if (strpos($current_path, '/register/candidate') === 0) {
     $form['#title'] = t('Register as Candidate');
 
-    // Assign role
+    // Assign role.
     $form['account']['roles'] = [
       '#type' => 'value',
       '#value' => ['candidate'],
     ];
 
-    // Show only relevant fields
+    // Show only relevant fields.
     $allowed_fields = ['field_full_name', 'field_phone_number', 'field_resume'];
 
     foreach ($form as $key => $element) {
