@@ -1,0 +1,29 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+.node-form {
+    .form-text,
+    .form-file,
+    .form-number,
+    .form-date {
+        width: 100%;
+        border: 1px solid base.$border-color;
+    }
+    .form-textarea {
+        margin-top: .25rem;
+        font-size: .875em;
+        color: #6c757d;
+        border: none !important;
+        outline: 1px solid base.$border-color;
+    }
+    .field--type-entity-reference {
+        .field-multiple-table {
+            margin: 0px;
+        }
+        .tabledrag-toggle-weight-wrapper {
+            display: none;
+        }
+        .field-add-more-submit {
+            border: 1px solid base.$border-color;
+        }
+    }
+}
