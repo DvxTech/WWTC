@@ -18,6 +18,18 @@
             flex-basis: 100%;
         }
     }
+    .header-detail {
+        .job-type{
+            display: inline;
+            font-size: 12px;
+            color: #fff;
+            text-transform: uppercase;
+            background: #2c3e50 !important;
+            border-radius: 50px;
+            margin-left: 0;
+            padding: 7px 18px;
+        }
+    }
     .flag {
         flex-basis: 100%;
         display: flex;
@@ -33,6 +45,7 @@
             text-align: center;
             font-weight: 700;
             width: 100%;
+            text-decoration: none;
         }
     }
 }

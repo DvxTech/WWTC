@@ -1078,8 +1078,8 @@ display:
           entity_type: node
           entity_field: title
           plugin_id: field
-          label: Title
-          exclude: false
+          label: ''
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -1111,7 +1111,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1144,7 +1144,7 @@ display:
           entity_field: gid
           plugin_id: field
           label: 'Company Name'
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -1207,7 +1207,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: 'Job Type'
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -1268,8 +1268,8 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Location
-          exclude: false
+          label: ''
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -1301,7 +1301,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1331,8 +1331,8 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Skills
-          exclude: false
+          label: ''
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -1364,7 +1364,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1386,8 +1386,58 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        nothing:
-          id: nothing
+        link_flag:
+          id: link_flag
+          table: flagging
+          field: link_flag
+          relationship: flag_relationship
+          group_type: group
+          admin_label: ''
+          entity_type: flagging
+          plugin_id: flag_link
+          label: Bookmark
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+        nothing_1:
+          id: nothing_1
           table: views
           field: nothing
           relationship: none
@@ -1395,10 +1445,10 @@ display:
           admin_label: ''
           plugin_id: custom
           label: ''
-          exclude: true
+          exclude: false
           alter:
             alter_text: true
-            text: '<a href="/node/{{ nid }}">View</a>'
+            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_location }}</div>\r\n<div class=\"views-field-link-flag\">{{ link_flag }}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -1435,56 +1485,6 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: false
-        link_flag:
-          id: link_flag
-          table: flagging
-          field: link_flag
-          relationship: flag_relationship
-          group_type: group
-          admin_label: ''
-          entity_type: flagging
-          plugin_id: flag_link
-          label: Bookmark
-          exclude: false
-          alter:
-            alter_text: false
-            text: ''
-            make_link: false
-            path: ''
-            absolute: false
-            external: false
-            replace_spaces: false
-            path_case: none
-            trim_whitespace: false
-            alt: ''
-            rel: ''
-            link_class: ''
-            prefix: ''
-            suffix: ''
-            target: ''
-            nl2br: false
-            max_length: 0
-            word_boundary: true
-            ellipsis: true
-            more_link: false
-            more_link_text: ''
-            more_link_path: ''
-            strip_tags: false
-            trim: false
-            preserve_tags: ''
-            html: false
-          element_type: ''
-          element_class: ''
-          element_label_type: ''
-          element_label_class: ''
-          element_label_colon: false
-          element_wrapper_type: ''
-          element_wrapper_class: ''
-          element_default_classes: true
-          empty: ''
-          hide_empty: false
-          empty_zero: false
-          hide_alter_empty: true
       filters:
         status:
           id: status
@@ -1705,7 +1705,21 @@ display:
         operator: AND
         groups:
           1: AND
+      style:
+        type: html_list
+        options:
+          grouping: {  }
+          row_class: 'job-card-wrapper-horizontal job-card'
+          default_row_class: false
+          type: ul
+          wrapper_class: item-list
+          class: px-2
+      row:
+        type: fields
+        options: {  }
       defaults:
+        style: false
+        row: false
         relationships: false
         fields: false
         filters: false

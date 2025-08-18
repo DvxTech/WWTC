@@ -103,8 +103,8 @@
         <div class="header-detail row">               
           <div class="header-content pull-left col-md-6 col-sm-12 col-xs-12">
             <h3>{{ label }}</h3>
-            <span>{{ content.field_job_type }}</span>
-            <p><span>Date Posted: {{ date }}</span></p>
+            <span class="job-type">{{ content.field_job_type.0 }}</span>
+            <p><span class="created-date">Date Posted: {{ date }}</span></p>
           </div>
           {# <div class="detail-company pull-right text-right col-md-6 col-sm-12 col-xs-12">
             <div class="img-thum">
