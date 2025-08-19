@@ -42,3 +42,33 @@ function talentbridge_theme_suggestions_alter(array &$suggestions, array $variab
     }
   }
 }
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  // Load current user's active carts.
+  $carts = \Drupal::service('commerce_cart.cart_provider')->getCarts();
+
+  if (!empty($carts)) {
+    foreach ($carts as $cart) {
+      if ($cart->getItems()) {
+        if (isset($form['actions']['submit'])) {
+          // Remove the Add to Cart button.
+          unset($form['actions']['submit']);
+
+          // Add "Go to Cart" link.
+          $form['actions']['go_to_cart'] = [
+            '#type' => 'link',
+            '#title' => t('Go to cart'),
+            '#url' => Url::fromRoute('commerce_cart.page'),
+            '#attributes' => [
+              'class' => ['button', 'button--secondary'],
+            ],
+          ];
+        }
+        break;
+      }
+    }
+  }
+}
