@@ -24,6 +24,7 @@ dependencies:
     - file
     - image
     - link
+    - path
     - text
     - user
 _core:
@@ -40,30 +41,14 @@ content:
     third_party_settings: {  }
   field_candidate_profile_visibili:
     type: boolean_checkbox
-    weight: 12
+    weight: 10
     region: content
     settings:
       display_label: true
     third_party_settings: {  }
-  field_company_name:
-    type: string_textfield
-    weight: 6
-    region: content
-    settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_company_website:
-    type: link_default
-    weight: 7
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
   field_education:
     type: text_textarea
-    weight: 14
+    weight: 12
     region: content
     settings:
       rows: 5
@@ -71,7 +56,7 @@ content:
     third_party_settings: {  }
   field_experience_summary:
     type: string_textarea
-    weight: 10
+    weight: 8
     region: content
     settings:
       rows: 5
@@ -87,7 +72,7 @@ content:
     third_party_settings: {  }
   field_languages_known:
     type: entity_reference_autocomplete
-    weight: 15
+    weight: 13
     region: content
     settings:
       match_operator: CONTAINS
@@ -97,7 +82,7 @@ content:
     third_party_settings: {  }
   field_linkedin_profile_url:
     type: link_default
-    weight: 17
+    weight: 14
     region: content
     settings:
       placeholder_url: ''
@@ -113,7 +98,7 @@ content:
     third_party_settings: {  }
   field_preferred_locations:
     type: entity_reference_autocomplete
-    weight: 11
+    weight: 9
     region: content
     settings:
       match_operator: CONTAINS
@@ -123,7 +108,7 @@ content:
     third_party_settings: {  }
   field_profile_photo:
     type: entity_reference_autocomplete
-    weight: 13
+    weight: 11
     region: content
     settings:
       match_operator: CONTAINS
@@ -148,23 +133,19 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_subscription_plan:
-    type: entity_reference_autocomplete
-    weight: 16
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   language:
-    weight: 8
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  path:
+    type: path
+    weight: 15
     region: content
     settings: {  }
     third_party_settings: {  }
   timezone:
-    weight: 9
+    weight: 7
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -178,4 +159,8 @@ content:
     third_party_settings: {  }
 hidden:
   contact: true
+  customer_profiles: true
   field_company_description: true
+  field_company_name: true
+  field_company_website: true
+  field_subscription_plan: true
