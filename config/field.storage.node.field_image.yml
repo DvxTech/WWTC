@@ -18,7 +18,7 @@ settings:
   display_default: true
   uri_scheme: public
   default_image:
-    uuid: 24a82ddb-3a94-4b34-aeb0-505c57cc5eb0
+    uuid: ''
     alt: 'Job Post'
     title: ''
     width: 498

@@ -80,6 +80,24 @@ body {
 }
 
 .blog-page {
+
+    &-details {
+        padding: 8px 16px;
+    }
+
+    &-location,
+    &-postdate {
+        color: #999;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        margin-right: 10px;
+
+        i {
+            margin-right: 7px;
+        }
+    }
+
     &-image {
         img {
             margin: 16px auto;
