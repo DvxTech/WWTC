@@ -5,14 +5,14 @@ dependencies:
   module:
     - node
 id: job_posts
-label: 'Job Posts'
+label: 'Blog Posts'
 type: 'canonical_entities:node'
 pattern: '/blog/[node:title]'
 selection_criteria:
-  b7d533b7-cbda-4052-bbb3-8a2bb62228d4:
+  8dd64712-e857-48cb-b233-91d6c0c7306a:
     id: 'entity_bundle:node'
     negate: false
-    uuid: b7d533b7-cbda-4052-bbb3-8a2bb62228d4
+    uuid: 8dd64712-e857-48cb-b233-91d6c0c7306a
     context_mapping:
       node: node
     bundles:

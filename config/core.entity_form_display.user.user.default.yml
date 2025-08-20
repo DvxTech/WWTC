@@ -3,7 +3,6 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.user.user.field_candidate_profile_visibili
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
@@ -14,10 +13,8 @@ dependencies:
     - field.field.user.user.field_linkedin_profile_url
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_locations
-    - field.field.user.user.field_profile_photo
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
-    - field.field.user.user.field_subscription_plan
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -38,13 +35,6 @@ content:
     weight: 2
     region: content
     settings: {  }
-    third_party_settings: {  }
-  field_candidate_profile_visibili:
-    type: boolean_checkbox
-    weight: 10
-    region: content
-    settings:
-      display_label: true
     third_party_settings: {  }
   field_education:
     type: text_textarea
@@ -106,16 +96,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_profile_photo:
-    type: entity_reference_autocomplete
-    weight: 11
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
   field_resume_upload:
     type: file_generic
     weight: 3
@@ -163,4 +143,3 @@ hidden:
   field_company_description: true
   field_company_name: true
   field_company_website: true
-  field_subscription_plan: true

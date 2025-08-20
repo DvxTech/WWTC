@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.user.user_link
-    - field.field.user.user.field_candidate_profile_visibili
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
@@ -15,10 +14,8 @@ dependencies:
     - field.field.user.user.field_linkedin_profile_url
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_locations
-    - field.field.user.user.field_profile_photo
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
-    - field.field.user.user.field_subscription_plan
     - field.field.user.user.user_picture
   module:
     - user
@@ -39,7 +36,6 @@ content:
     region: content
 hidden:
   customer_profiles: true
-  field_candidate_profile_visibili: true
   field_company_description: true
   field_company_name: true
   field_company_website: true
@@ -49,10 +45,8 @@ hidden:
   field_linkedin_profile_url: true
   field_phone_number: true
   field_preferred_locations: true
-  field_profile_photo: true
   field_resume_upload: true
   field_skills: true
-  field_subscription_plan: true
   member_for: true
   role_expire: true
   user_picture: true
