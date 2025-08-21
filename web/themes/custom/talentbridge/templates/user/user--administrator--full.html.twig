@@ -23,9 +23,15 @@
     <div class="my-5 user-profile">
     <div class="row g-4">
         <!-- Profile Picture -->
+        {% if content.user_picture.0 is not empty %}
         <div class="col-md-3 text-center user-profile__picture">
         {{ content.user_picture }}
         </div>
+        {% else %}
+            <div class="col-md-3 text-center user-profile__picture">
+                <img src="/themes/custom/talentbridge/img/profile-picture-vector.jpg" alt="{{ content.field_full_name.0 }}">
+            </div>
+        {% endif %}
 
         <!-- Profile Info -->
         <div class="col-md-9 user-profile__info">

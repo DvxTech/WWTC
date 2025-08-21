@@ -9,6 +9,7 @@ dependencies:
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
     - field.field.user.user.field_full_name
+    - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
     - field.field.user.user.field_linkedin_profile_url
     - field.field.user.user.field_phone_number
@@ -20,7 +21,6 @@ dependencies:
   module:
     - file
     - image
-    - link
     - path
     - text
     - user
@@ -32,13 +32,13 @@ bundle: user
 mode: default
 content:
   account:
-    weight: 2
+    weight: 12
     region: content
     settings: {  }
     third_party_settings: {  }
   field_education:
     type: text_textarea
-    weight: 12
+    weight: 8
     region: content
     settings:
       rows: 5
@@ -46,7 +46,7 @@ content:
     third_party_settings: {  }
   field_experience_summary:
     type: string_textarea
-    weight: 8
+    weight: 6
     region: content
     settings:
       rows: 5
@@ -60,33 +60,13 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_languages_known:
-    type: entity_reference_autocomplete
-    weight: 13
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_linkedin_profile_url:
-    type: link_default
-    weight: 14
-    region: content
-    settings:
-      placeholder_url: ''
-      placeholder_title: ''
-    third_party_settings: {  }
-  field_phone_number:
-    type: string_textfield
+  field_gender:
+    type: options_select
     weight: 5
     region: content
-    settings:
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
-  field_preferred_locations:
+  field_languages_known:
     type: entity_reference_autocomplete
     weight: 9
     region: content
@@ -96,9 +76,35 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_linkdin_profile_url:
+    type: string_textfield
+    weight: 11
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_phone_number:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_preferred_locations:
+    type: entity_reference_autocomplete
+    weight: 7
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_resume_upload:
     type: file_generic
-    weight: 3
+    weight: 2
     region: content
     settings:
       progress_indicator: throbber
@@ -113,25 +119,15 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  language:
-    weight: 6
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   path:
     type: path
-    weight: 15
-    region: content
-    settings: {  }
-    third_party_settings: {  }
-  timezone:
-    weight: 7
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   user_picture:
     type: image_image
-    weight: 4
+    weight: 3
     region: content
     settings:
       progress_indicator: throbber
@@ -143,3 +139,5 @@ hidden:
   field_company_description: true
   field_company_name: true
   field_company_website: true
+  language: true
+  timezone: true

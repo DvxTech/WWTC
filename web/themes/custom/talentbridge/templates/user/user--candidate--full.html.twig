@@ -28,27 +28,48 @@
 
                     <!-- Left Column -->
                     <div class="col-md-4 text-center user-profile__sidebar">
-                    <div class="user-profile__picture mb-3">
-                        {{ content.user_picture }}
-                    </div>
+                        {% if content.user_picture.0 is not empty %}
+                            <div class="user-profile__picture mb-3">
+                                {{ content.user_picture }}
+                            </div>
+                        {% else %}
+                            <div class="user-profile__picture mb-3">
+                                <img src="/themes/custom/talentbridge/img/profile-picture-vector.jpg" alt="{{ content.field_full_name.0 }}">
+                            </div>
+                        {% endif %}
 
                     <h2 class="user-profile__name fw-bold mb-3">
                         {{ content.field_full_name }}
                     </h2>
 
+                    {% if content.field_gender %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Gender : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_gender }}</p>
+                        </div>
+                    {% endif %}
+
                     {% if content.field_phone_number %}
                         <div class="user-profile__phone mb-3">
-                        <h6 class="user-profile__label fw-semibold mb-1">Phone</h6>
+                        <h6 class="user-profile__label fw-semibold mb-1">Phone : </h6>
                         <p class="user-profile__value mb-0">{{ content.field_phone_number }}</p>
                         </div>
                     {% endif %}
 
                     {% if content.field_preferred_locations %}
                         <div class="user-profile__locations mb-3">
-                        <h6 class="user-profile__label fw-semibold mb-1">Preferred Locations</h6>
+                        <h6 class="user-profile__label fw-semibold mb-1">Preferred Locations : </h6>
                         <p class="user-profile__value mb-0">{{ content.field_preferred_locations }}</p>
                         </div>
                     {% endif %}
+
+                    {% if content.field_languages_known %}
+                        <div class="user-profile__locations mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Known Languages : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_languages_known }}</p>
+                        </div>
+                    {% endif %}
+                    
                     </div>
 
                     <!-- Right Column -->

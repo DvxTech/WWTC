@@ -9,6 +9,7 @@ dependencies:
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
     - field.field.user.user.field_full_name
+    - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
     - field.field.user.user.field_linkedin_profile_url
     - field.field.user.user.field_phone_number
@@ -16,11 +17,11 @@ dependencies:
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.user_picture
-    - image.style.thumbnail
+    - image.style.large
   module:
     - file
     - image
-    - link
+    - options
     - text
     - user
 _core:
@@ -67,6 +68,13 @@ content:
     third_party_settings: {  }
     weight: 1
     region: content
+  field_gender:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 15
+    region: content
   field_languages_known:
     type: entity_reference_label
     label: hidden
@@ -75,17 +83,13 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
-  field_linkedin_profile_url:
-    type: link
+  field_linkdin_profile_url:
+    type: string
     label: hidden
     settings:
-      trim_length: 80
-      url_only: false
-      url_plain: false
-      rel: ''
-      target: ''
+      link_to_entity: false
     third_party_settings: {  }
-    weight: 10
+    weight: 14
     region: content
   field_phone_number:
     type: string
@@ -134,7 +138,7 @@ content:
     label: hidden
     settings:
       image_link: content
-      image_style: thumbnail
+      image_style: large
       image_loading:
         attribute: lazy
     third_party_settings: {  }

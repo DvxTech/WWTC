@@ -69,11 +69,15 @@ function talentbridge_theme_suggestions_user_alter(array &$suggestions, array $v
 
   if ($account instanceof \Drupal\user\UserInterface) {
     $roles = $account->getRoles();
+    $view_mode = $variables['elements']['#view_mode'] ?? 'default';
 
     foreach ($roles as $role) {
       if (!in_array($role, ['authenticated', 'anonymous'])) {
-        // Suggests: user--ROLE.html.twig
+        // Suggests: user--ROLE.html.twig.
         $suggestions[] = 'user__' . $role;
+
+        // Suggests: user--ROLE--VIEWMODE.html.twig.
+        $suggestions[] = 'user__' . $role . '__' . $view_mode;
       }
     }
   }
