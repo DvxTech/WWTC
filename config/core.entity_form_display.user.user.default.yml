@@ -76,9 +76,9 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_linkdin_profile_url:
+  field_linkedin_profile_url:
     type: string_textfield
-    weight: 11
+    weight: 10
     region: content
     settings:
       size: 60
@@ -121,7 +121,7 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }

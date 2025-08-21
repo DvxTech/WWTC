@@ -61,7 +61,7 @@ hidden:
   field_experience_summary: true
   field_gender: true
   field_languages_known: true
-  field_linkdin_profile_url: true
+  field_linkedin_profile_url: true
   field_phone_number: true
   field_preferred_locations: true
   field_resume_upload: true

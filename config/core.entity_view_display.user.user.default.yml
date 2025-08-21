@@ -83,13 +83,13 @@ content:
     third_party_settings: {  }
     weight: 9
     region: content
-  field_linkdin_profile_url:
+  field_linkedin_profile_url:
     type: string
     label: hidden
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 14
+    weight: 16
     region: content
   field_phone_number:
     type: string
