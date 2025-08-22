@@ -29,10 +29,14 @@
   border: none;
 
   &__inner {
-    background-color: base.$gunmetal;
+    background-color: base.$oxford-blue;
 
     &__container {
       height: 100px;
+
+      @include breakpoint(xxl) {
+        width: 1320px !important;
+      }
     }
 
     .mobile-buttons {
@@ -60,18 +64,19 @@
       }
     }
 
-    .primary-nav{
+    .primary-nav {
       &__menu {
         &-item {
+
           a,
           span {
-            font-size: 14px;
+            font-size: 16px;
             font-weight: 700;
-            color: base.$color_white;
+            color: base.$primary;
             font-family: 'NunitoSans';
           }
         }
- 
+
         &-link,
         &-link--nolink {
           &:hover {
@@ -84,7 +89,8 @@
             outline: none;
           }
         }
-        &-link-inner{
+
+        &-link-inner {
           &::after {
             display: none;
           }
@@ -97,12 +103,14 @@
           }
         }
       }
+
       &__button-toggle {
         @include breakpoint(xl) {
-          display: none; 
+          display: none;
         }
 
         .icon--menu-toggle {
+
           &::before,
           &::after {
             border-color: base.$color_white;
@@ -118,28 +126,30 @@
     &__name a {
       color: base.$primary;
     }
+
     &__logo img {
       width: 150px;
       height: auto;
       max-height: 100px;
       object-fit: cover;
-        @include breakpoint(md) {
-          width: 200px;
-        }
+
+      @include breakpoint(md) {
+        width: 200px;
+      }
     }
   }
 
   .header-nav {
-    background-color: base.$gunmetal;
+    background-color: base.$oxford-blue;
     color: base.$color_white;
 
     &.is-active {
       border-top: 0px;
       padding-top: 20%;
 
-       @include breakpoint(xl) { 
+      @include breakpoint(xl) {
         padding-top: 0;
-       }
+      }
     }
   }
 }
@@ -154,9 +164,15 @@
     }
 
     a {
+      font-size: 16px;
+      font-weight: 700;
+      color: base.$primary;
+      font-family: 'NunitoSans';
+
       &:hover {
         color: base.$secondary;
         text-decoration: none;
+
         &::after {
           border: none;
         }
@@ -171,6 +187,7 @@
       &__label {
         display: none;
       }
+
       &__icon {
         border-color: base.$color_white;
 
@@ -213,23 +230,26 @@
         border: 1px solid #fff;
       }
     }
+
     &--contents {
       &__items {
         .views-table {
           margin: 0px;
+
           td.views-field {
             padding: 0px;
           }
         }
       }
+
       &__links {
         a {
-            display: block;
-            padding: 7px;
-            width: 100%;
-            text-align: center;
-            background-color: base.$primary;
-            color: base.$color_white;
+          display: block;
+          padding: 7px;
+          width: 100%;
+          text-align: center;
+          background-color: base.$primary;
+          color: base.$color_white;
         }
       }
     }

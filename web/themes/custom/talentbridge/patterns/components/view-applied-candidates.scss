@@ -1,0 +1,98 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+.view-applied-candidates {
+  .views-field {
+    &-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4em;
+      font-family: 'Nunito Sans', sans-serif;
+      color: base.$color_black;
+      display: inline;
+
+      a {
+        color: base.$color_black;
+        text-decoration: none;
+
+
+      }
+    }
+
+    &-field-job-type {
+      display: inline-block;
+      font-size: 12px;
+      color: #fff;
+      background: #2c3e50 !important;
+      border-radius: 50px;
+      margin-left: 10px;
+      padding: 7px 18px;
+
+      .field-content {
+        display: inline;
+      }
+    }
+
+    &-field-skills {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 7px;
+
+      .field-content {
+        ul {
+          display: flex;
+          padding-left: 0px;
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+
+        li {
+          font-size: 12px;
+          color: base.$color_white;
+          background: #2c3e50 !important;
+          border-radius: 50px;
+          margin-left: 0px;
+          padding: 7px 18px;
+        }
+      }
+    }
+
+    &-field-experience-required,
+    &-field-location {
+      display: flex;
+      justify-content: flex-start;
+      gap: 16px;
+      font-size: 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      margin: 0;
+      line-height: 24px;
+
+      .views-label {
+        font-weight: 400;
+      }
+
+      .field-content {
+        font-weight: 700;
+      }
+    }
+
+    &-link-flag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+
+      .flag-apply {
+        a {
+          color: base.$color_white;
+          background-color: base.$secondary;
+        }
+      }
+    }
+  }
+
+  .applied-candidate-item {
+    position: relative;
+    padding-right: 35px !important;
+  }
+}
