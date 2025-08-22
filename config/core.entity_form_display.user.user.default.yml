@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - field.field.user.user.commerce_remote_id
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
@@ -134,6 +135,7 @@ content:
       preview_image_style: thumbnail
     third_party_settings: {  }
 hidden:
+  commerce_remote_id: true
   contact: true
   customer_profiles: true
   field_company_description: true

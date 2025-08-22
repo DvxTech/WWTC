@@ -17,5 +17,5 @@ settings:
   label: 'Footer Banner Block'
   label_display: '0'
   provider: footer_banner_block
-  footer_text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. '
+  footer_text: 'Empowering the Water Sector — Bridging Talent and Opportunity'
 visibility: {  }
