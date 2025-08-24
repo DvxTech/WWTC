@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.paragraph.field_left_side_block
+    - paragraphs.paragraphs_type.drupal_block
     - paragraphs.paragraphs_type.text_block
     - paragraphs.paragraphs_type.two_column_paragraph
   module:
@@ -22,14 +23,18 @@ settings:
   handler: 'default:paragraph'
   handler_settings:
     target_bundles:
+      drupal_block: drupal_block
       text_block: text_block
     negate: 0
     target_bundles_drag_drop:
       drupal_block:
         weight: 10
-        enabled: false
+        enabled: true
       hero_banner_slider:
         weight: 11
+        enabled: false
+      image_paragraph:
+        weight: 13
         enabled: false
       slider_items:
         weight: 12

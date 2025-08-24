@@ -53,6 +53,14 @@ body:not(.is-always-mobile-nav) .site-footer {
 
       ul.menu {
         padding-left: 0px;
+
+        .menu__item a {
+          text-decoration: none;
+
+          &:hover {
+            color: base.$secondary;
+          }
+        }
       }
 
     }
@@ -131,9 +139,7 @@ body:not(.is-always-mobile-nav) .site-footer {
 .footer-banner-block-wrapper {
   .footer-banner-image {
     img {
-      max-width: 200px;
-      width: 100%;
-      height: 100px;
+      aspect-ratio: 2/1;
       object-fit: cover;
       object-position: -15px;
       margin-top: -20px;

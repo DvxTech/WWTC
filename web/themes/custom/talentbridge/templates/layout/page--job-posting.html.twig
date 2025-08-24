@@ -95,15 +95,15 @@
           <a id="main-content" tabindex="-1"></a>
           {{ page.hero }}
           <div class="container-fluid">
-            {% if page.highlighted %}
-              {{ page.highlighted }}
-            {% endif %}
             <div class="page-header">
               <div class="row">
                 <div class="col-md-12 page-title">JOB DETAILS</div>
                 {# <div class="col-md-12 breadcrumb-wrapper">{{ page.breadcrumb }}</div> #}
               </div>
-            </div>        
+            </div>    
+            {% if page.highlighted %}
+              {{ page.highlighted }}
+            {% endif %}    
             <main role="main" class="container">
               {{ page.content }}
             </main>
