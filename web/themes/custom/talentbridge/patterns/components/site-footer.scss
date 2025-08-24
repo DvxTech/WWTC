@@ -6,14 +6,13 @@ body:not(.is-always-mobile-nav) .site-footer {
 }
 
 .site-footer {
+    background: base.$oxford-blue;
 
   .container {
     @include breakpoint(xxl) {
       width: 1320px !important;
     }
   }
-
-  background: base.$oxford-blue;
 
   .region-footer {
     display: flex;

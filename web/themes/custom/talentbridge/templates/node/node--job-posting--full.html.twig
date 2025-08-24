@@ -75,70 +75,83 @@
   ]
 %}
 <article{{ attributes.addClass(classes) }}>
-  <header class="{{ layout }}">
+
+  <header class="job-header mb-4">
     {{ title_prefix }}
-      {% if label and not page %}
-      <h2{{ title_attributes.addClass('node__title') }}>
+    {% if label and not page %}
+      <h2{{ title_attributes.addClass('node__title', 'job-title') }}>
         <a href="{{ url }}" rel="bookmark">{{ label }}</a>
       </h2>
     {% endif %}
     {{ title_suffix }}
+
     {% if display_submitted %}
-      <div class="node__meta">
-      {% if author_picture %}
-        <div class="node__author-image">
-          {{ author_picture }}
-        </div>
-      {% endif %}
+      <div class="node__meta d-flex align-items-center mb-3">
+        {% if author_picture %}
+          <div class="me-2">
+            {{ author_picture }}
+          </div>
+        {% endif %}
         <span{{ author_attributes }}>
-          {{ 'By'|t }} {% apply spaceless %}{{ author_name }}{% endapply %}, {{ date }}
+          {{ 'By'|t }} {{ author_name }}, {{ date }}
         </span>
         {{ metadata }}
       </div>
     {% endif %}
   </header>
-  <div{{ content_attributes.addClass('node__content', layout) }}>
-    <div class="row justify-content-center">
-      <div class="col-md-12 col-sm-12 col-xs-12 border px-3 py-3 my-3">
-        <div class="header-detail row container">               
-          <div class="header-content pull-left col-md-6 col-sm-12 col-xs-12">
-            <h3>{{ label }}</h3>
-            <span class="job-type">{{ content.field_job_type.0 }}</span>
-            <p><span class="created-date">Date Posted: {{ date }}</span></p>
+
+  <div{{ content_attributes.addClass('node__content') }}>
+    <div class="row">
+
+      {# Job Overview Section #}
+      <div class="col-12 mb-4 mt-4 p-4 border rounded bg-light job-overview">
+        <div class="row align-items-start">
+          <div class="col-md-8">
+            <h3 class="mb-2">{{ label }}</h3>
+            <p class="text-muted mb-1">
+              <strong>Type:</strong> {{ content.field_job_type.0 }}
+            </p>
+            <p class="text-muted">
+              <strong>Date Posted:</strong> {{ date }}
+            </p>
           </div>
-          {# <div class="detail-company pull-right text-right col-md-6 col-sm-12 col-xs-12">
-            <div class="img-thum">
-              <img class="img-responsive" src="assets/img/jobs/recent-job-detail.jpg" alt="">
-            </div>
-            <div class="name">
-              <h4>LemonKids LLC</h4>
-              <h5>New York, NY </h5>
-              <p>8 Current jobs openings</p>
-            </div>
-          </div> #}
-          <div class="clearfix col-md-12 col-sm-12 col-xs-12 row">
-            <div class="col-md-3">{{ content.flag_bookmark }}</div>
-            <div class="col-md-3">{{ content.flag_apply }}</div>
+
+          <div class="col-md-4 text-md-end text-start mt-3 mt-md-0">
+            <div class="mb-2">{{ content.flag_bookmark }}</div>
+            <div>{{ content.flag_apply }}</div>
           </div>
         </div>
       </div>
-      <div class="col-md-12 col-sm-12 col-xs-12 row border my-3">
-        <div class="col-md-9 col-sm-12 col-xs-12 px-3 py-3">
-          {{ content.field_job_description }}
+
+      {# Main Content: Job Description + Details #}
+      <div class="col-12 row g-0 border rounded mb-4 job-details-wrapper">
+
+        <div class="col-md-8 p-4 job-description">
+          <h4 class="mb-3">Job Description</h4>
+          {{ content.field_job_description.0 }}
         </div>
-         <div class="col-md-3 col-sm-12 col-xs-12 px-3 py-3 border-start">
-          <h3>Job Details</h3>
-          <span>{{ content.field_location }}</span>
-          <span>{{ content.field_job_type }}</span>
-          <span>{{ content.field_number_of_vacancy }}</span>
-          <span>{{ content.field_qualification }}</span>
-          <span>{{ content.field_skills }}</span>
-        </div>
+
+        <aside class="col-md-4 p-4 border-start bg-light job-sidebar">
+          <h4 class="mb-3">Job Details</h4>
+          <ul class="list-unstyled mb-0">
+            <li><strong>Location:</strong> {{ content.field_location }}</li>
+            <li><strong>Type:</strong> {{ content.field_job_type }}</li>
+            <li><strong>Vacancies:</strong> {{ content.field_number_of_vacancy }}</li>
+            <li><strong>Qualifications:</strong> {{ content.field_qualification }}</li>
+            <li><strong>Skills:</strong> {{ content.field_skills }}</li>
+          </ul>
+        </aside>
+
       </div>
+
+      {# Optional Comments Section #}
+      {% if content.comment %}
+        <div id="comments" class="col-12 mt-4">
+          {{ content.comment }}
+        </div>
+      {% endif %}
+
     </div>
-  {% if content.comment %}
-    <div id="comments" class="{{ layout }}">
-      {{ content.comment }}
-    </div>
-  {% endif %}
+  </div>
+
 </article>

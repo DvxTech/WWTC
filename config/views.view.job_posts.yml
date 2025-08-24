@@ -1710,11 +1710,11 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: 'job-card-wrapper-horizontal job-card'
+          row_class: 'job-card-wrapper-horizontal job-card col-md-5'
           default_row_class: false
           type: ul
           wrapper_class: item-list
-          class: px-2
+          class: 'px-2 row justify-content-around'
       row:
         type: fields
         options: {  }

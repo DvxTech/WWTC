@@ -1,0 +1,21 @@
+uuid: 0d161772-064d-412b-98bd-07d66c7bbff7
+langcode: en
+status: true
+dependencies:
+  module:
+    - drupal_commerce_razorpay
+id: razorpay
+label: Razorpay
+weight: null
+plugin: razorpay
+configuration:
+  display_label: Razorpay
+  mode: test
+  payment_method_types:
+    - credit_card
+  collect_billing_information: false
+  key_id: rzp_test_R8d5EPigBqXC0P
+  key_secret: w0M4gR80x6Pfo4P92gZWUdQH
+  payment_action: capture
+conditions: {  }
+conditionOperator: AND
