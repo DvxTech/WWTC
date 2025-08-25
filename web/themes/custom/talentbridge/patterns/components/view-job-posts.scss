@@ -75,6 +75,47 @@
                 line-height: 22px;
                 margin: 0;
                 text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+
+                ul {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 7px;
+                    padding-left: 0px;
+
+                    li {
+                        display: inline;
+                        font-size: 12px;
+                        color: #fff;
+                        text-transform: uppercase;
+                        background: #2c3e50 !important;
+                        border-radius: 50px;
+                        margin-left: 0;
+                        padding: 7px 18px;
+                    }
+                }
+            }
+
+            .job-card-actions {
+                a {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.4em;
+                    text-decoration: none;
+                    color: base.$primary;
+                    text-transform: uppercase;
+                    margin: 0;
+                    cursor: pointer;
+                    padding: 10px 15px;
+                    border: 1px solid base.$primary;
+
+                    &:hover {
+                        color: base.$secondary;
+                        border: 1px solid base.$secondary;
+                    }
+                }
             }
         }
 

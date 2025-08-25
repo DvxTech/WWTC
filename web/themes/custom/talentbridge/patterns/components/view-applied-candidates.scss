@@ -2,6 +2,11 @@
 @use '../base/mixins' as *;
 
 .view-applied-candidates {
+
+  ul {
+    padding-left: 0px;
+  }
+
   .views-field {
     &-title {
       font-size: 24px;
@@ -20,7 +25,7 @@
     }
 
     &-field-job-type {
-      display: inline-block;
+      display: inline-block !important;
       font-size: 12px;
       color: #fff;
       background: #2c3e50 !important;
@@ -94,5 +99,44 @@
   .applied-candidate-item {
     position: relative;
     padding-right: 35px !important;
+
+
+    .views-field {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px;
+      align-items: center;
+      margin: 7px 0px;
+
+      .views-label {
+        font-weight: 700;
+      }
+
+      .field--name-field-full-name {
+        font-size: 16px;
+        text-transform: uppercase;
+        line-height: 1.4;
+        font-weight: 700;
+        text-decoration: none;
+        color: base.$gunmetal;
+      }
+
+      .field--name-field-skills {
+        display: flex;
+        gap: 7px;
+
+        .field__item {
+          font-size: 12px;
+          color: base.$color_white;
+          text-transform: uppercase;
+          background: #2c3e50 !important;
+          border-radius: 50px;
+          margin-left: 0px;
+          padding: 7px 18px;
+        }
+      }
+    }
   }
 }
