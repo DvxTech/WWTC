@@ -3,6 +3,6 @@ langcode: en
 status: true
 dependencies: {  }
 id: global-navigation
-label: 'global Navigation '
+label: 'Admin Navigation '
 description: ''
 locked: false
