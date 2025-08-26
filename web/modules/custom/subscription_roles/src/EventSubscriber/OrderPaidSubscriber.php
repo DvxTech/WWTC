@@ -40,13 +40,40 @@ class OrderPaidSubscriber implements EventSubscriberInterface {
             $user->save();
           }
 
-        \Drupal::database()->insert('role_expire')
-          ->fields([
-            'uid' => $user->id(),
-            'rid' => $role,
-            'expiry_timestamp' => \Drupal::time()->getCurrentTime() + ($duration * 86400),
-          ])
-          ->execute();
+          $connection = \Drupal::database();
+
+          // Check if a record already exists for this user+role.
+          $existing_expiry = $connection->select('role_expire', 're')
+            ->fields('re', ['expiry_timestamp'])
+            ->condition('uid', $user->id())
+            ->condition('rid', $role)
+            ->execute()
+            ->fetchField();
+
+          $current_time = \Drupal::time()->getCurrentTime();
+
+          if ($existing_expiry) {
+            // Extend from existing expiry (even if expired).
+            $new_expiry = $existing_expiry + ($duration * 86400);
+
+            $connection->update('role_expire')
+              ->fields(['expiry_timestamp' => $new_expiry])
+              ->condition('uid', $user->id())
+              ->condition('rid', $role)
+              ->execute();
+          }
+          else {
+            // Create new expiry starting from now.
+            $new_expiry = $current_time + ($duration * 86400);
+
+            $connection->insert('role_expire')
+              ->fields([
+                'uid' => $user->id(),
+                'rid' => $role,
+                'expiry_timestamp' => $new_expiry,
+              ])
+              ->execute();
+          }
         }
       }
     }
