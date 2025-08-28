@@ -48,6 +48,12 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "extra": {
+        "patches": {
+            "drupal/commerce": {
+                "Null-safe #options for registration_form_mode in Login.php": "patches/login-formmode-null.patch",
+                "paymentstorage-type-null": "patches/paymentstorage-type-null.patch"
+            }
+        },
         "drupal-scaffold": {
             "locations": {
                 "web-root": "./web"
