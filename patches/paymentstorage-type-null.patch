@@ -1,21 +1,8 @@
 diff --git a/modules/payment/src/PaymentStorage.php b/modules/payment/src/PaymentStorage.php
-index 19b5f2e..95d5959 100644
+index 8abc775..d694687 100644
 --- a/modules/payment/src/PaymentStorage.php
 +++ b/modules/payment/src/PaymentStorage.php
-@@ -38,7 +38,11 @@ class PaymentStorage extends CommerceContentEntityStorage implements PaymentStor
-    */
-   protected function doCreate(array $values) {
-     // Populate the type using the payment gateway.
--    if (!isset($values['type']) && !empty($values['payment_gateway'])) {
-+    if (!isset($values['type'])) {
-+      if (empty($values['payment_gateway'])) {
-+        throw new \InvalidArgumentException('Missing payment_gateway. Cannot determine payment type.');
-+      }
-+
-       $payment_gateway = $values['payment_gateway'];
-       if (is_string($payment_gateway)) {
-         // The caller passed tha payment gateway ID, load the full entity.
-@@ -46,7 +50,15 @@ class PaymentStorage extends CommerceContentEntityStorage implements PaymentStor
+@@ -50,8 +50,18 @@ class PaymentStorage extends CommerceContentEntityStorage implements PaymentStor
          /** @var \Drupal\commerce_payment\Entity\PaymentGatewayInterface $payment_gateway */
          $payment_gateway = $payment_gateway_storage->load($payment_gateway);
        }
@@ -25,9 +12,13 @@ index 19b5f2e..95d5959 100644
 +      }
 +
        $payment_type = $payment_gateway->getPlugin()->getPaymentType();
+-      $values['type'] = $payment_type->getPluginId();
 +      if (!$payment_type) {
-+        throw new \InvalidArgumentException('Payment type plugin missing. Cannot determine type.');
++        $values['type'] = "payment_default";
 +      }
-       $values['type'] = $payment_type->getPluginId();
++      else {
++        $values['type'] = $payment_type->getPluginId();
++      }
      }
  
+     return parent::doCreate($values);

@@ -1,0 +1,48 @@
+diff --git a/src/PluginForm/RazorpayForm.php b/src/PluginForm/RazorpayForm.php
+index 20a33d6..2ace041 100644
+--- a/src/PluginForm/RazorpayForm.php
++++ b/src/PluginForm/RazorpayForm.php
+@@ -158,7 +158,20 @@ class RazorpayForm extends BasePaymentOffsiteForm
+         $orderId = \Drupal::routeMatch()->getParameter('commerce_order')->id();
+ 
+         $order = $this->payment->getOrder();
+-        $address = $order->getBillingProfile()->address->first();
++        $profile = $order->getBillingProfile();
++        $address = NULL;
++
++        if ($profile && $profile->hasField('address') && !$profile->get('address')->isEmpty()) {
++            $address = $profile->get('address')->first();
++        }
++
++        if ($address) {
++            $billing_name = $address->getGivenName() . ' ' . $address->getFamilyName();
++        }
++        else {
++            $billing_name = $order->getCustomer() ? $order->getCustomer()->getDisplayName() : '';
++        }
++
+         $currency = $this->payment->getAmount()->getCurrencyCode();
+ 
+         $orderAmount = ($this->payment->getAmount()->getNumber()) * 100;
+@@ -198,7 +211,7 @@ class RazorpayForm extends BasePaymentOffsiteForm
+             'currency'      => $currency,
+             'callback_url'  => $callbackUrl,
+             'prefill'       => [
+-                'name'      => $address->getGivenName() . " " . $address->getFamilyName(),
++                'name'      => $billing_name,
+                 'email'     => $order->getEmail(),
+                 'contact'   => '',
+             ],
+diff --git a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
+index 2b990ec..691593d 100644
+--- a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
++++ b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
+@@ -211,7 +211,7 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+             $message = '';
+             $remoteStatus = '';
+ 
+-            $requestTime = $this->time->getRequestTime();
++            $requestTime = \Drupal::time()->getRequestTime();
+ 
+             if ($status == "captured")
+             {

@@ -52,6 +52,9 @@
             "drupal/commerce": {
                 "Null-safe #options for registration_form_mode in Login.php": "patches/login-formmode-null.patch",
                 "paymentstorage-type-null": "patches/paymentstorage-type-null.patch"
+            },
+            "drupal/drupal_commerce_razorpay": {
+                "razorpay-billing-null-check": "patches/razorpay-billing-null-check.patch"
             }
         },
         "drupal-scaffold": {
