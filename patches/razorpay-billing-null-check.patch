@@ -34,10 +34,27 @@ index 20a33d6..2ace041 100644
                  'contact'   => '',
              ],
 diff --git a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
-index 2b990ec..691593d 100644
+index 2b990ec..2be0758 100644
 --- a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
 +++ b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
-@@ -211,7 +211,7 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+@@ -206,12 +206,23 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+             $orderObject = $api->order->fetch($order->getData('razorpay_order_id'));
+             $paymentObject = $orderObject->payments();
+ 
+-            $status = end($paymentObject['items'])->status;
++            // $status = end($paymentObject['items'])->status;
++
++            $items = $paymentObject['items']; // Razorpay\Api\Collection supports array-like access
++            $itemsArray = is_array($items) ? $items : (array) $items;
++
++            if (!empty($itemsArray)) {
++            $lastItem = end($itemsArray);
++            $status = $lastItem->status ?? NULL;
++            }
++            else {
++            $status = NULL;
++            }
+          
              $message = '';
              $remoteStatus = '';
  
@@ -46,3 +63,18 @@ index 2b990ec..691593d 100644
  
              if ($status == "captured")
              {
+@@ -239,12 +250,12 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+                 throw new PaymentGatewayException();
+             }
+       
+-            $paymentStorage = $this->entityTypeManager->getStorage('commerce_payment');
++            $paymentStorage = \Drupal::entityTypeManager()->getStorage('commerce_payment');
+ 
+             $payment = $paymentStorage->create([
+                 'state' => $status,
+                 'amount' => $order->getTotalPrice(),
+-                'payment_gateway' => $this->entityId,
++                'payment_gateway' => $order->get('payment_gateway')->target_id,
+                 'order_id' => $order->id(),
+                 'test' => $this->getMode() == 'test',
+                 'remote_id' => end($paymentObject['items'])->id,
