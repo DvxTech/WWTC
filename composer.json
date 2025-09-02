@@ -55,7 +55,7 @@
             },
             "drupal/drupal_commerce_razorpay": {
                 "razorpay-billing-null-check": "patches/razorpay-billing-null-check.patch",
-                "razorpay-checkout": "razorpay-checkout.patch"
+                "razorpay-checkout": "patches/razorpay-checkout.patch"
             }
         },
         "drupal-scaffold": {
