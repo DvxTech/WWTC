@@ -54,7 +54,8 @@
                 "paymentstorage-type-null": "patches/paymentstorage-type-null.patch"
             },
             "drupal/drupal_commerce_razorpay": {
-                "razorpay-billing-null-check": "patches/razorpay-billing-null-check.patch"
+                "razorpay-billing-null-check": "patches/razorpay-billing-null-check.patch",
+                "razorpay-checkout": "razorpay-checkout.patch"
             }
         },
         "drupal-scaffold": {
