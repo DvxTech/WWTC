@@ -34,7 +34,7 @@ index 20a33d6..2ace041 100644
                  'contact'   => '',
              ],
 diff --git a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
-index 2b990ec..2be0758 100644
+index 2b990ec..fcafce6 100644
 --- a/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
 +++ b/src/Plugin/Commerce/PaymentGateway/RazorpayCheckout.php
 @@ -206,12 +206,23 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
@@ -63,7 +63,7 @@ index 2b990ec..2be0758 100644
  
              if ($status == "captured")
              {
-@@ -239,12 +250,12 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+@@ -239,12 +250,15 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
                  throw new PaymentGatewayException();
              }
        
@@ -75,6 +75,18 @@ index 2b990ec..2be0758 100644
                  'amount' => $order->getTotalPrice(),
 -                'payment_gateway' => $this->entityId,
 +                'payment_gateway' => $order->get('payment_gateway')->target_id,
++                'payment_gateway_mode' => $this->getMode(),
++                'payment_gateway_plugin' => $this->getPluginId(),
++                'payment_type' => 'payment_default', // or another type your gateway supports
                  'order_id' => $order->id(),
                  'test' => $this->getMode() == 'test',
                  'remote_id' => end($paymentObject['items'])->id,
+@@ -252,7 +266,7 @@ class RazorpayCheckout extends OffsitePaymentGatewayBase implements RazorpayInte
+                 'authorized' => $requestTime,
+                 ]
+             );
+-      
++
+             $payment->save();
+ 
+             \Drupal::messenger()->addMessage($message);
