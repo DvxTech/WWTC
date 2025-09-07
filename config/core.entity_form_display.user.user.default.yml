@@ -12,7 +12,10 @@ dependencies:
     - field.field.user.user.field_full_name
     - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
+    - field.field.user.user.field_last_password_reset
     - field.field.user.user.field_linkedin_profile_url
+    - field.field.user.user.field_password_expiration
+    - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_locations
     - field.field.user.user.field_resume_upload
@@ -20,6 +23,7 @@ dependencies:
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
+    - datetime
     - file
     - image
     - path
@@ -77,6 +81,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_last_password_reset:
+    type: datetime_default
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_linkedin_profile_url:
     type: string_textfield
     weight: 10
@@ -84,6 +94,13 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_password_expiration:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_phone_number:
     type: string_textfield
@@ -141,5 +158,6 @@ hidden:
   field_company_description: true
   field_company_name: true
   field_company_website: true
+  field_pending_expire_sent: true
   language: true
   timezone: true

@@ -27,3 +27,52 @@
         }
     }
 }
+
+.form-item-pass {
+    .password-suggestions {
+        display: none !important;
+    }
+}
+
+div#password-policy-status { 
+    table {
+        thead {
+            display: none !important;
+        }
+        tbody {
+            tr.password-policy-constraint-failed {
+                position: relative;
+                &::before {
+                    width: 15px;
+                    height: 15px;
+                    background-color: #ff0000;
+                    content: " ";
+                    display: block;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 3px;
+                }
+            }
+            tr.password-policy-constraint-passed {
+                position: relative;
+                &::before {
+                    width: 15px;
+                    height: 15px;
+                    background-color: #00ff00;
+                    content: " ";
+                    display: block;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 3px;
+                }
+            }
+            td {
+                display: none;
+            }
+            td:last-child {
+                display: block;
+                padding-left: 20px;
+            }
+        }
+    }
+}

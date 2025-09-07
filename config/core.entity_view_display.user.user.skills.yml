@@ -13,7 +13,10 @@ dependencies:
     - field.field.user.user.field_full_name
     - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
+    - field.field.user.user.field_last_password_reset
     - field.field.user.user.field_linkedin_profile_url
+    - field.field.user.user.field_password_expiration
+    - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_locations
     - field.field.user.user.field_resume_upload
@@ -47,7 +50,10 @@ hidden:
   field_full_name: true
   field_gender: true
   field_languages_known: true
+  field_last_password_reset: true
   field_linkedin_profile_url: true
+  field_password_expiration: true
+  field_pending_expire_sent: true
   field_phone_number: true
   field_preferred_locations: true
   field_resume_upload: true
