@@ -140,3 +140,36 @@
     }
   }
 }
+
+.view-subscription-details {
+  .views-table {
+    position: relative;
+    caption {
+      position: absolute;
+      top: -30px;
+      font-size: 24px;
+      font-weight: 700;;
+      font-style: normal;
+      font-family: 'NunitoSans', sans-serif;
+    }
+
+    thead {
+      tr th {
+        text-transform: uppercase;
+        font-weight: bold;
+        padding-left: 16px;
+      }
+    }
+
+    tbody {
+      tr td {
+        padding-left: 16px;
+
+        a {
+          text-decoration: none;
+          color: base.$color_black;
+        }
+      }
+    }
+  }
+}

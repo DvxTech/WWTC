@@ -18,7 +18,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     // Add our own "Candidate Registration" link section.
     $form['more-links']['register_button'] = [
       '#type' => 'link',
-      '#title' => t('Create Candidate Account'),
+      '#title' => t('I am Job Seeker'),
       '#url' => Url::fromUri('internal:/register/candidate'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
@@ -27,7 +27,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
 
     $form['more-links']['register_company_button'] = [
       '#type' => 'link',
-      '#title' => t('Register Your Business'),
+      '#title' => t('I am Recruiter'),
       '#url' => Url::fromUri('internal:/register/company'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
@@ -45,7 +45,7 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
   $form['#attached']['library'][] = 'role_registration/gin_form_style';
   // For Candidate Registration.
   if (strpos($current_path, '/register/candidate') === 0) {
-    $form['#title'] = t('Register as Candidate');
+    $form['#title'] = t('I am a Job Seeker');
 
     // Assign role.
     $form['account']['roles'] = [
@@ -65,7 +65,7 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
 
   // For Company HR Registration.
   if (strpos($current_path, '/register/company') === 0) {
-    $form['#title'] = t('Register Your Business');
+    $form['#title'] = t('I am a Recruiter');
 
     // Assign role.
     $form['account']['roles'] = [
