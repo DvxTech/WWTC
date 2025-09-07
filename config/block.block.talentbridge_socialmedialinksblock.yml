@@ -23,7 +23,7 @@ settings:
   linkedin_url: 'https://www.linkedin.com/company/connect-wwtc/?viewAsMember=true'
   twitter_url: ''
   pinterest_url: ''
-  whatsapp_url: ''
+  whatsapp_url: 'https://api.whatsapp.com/send?phone=91900927919&text=Hello!%20I%20am%20interested%20in%20your%20services%20and%20would%20like%20to%20get%20more%20information.%20Could%20someone%20from%20your%20team%20please%20get%20in%20touch%20with%20me?%20Thank%20you!.'
   telegram_url: ''
   threads_url: ''
   x_url: ''

@@ -2,6 +2,14 @@ uuid: a1ee44d5-27a8-47a0-b4df-1d04514248b0
 langcode: en
 status: true
 dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.article
+    - node.type.blog_post
+    - node.type.job_posting
+    - node.type.landing_page
+    - node.type.news
   module:
     - commerce
     - commerce_checkout
@@ -9,6 +17,7 @@ dependencies:
     - commerce_order
     - commerce_price
     - commerce_product
+    - filter
     - flag
     - group
     - media
@@ -45,4 +54,16 @@ permissions:
   - 'administer nodes'
   - 'administer taxonomy'
   - 'administer users'
+  - 'create article content'
+  - 'create blog_post content'
+  - 'create job_posting content'
+  - 'create news content'
+  - 'edit any article content'
+  - 'edit any blog_post content'
+  - 'edit any job_posting content'
+  - 'edit any landing_page content'
+  - 'edit any news content'
+  - 'edit own job_posting content'
+  - 'use text format full_html'
+  - 'use text format restricted_html'
   - 'view own unpublished content'

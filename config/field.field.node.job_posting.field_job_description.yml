@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.storage.node.field_job_description
+    - filter.format.full_html
     - filter.format.restricted_html
     - node.type.job_posting
   module:
@@ -21,4 +22,5 @@ default_value_callback: ''
 settings:
   allowed_formats:
     - restricted_html
+    - full_html
 field_type: text_long
