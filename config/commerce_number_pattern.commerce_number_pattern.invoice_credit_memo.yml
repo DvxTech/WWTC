@@ -1,0 +1,18 @@
+uuid: 21cd92cb-062a-421c-b09c-c4ea8975ba32
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - commerce_invoice
+_core:
+  default_config_hash: ljZ14iTDPhrHMp9-aB_vmQIB86s5FODIcHPM295o1yM
+id: invoice_credit_memo
+label: 'Credit memo'
+targetEntityType: commerce_invoice
+plugin: infinite
+configuration:
+  pattern: '[pattern:number]'
+  initial_number: 1
+  padding: 0
+  per_store_sequence: true

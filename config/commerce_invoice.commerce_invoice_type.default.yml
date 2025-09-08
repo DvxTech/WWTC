@@ -1,0 +1,20 @@
+uuid: be922d3a-c61d-4d2d-8e2f-0a5effb4e2af
+langcode: en
+status: true
+dependencies:
+  content:
+    - 'file:file:256393bc-1f81-4391-9e8c-7f6cc9f092f0'
+_core:
+  default_config_hash: ccmJnYDefjjUJ1_S8QUpDMgN41yZcLULtiTOdR1sJmo
+id: default
+label: Invoice
+traits: {  }
+numberPattern: invoice_default
+logo: 256393bc-1f81-4391-9e8c-7f6cc9f092f0
+dueDays: null
+paymentTerms: ''
+footerText: ''
+workflow: invoice_default
+sendConfirmation: true
+confirmationBcc: ''
+privateSubdirectory: ''
