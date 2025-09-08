@@ -1,0 +1,19 @@
+uuid: 28645dd6-7e61-4e81-9c36-2b2ec4e3d74e
+langcode: en
+status: true
+dependencies:
+  module:
+    - address
+    - node
+id: node.field_locations
+field_name: field_locations
+entity_type: node
+type: address
+settings: {  }
+module: address
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
     - field.field.node.job_posting.field_location
+    - field.field.node.job_posting.field_locations
     - field.field.node.job_posting.field_number_of_vacancy
     - field.field.node.job_posting.field_posted_by
     - field.field.node.job_posting.field_qualification
@@ -19,6 +20,7 @@ dependencies:
     - image.style.wide
     - node.type.job_posting
   module:
+    - address
     - datetime
     - image
     - options
@@ -86,6 +88,13 @@ content:
       link: true
     third_party_settings: {  }
     weight: 7
+    region: content
+  field_locations:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 14
     region: content
   field_number_of_vacancy:
     type: number_integer

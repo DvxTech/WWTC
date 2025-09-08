@@ -10,6 +10,7 @@ dependencies:
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
     - field.field.node.job_posting.field_location
+    - field.field.node.job_posting.field_locations
     - field.field.node.job_posting.field_number_of_vacancy
     - field.field.node.job_posting.field_posted_by
     - field.field.node.job_posting.field_qualification
@@ -19,6 +20,7 @@ dependencies:
     - image.style.thumbnail
     - node.type.job_posting
   module:
+    - address
     - datetime
     - image
     - path
@@ -30,13 +32,13 @@ mode: default
 content:
   field_application_deadline:
     type: datetime_default
-    weight: 9
+    weight: 10
     region: content
     settings: {  }
     third_party_settings: {  }
   field_experience_required:
     type: string_textfield
-    weight: 7
+    weight: 8
     region: content
     settings:
       size: 60
@@ -60,7 +62,7 @@ content:
     third_party_settings: {  }
   field_job_type:
     type: options_select
-    weight: 8
+    weight: 9
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -73,6 +75,13 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_locations:
+    type: address_default
+    weight: 7
+    region: content
+    settings:
+      wrapper_type: fieldset
     third_party_settings: {  }
   field_number_of_vacancy:
     type: number
@@ -103,13 +112,13 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 10
+    weight: 11
     region: content
     settings: {  }
     third_party_settings: {  }
   status:
     type: boolean_checkbox
-    weight: 11
+    weight: 12
     region: content
     settings:
       display_label: true
