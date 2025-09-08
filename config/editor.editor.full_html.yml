@@ -22,6 +22,10 @@ settings:
       - underline
       - removeFormat
       - '|'
+      - fontSize
+      - fontColor
+      - fontBackgroundColor
+      - fontFamily
       - link
       - '|'
       - bulletedList
@@ -103,6 +107,43 @@ settings:
       multiBlock: true
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    ckeditor_font_font:
+      supportAllSizeValues: false
+      supportAllFamilyValues: false
+      font_names:
+        - "'Nunito Sans', sans-serif"
+        - "'Open Sans', sans-serif"
+        - "'Bower-bold', sans-serif"
+        - "'NunitoSans', sans-serif"
+        - "'IndieFlower', cursive"
+        - "'PatrickHand', cursive"
+      font_sizes:
+        -
+          title: Small
+          model: 12px
+        -
+          title: Normal
+          model: 14px
+        -
+          title: Medium
+          model: 16px
+        -
+          title: Large
+          model: 18px
+        -
+          title: 'Extra Large'
+          model: 24px
+        -
+          title: Huge
+          model: 36px
+    ckeditor_font_font_background_color:
+      font_backgroundcolors: "#00c0e0|Primary\r\n#ff7701|Secondary\r\n#111618|Gunmetal\r\n#f5f5f5|Cultured\r\n#000000|Black\r\n#FFFFFF|White\r\n#FF0000|Red\r\n#00FF00|Green\r\n#0000FF|Blue\r\n#FFFF00|Yellow\r\n#FF9900|Orange\r\n#800080|Purple\r\n#808080|Gray"
+      columns: 5
+      documentColors: 0
+    ckeditor_font_font_color:
+      font_colors: "#00c0e0|Primary\r\n#ff7701|Secondary\r\n#111618|Gunmetal\r\n#f5f5f5|Cultured\r\n#000000|Black\r\n#FFFFFF|White\r\n#FF0000|Red\r\n#00FF00|Green\r\n#0000FF|Blue\r\n#FFFF00|Yellow\r\n#FF9900|Orange\r\n#800080|Purple\r\n#808080|Gray"
+      columns: 5
+      documentColors: 0
 image_upload:
   status: true
   scheme: public

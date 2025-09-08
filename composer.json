@@ -38,7 +38,8 @@
         "drupal/paragraphs": "^1.19",
         "drupal/block_field": "^1.0@RC",
         "drupal/drupal_commerce_razorpay": "^1.0",
-        "drupal/password_policy": "^4.0"
+        "drupal/password_policy": "^4.0",
+        "drupal/ckeditor_font": "^2.0@beta"
     },
     "require-dev": {
         "drupal/core-dev": "^10"
