@@ -6,6 +6,7 @@ dependencies:
     - field.storage.node.field_image
     - field.storage.node.field_job_type
     - field.storage.node.field_location
+    - field.storage.node.field_locations
     - field.storage.node.field_skills
     - field.storage.node.field_status
     - flag.flag.apply
@@ -18,6 +19,7 @@ dependencies:
     - user.role.anonymous
     - user.role.authenticated
   module:
+    - address
     - flag
     - group
     - image
@@ -725,6 +727,68 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_locations:
+          id: field_locations
+          table: node__field_locations
+          field: field_locations
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: true
+            text: '{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}'
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: langcode
+          type: address_default
+          settings: {  }
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         created:
           id: created
           table: node_field_data
@@ -857,7 +921,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<div class=\"job-card\">\r\n<div class=\"job-card-image\">{{ field_image }}</div>\r\n<div class=\"job-card-content\">\r\n<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i>  {{ field_location }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-time\"><i class=\"fa-regular fa-calendar\"></i>  {{ created }}</div>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i>  {{ field_job_type }}</div>\r\n<div class=\"job-card-cta\"> <i class=\"fa-solid fa-arrow-right\"></i>{{ view_node }}</div>\r\n</div>\r\n</div>\r\n</div>"
+            text: "<div class=\"job-card\">\r\n<div class=\"job-card-image\">{{ field_image }}</div>\r\n<div class=\"job-card-content\">\r\n<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i>  {{ field_locations }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-time\"><i class=\"fa-regular fa-calendar\"></i>  {{ created }}</div>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i>  {{ field_job_type }}</div>\r\n<div class=\"job-card-cta\"> <i class=\"fa-solid fa-arrow-right\"></i>{{ view_node }}</div>\r\n</div>\r\n</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -994,6 +1058,7 @@ display:
         - 'config:field.storage.node.field_image'
         - 'config:field.storage.node.field_job_type'
         - 'config:field.storage.node.field_location'
+        - 'config:field.storage.node.field_locations'
         - flag.flag.bookmark
   page_1:
     id: page_1
@@ -1323,6 +1388,68 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_locations:
+          id: field_locations
+          table: node__field_locations
+          field: field_locations
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: true
+            text: '{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}'
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: langcode
+          type: address_default
+          settings: {  }
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         field_skills:
           id: field_skills
           table: node__field_skills
@@ -1499,7 +1626,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_location }}</div>\r\n<div class=\"views-field-link-flag\">{{ link_flag }}</div>\r\n</div>"
+            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"views-field-link-flag\">{{ link_flag }}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -1831,6 +1958,7 @@ display:
       tags:
         - 'config:field.storage.node.field_job_type'
         - 'config:field.storage.node.field_location'
+        - 'config:field.storage.node.field_locations'
         - 'config:field.storage.node.field_skills'
         - flag.flag.bookmark
   page_2:
@@ -2300,6 +2428,68 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_locations:
+          id: field_locations
+          table: node__field_locations
+          field: field_locations
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: true
+            text: '{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}'
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: langcode
+          type: address_default
+          settings: {  }
+          group_column: ''
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         operations:
           id: operations
           table: node
@@ -2416,7 +2606,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_location }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
+            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -2523,6 +2713,7 @@ display:
       tags:
         - 'config:field.storage.node.field_job_type'
         - 'config:field.storage.node.field_location'
+        - 'config:field.storage.node.field_locations'
         - 'config:field.storage.node.field_skills'
         - 'config:field.storage.node.field_status'
         - flag.flag.apply

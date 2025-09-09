@@ -9,7 +9,6 @@ dependencies:
     - field.field.node.job_posting.field_image
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
-    - field.field.node.job_posting.field_location
     - field.field.node.job_posting.field_locations
     - field.field.node.job_posting.field_number_of_vacancy
     - field.field.node.job_posting.field_posted_by
@@ -81,14 +80,6 @@ content:
     third_party_settings: {  }
     weight: 3
     region: content
-  field_location:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 7
-    region: content
   field_locations:
     type: address_default
     label: above
@@ -153,4 +144,7 @@ content:
     weight: 11
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_status: true

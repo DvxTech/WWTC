@@ -7,7 +7,7 @@ dependencies:
     - field.storage.flagging.field_hr_notes
     - field.storage.node.field_experience_required
     - field.storage.node.field_job_type
-    - field.storage.node.field_location
+    - field.storage.node.field_locations
     - field.storage.node.field_skills
     - flag.flag.apply
     - flag.flag.bookmark
@@ -16,6 +16,7 @@ dependencies:
     - user.role.company_admin
     - user.role.company_hr
   module:
+    - address
     - flag
     - node
     - options
@@ -1240,19 +1241,19 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_location:
-          id: field_location
-          table: node__field_location
-          field: field_location
+        field_locations:
+          id: field_locations
+          table: node__field_locations
+          field: field_locations
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Location
+          label: 'Location:'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: '<b>{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}</b>'
             make_link: false
             path: ''
             absolute: false
@@ -1281,7 +1282,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1289,11 +1290,10 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
-          settings:
-            link: false
-          group_column: target_id
+          click_sort_column: langcode
+          type: address_default
+          settings: {  }
+          group_column: ''
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -1566,7 +1566,7 @@ display:
       tags:
         - 'config:field.storage.node.field_experience_required'
         - 'config:field.storage.node.field_job_type'
-        - 'config:field.storage.node.field_location'
+        - 'config:field.storage.node.field_locations'
         - 'config:field.storage.node.field_skills'
         - flag.flag.apply
   page_4:
@@ -1945,19 +1945,19 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        field_location:
-          id: field_location
-          table: node__field_location
-          field: field_location
+        field_locations:
+          id: field_locations
+          table: node__field_locations
+          field: field_locations
           relationship: none
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: Location
+          label: 'Location:'
           exclude: false
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: '<b>{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}</b>'
             make_link: false
             path: ''
             absolute: false
@@ -1986,7 +1986,7 @@ display:
           element_class: ''
           element_label_type: ''
           element_label_class: ''
-          element_label_colon: true
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -1994,11 +1994,10 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: true
-          click_sort_column: target_id
-          type: entity_reference_label
-          settings:
-            link: false
-          group_column: target_id
+          click_sort_column: langcode
+          type: address_default
+          settings: {  }
+          group_column: ''
           group_columns: {  }
           group_rows: true
           delta_limit: 0
@@ -2263,6 +2262,6 @@ display:
       tags:
         - 'config:field.storage.node.field_experience_required'
         - 'config:field.storage.node.field_job_type'
-        - 'config:field.storage.node.field_location'
+        - 'config:field.storage.node.field_locations'
         - 'config:field.storage.node.field_skills'
         - flag.flag.bookmark

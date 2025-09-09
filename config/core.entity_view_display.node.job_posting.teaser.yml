@@ -10,7 +10,6 @@ dependencies:
     - field.field.node.job_posting.field_image
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
-    - field.field.node.job_posting.field_location
     - field.field.node.job_posting.field_locations
     - field.field.node.job_posting.field_number_of_vacancy
     - field.field.node.job_posting.field_posted_by
@@ -55,12 +54,14 @@ content:
     weight: 100
     region: content
 hidden:
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_application_deadline: true
   field_company_reference: true
   field_experience_required: true
   field_job_description: true
   field_job_type: true
-  field_location: true
   field_locations: true
   field_number_of_vacancy: true
   field_posted_by: true

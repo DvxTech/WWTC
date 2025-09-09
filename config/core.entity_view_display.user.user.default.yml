@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - field.field.user.user.commerce_remote_id
+    - field.field.user.user.field_address
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
@@ -23,6 +24,7 @@ dependencies:
     - field.field.user.user.user_picture
     - image.style.large
   module:
+    - address
     - file
     - image
     - options
@@ -35,6 +37,13 @@ targetEntityType: user
 bundle: user
 mode: default
 content:
+  field_address:
+    type: address_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 17
+    region: content
   field_company_description:
     type: text_default
     label: hidden
@@ -151,6 +160,9 @@ content:
 hidden:
   commerce_remote_id: true
   customer_profiles: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_company_website: true
   field_last_password_reset: true
   field_password_expiration: true

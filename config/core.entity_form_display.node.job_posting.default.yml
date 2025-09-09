@@ -9,7 +9,6 @@ dependencies:
     - field.field.node.job_posting.field_image
     - field.field.node.job_posting.field_job_description
     - field.field.node.job_posting.field_job_type
-    - field.field.node.job_posting.field_location
     - field.field.node.job_posting.field_locations
     - field.field.node.job_posting.field_number_of_vacancy
     - field.field.node.job_posting.field_posted_by
@@ -65,16 +64,6 @@ content:
     weight: 9
     region: content
     settings: {  }
-    third_party_settings: {  }
-  field_location:
-    type: entity_reference_autocomplete
-    weight: 6
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
     third_party_settings: {  }
   field_locations:
     type: address_default
