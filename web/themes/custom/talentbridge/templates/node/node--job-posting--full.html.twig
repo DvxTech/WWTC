@@ -134,7 +134,7 @@
         <aside class="col-md-4 p-4 border-start bg-light job-sidebar">
           <h4 class="mb-3">Job Details</h4>
           <ul class="list-unstyled mb-0">
-            <li><strong>Location:</strong> {{ content.field_location }}</li>
+            <li><strong>Location:</strong> <address>{{ content.field_locations.0 }}</address></li>
             <li><strong>Type:</strong> {{ content.field_job_type }}</li>
             <li><strong>Vacancies:</strong> {{ content.field_number_of_vacancy }}</li>
             <li><strong>Qualifications:</strong> {{ content.field_qualification }}</li>

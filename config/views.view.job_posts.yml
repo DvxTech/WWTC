@@ -14,17 +14,18 @@ dependencies:
     - image.style.large
     - node.type.job_posting
     - system.menu.main
-    - taxonomy.vocabulary.locations
     - taxonomy.vocabulary.skills
     - user.role.anonymous
     - user.role.authenticated
   module:
     - address
+    - better_exposed_filters
     - flag
     - group
     - image
     - node
     - options
+    - search
     - taxonomy
     - user
 id: job_posts
@@ -1041,9 +1042,10 @@ display:
           required: false
           group_content_plugins:
             'group_node:job_posting': 'group_node:job_posting'
-            'group_node:application': '0'
             'group_node:article': '0'
-            'group_node:company_profile': '0'
+            'group_node:blog_post': '0'
+            'group_node:landing_page': '0'
+            'group_node:news': '0'
             'group_node:page': '0'
       display_extenders: {  }
     cache_metadata:
@@ -1400,7 +1402,7 @@ display:
           exclude: true
           alter:
             alter_text: true
-            text: '{{ field_locations__locality }} {{ field_locations__administrative_area }}, {{ field_locations__country_code }}'
+            text: '{{ field_locations__locality }}'
             make_link: false
             path: ''
             absolute: false
@@ -1663,6 +1665,419 @@ display:
           hide_empty: false
           empty_zero: false
           hide_alter_empty: false
+        field_locations_administrative_area:
+          id: field_locations_administrative_area
+          table: node__field_locations
+          field: field_locations_administrative_area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: subdivision
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          display_name: false
+        field_locations_locality:
+          id: field_locations_locality
+          table: node__field_locations
+          field: field_locations_locality
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: subdivision
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          display_name: false
+        field_locations_country_code:
+          id: field_locations_country_code
+          table: node__field_locations
+          field: field_locations_country_code
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: country
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          display_name: false
+        field_locations_additional_name:
+          id: field_locations_additional_name
+          table: node__field_locations
+          field: field_locations_additional_name
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+        field_locations_address_line1:
+          id: field_locations_address_line1
+          table: node__field_locations
+          field: field_locations_address_line1
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+        field_locations_dependent_locality:
+          id: field_locations_dependent_locality
+          table: node__field_locations
+          field: field_locations_dependent_locality
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: subdivision
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          display_name: false
+        field_locations_postal_code:
+          id: field_locations_postal_code
+          table: node__field_locations
+          field: field_locations_postal_code
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: standard
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+      exposed_form:
+        type: bef
+        options:
+          submit_button: Apply
+          reset_button: false
+          reset_button_label: Reset
+          exposed_sorts_label: 'Sort by'
+          expose_sort_order: true
+          sort_asc_label: Asc
+          sort_desc_label: Desc
+          text_input_required: 'Select any filter and click on Apply to see results'
+          text_input_required_format: basic_html
+          bef:
+            general:
+              autosubmit: true
+              autosubmit_exclude_textfield: true
+              autosubmit_textfield_delay: 500
+              autosubmit_textfield_minimum_length: 3
+              autosubmit_hide: false
+              input_required: false
+              allow_secondary: false
+              secondary_label: 'Advanced options'
+              secondary_open: false
+              reset_button_always_show: false
+            filter:
+              keys:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              field_job_type_value:
+                plugin_id: default
+                advanced:
+                  sort_options: false
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              combine:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              tid:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
       arguments: {  }
       filters:
         status:
@@ -1685,27 +2100,28 @@ display:
           plugin_id: bundle
           value:
             job_posting: job_posting
-        combine:
-          id: combine
-          table: views
-          field: combine
+          group: 1
+        keys:
+          id: keys
+          table: node_search_index
+          field: keys
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: combine
-          operator: contains
+          plugin_id: search_keywords
+          operator: optional
           value: ''
           group: 1
           exposed: true
           expose:
-            operator_id: combine_op
+            operator_id: keys_op
             label: Search
             description: ''
             use_operator: false
-            operator: combine_op
+            operator: keys_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: combine
+            identifier: keys
             required: false
             remember: false
             multiple: false
@@ -1717,7 +2133,23 @@ display:
               candidate: '0'
               company_hr: '0'
               company_admin: '0'
-            placeholder: 'Search with Name'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              aquaadvance: '0'
+              waterpro_global: '0'
+              ecochampion: '0'
+              streamline_starter: '0'
+              flowpro_access: '0'
+              legacy_partner: '0'
+              smarthire_flex: '0'
+              aquaelite: '0'
+              greenworks_collaboration: '0'
+              interview_preparation_20_min_vc: '0'
+              resume_screening_curation: '0'
+              reference_checks: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -1730,8 +2162,6 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          fields:
-            title: title
         field_job_type_value:
           id: field_job_type_value
           table: node__field_job_type
@@ -1778,27 +2208,27 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
-        field_location_target_id:
-          id: field_location_target_id
-          table: node__field_location
-          field: field_location_target_id
+        combine:
+          id: combine
+          table: views
+          field: combine
           relationship: none
           group_type: group
           admin_label: ''
-          plugin_id: taxonomy_index_tid
-          operator: or
-          value: {  }
+          plugin_id: combine
+          operator: contains
+          value: ''
           group: 1
           exposed: true
           expose:
-            operator_id: field_location_target_id_op
+            operator_id: combine_op
             label: Location
             description: ''
             use_operator: false
-            operator: field_location_target_id_op
+            operator: combine_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_location_target_id
+            identifier: combine
             required: false
             remember: false
             multiple: false
@@ -1810,7 +2240,24 @@ display:
               candidate: '0'
               company_hr: '0'
               company_admin: '0'
-            reduce: false
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              aquaadvance: '0'
+              waterpro_global: '0'
+              ecochampion: '0'
+              streamline_starter: '0'
+              flowpro_access: '0'
+              legacy_partner: '0'
+              smarthire_flex: '0'
+              aquaelite: '0'
+              greenworks_collaboration: '0'
+              interview_preparation_20_min_vc: '0'
+              resume_screening_curation: '0'
+              reference_checks: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
+            placeholder: 'Search Location'
           is_grouped: false
           group_info:
             label: ''
@@ -1823,16 +2270,18 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          reduce_duplicates: false
-          vid: locations
-          type: textfield
-          hierarchy: false
-          limit: true
-          error_message: true
-        field_skills_target_id:
-          id: field_skills_target_id
-          table: node__field_skills
-          field: field_skills_target_id
+          fields:
+            field_locations_administrative_area: field_locations_administrative_area
+            field_locations_locality: field_locations_locality
+            field_locations_country_code: field_locations_country_code
+            field_locations_additional_name: field_locations_additional_name
+            field_locations_address_line1: field_locations_address_line1
+            field_locations_dependent_locality: field_locations_dependent_locality
+            field_locations_postal_code: field_locations_postal_code
+        tid:
+          id: tid
+          table: taxonomy_index
+          field: tid
           relationship: none
           group_type: group
           admin_label: ''
@@ -1842,14 +2291,14 @@ display:
           group: 1
           exposed: true
           expose:
-            operator_id: field_skills_target_id_op
-            label: Skills
+            operator_id: tid_op
+            label: 'Filter by Skills'
             description: ''
             use_operator: false
-            operator: field_skills_target_id_op
+            operator: tid_op
             operator_limit_selection: false
             operator_list: {  }
-            identifier: field_skills_target_id
+            identifier: tid
             required: false
             remember: false
             multiple: true
@@ -1861,6 +2310,23 @@ display:
               candidate: '0'
               company_hr: '0'
               company_admin: '0'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              aquaadvance: '0'
+              waterpro_global: '0'
+              ecochampion: '0'
+              streamline_starter: '0'
+              flowpro_access: '0'
+              legacy_partner: '0'
+              smarthire_flex: '0'
+              aquaelite: '0'
+              greenworks_collaboration: '0'
+              interview_preparation_20_min_vc: '0'
+              resume_screening_curation: '0'
+              reference_checks: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -1897,6 +2363,7 @@ display:
         type: fields
         options: {  }
       defaults:
+        exposed_form: false
         style: false
         row: false
         relationships: false
@@ -1926,12 +2393,13 @@ display:
           admin_label: 'Content group relationship'
           entity_type: node
           plugin_id: group_content_to_entity_reverse
-          required: false
+          required: true
           group_content_plugins:
             'group_node:job_posting': 'group_node:job_posting'
-            'group_node:application': '0'
             'group_node:article': '0'
-            'group_node:company_profile': '0'
+            'group_node:blog_post': '0'
+            'group_node:landing_page': '0'
+            'group_node:news': '0'
             'group_node:page': '0'
       display_extenders: {  }
       path: jobs
@@ -2682,7 +3150,7 @@ display:
           admin_label: 'Content group relationship'
           entity_type: node
           plugin_id: group_content_to_entity_reverse
-          required: false
+          required: true
           group_content_plugins:
             'group_node:job_posting': 'group_node:job_posting'
             'group_node:article': '0'

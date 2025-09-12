@@ -41,7 +41,8 @@
         "drupal/password_policy": "^4.0",
         "drupal/ckeditor_font": "^2.0@beta",
         "drupal/entity_print": "^2.18",
-        "drupal/commerce_invoice": "^2.2"
+        "drupal/commerce_invoice": "^2.2",
+        "drupal/better_exposed_filters": "^7.0"
     },
     "require-dev": {
         "drupal/core-dev": "^10"

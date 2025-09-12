@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_type.subscription
     - field.field.commerce_product.subscription.body
+    - field.field.commerce_product.subscription.field_short_text
     - field.field.commerce_product.subscription.field_target_role
   module:
     - commerce_product
@@ -19,13 +20,21 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
+    weight: 2
+    region: content
+  field_short_text:
+    type: text_summary_or_trimmed
+    label: hidden
+    settings:
+      trim_length: 250
+    third_party_settings: {  }
     weight: 1
     region: content
   title:
     type: string
     label: hidden
     settings:
-      link_to_entity: false
+      link_to_entity: true
     third_party_settings: {  }
     weight: 0
     region: content
@@ -35,10 +44,13 @@ content:
     settings:
       combine: true
     third_party_settings: {  }
-    weight: 2
+    weight: 3
     region: content
 hidden:
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   field_target_role: true
   stores: true
   uid: true

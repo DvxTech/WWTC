@@ -49,6 +49,12 @@ body {
             text-align: center;
             max-width: 750px;
             margin: 0 auto;
+            text-decoration: none;
+            a {
+                text-decoration: none;
+                color: base.$color_white;
+                pointer-events: none;
+            }
         }
 
         .breadcrumb-wrapper {
@@ -142,6 +148,22 @@ body {
         border: 1px solid #eee;
         padding: 30px;
         margin-bottom: 30px;
+    }
+}
+
+.commerce-product-page {
+    .variations-add-to-cart {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .commerce-order-item-add-to-cart-form {
+            display: flex;
+            justify-content: center;
+
+            .button--add-to-cart {
+                margin: 0;
+            }
+        }
     }
 }
 

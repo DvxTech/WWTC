@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @ingroup themeable
+ */
+#}
+
+<article{{ attributes }} class="container py-5 bg-dark text-light min-vh-100">
+  {{ title_prefix }}
+  {{ title_suffix }}
+  <div class="row justify-content-center commerce-product-page">
+    <div class="col-lg-12 border my-2 py-4">
+      <!-- Price -->
+      <div class="mb-4 text-center">
+        <h6 class="text-uppercase fw-bold text-secondary mb-2">Price</h6>
+        {% if product.variation_list_price %}
+            {{ product.variation_list_price.0 }}
+        {% endif %}
+        <span class="h2 fw-bold text-primary">{{ product.variation_price }}</span>
+      </div>
+
+      <!-- Duration -->
+      {% if product.variation_field_duration_days %}
+        <div class="mb-4 text-center">
+          <h6 class="text-uppercase fw-bold text-secondary mb-2">Duration</h6>
+          <p class="mb-0">
+            <i class="bi bi-clock me-2"></i>
+            {{ product.variation_field_duration_days.0 }} days
+          </p>
+        </div>
+      {% endif %}
+
+      <!-- Description -->
+      {% if product.body %}
+        <div class="mb-5">
+          <h6 class="text-uppercase fw-bold text-secondary mb-3">Description</h6>
+          <div class="bg-light bg-opacity-10 rounded-4 p-4">
+            {{ product.body }}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Variations + Add to Cart -->
+      {% if product.variations %}
+        <div>
+          <div class="bg-light bg-opacity-10 rounded-4 p-4 text-center variations-add-to-cart">
+            {{ product.variations }}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>

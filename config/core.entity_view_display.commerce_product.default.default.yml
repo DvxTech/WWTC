@@ -17,30 +17,31 @@ mode: default
 content:
   body:
     type: text_default
-    weight: 0
     label: hidden
     settings: {  }
     third_party_settings: {  }
+    weight: 0
     region: content
   title:
-    label: hidden
     type: string
+    label: hidden
+    settings:
+      link_to_entity: true
+    third_party_settings: {  }
     weight: -5
     region: content
-    settings:
-      link_to_entity: false
-    third_party_settings: {  }
   variations:
     type: commerce_add_to_cart
-    weight: 1
     label: hidden
     settings:
-      default_quantity: '1'
       combine: true
-      show_quantity: false
     third_party_settings: {  }
+    weight: 1
     region: content
 hidden:
   created: true
+  entity_print_view_epub: true
+  entity_print_view_pdf: true
+  entity_print_view_word_docx: true
   stores: true
   uid: true

@@ -30,8 +30,16 @@
             line-height: 1.4em;
             padding-top: 25px;
             padding-bottom: 20px;
+            padding-left: 16px;
+            padding-right: 16px;
+            text-align: center;
             font-weight: 500;
             color: #3C4858;
+
+            a {
+                text-decoration: none;
+                color: base.$color_black;
+            }
         }
 
         &-price {
@@ -46,26 +54,31 @@
 
             &,
             .field__item {
-                font-size: 52px;
+                font-size: 42px;
                 color: base.$secondary;
                 position: relative;
                 text-align: center;
                 font-weight: 700;
-                line-height: 62px;
+                line-height: 1.75   ;
             }
         }
 
-        &-body{
+        &-body {
+            display: none;
+        }
+
+        &-field-short-text {
             padding: 15px 20px;
             p {
-                font-size: 14px;
+                font-size: 12px;
                 font-family: 'Nunito Sans', sans-serif;
                 color: #999;
                 padding-bottom: 8px;
-                font-weight: 700;
+                font-weight: 400;
                 letter-spacing: 0.5px;
             }
         }
+
 
         &-field-duration-days {
             text-align: center;

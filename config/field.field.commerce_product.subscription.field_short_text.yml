@@ -1,0 +1,28 @@
+uuid: ef9dad57-dd50-446e-afe4-24215b9bdd4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.subscription
+    - field.storage.commerce_product.field_short_text
+    - filter.format.basic_html
+    - filter.format.full_html
+  module:
+    - text
+id: commerce_product.subscription.field_short_text
+field_name: field_short_text
+entity_type: commerce_product
+bundle: subscription
+label: 'Short Text'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats:
+    - basic_html
+    - full_html
+field_type: text_with_summary
