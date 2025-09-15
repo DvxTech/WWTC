@@ -113,3 +113,40 @@ function role_registration_register_company_admin_submit(array &$form, FormState
     $group->addMember($user);
   }
 }
+
+/**
+ * Implements hook_entity_insert().
+ */
+function role_registration_entity_insert(\Drupal\Core\Entity\EntityInterface $entity) {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+
+  $account = \Drupal::currentUser();
+  if (!$account->hasRole('company_admin')) {
+    return;
+  }
+
+  $memberships = \Drupal::service('group.membership_loader')->loadByUser($account);
+  if (!empty($memberships)) {
+    foreach ($memberships as $membership) {
+      $group = $membership->getGroup();
+
+      // Only attach to "company" type groups (optional filter).
+      if ($group->bundle() !== 'company') {
+        continue;
+      }
+      $groups[] = $group;
+    }
+  }
+
+  foreach ($groups as $group) {
+    // Example: attach Job Posting nodes to group.
+    if ($entity->bundle() === 'job_posting') {
+      $plugin_id = 'group_node:job_posting';
+      // Check if already related.
+      // $existing = $group->getRelationship($entity, "group_node:{$entity->bundle()}");
+        $group->addRelationship($entity, $plugin_id);
+    }
+  }
+}
