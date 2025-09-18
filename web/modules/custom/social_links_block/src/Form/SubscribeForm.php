@@ -4,6 +4,7 @@ namespace Drupal\social_links_block\Form;
 
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Cache\Cache;
 
 class SubscribeForm extends FormBase {
 
@@ -29,9 +30,23 @@ class SubscribeForm extends FormBase {
 
   public function submitForm(array &$form, FormStateInterface $form_state) {
     $email = $form_state->getValue('email');
-    \Drupal::messenger()->addStatus($this->t('Thank you for subscribing with %email.', ['%email' => $email]));
+    $connection = \Drupal::database();
 
-    // You can add logic here to save to database, mailchimp API, etc.
+    // Insert email if not already subscribed.
+    try {
+      $connection->insert('social_links_subscribers')
+        ->fields([
+          'email' => $email,
+          'created' => \Drupal::time()->getRequestTime(),
+        ])
+        ->execute();
+
+      Cache::invalidateTags(['social_links_subscribers_list']);
+      \Drupal::messenger()->addStatus($this->t('Thank you for subscribing with %email.', ['%email' => $email]));
+    }
+    catch (\Exception $e) {
+      \Drupal::messenger()->addWarning($this->t('The email %email is already subscribed.', ['%email' => $email]));
+    }
   }
 
 }

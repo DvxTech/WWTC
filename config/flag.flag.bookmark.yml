@@ -10,10 +10,10 @@ bundles:
   - job_posting
 entity_type: node
 global: false
-flag_short: 'Save for later'
+flag_short: 'Save Job'
 flag_long: ''
 flag_message: ''
-unflag_short: Save
+unflag_short: Saved
 unflag_long: ''
 unflag_message: ''
 unflag_denied_text: ''

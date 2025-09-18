@@ -10,7 +10,7 @@ bundles:
   - job_posting
 entity_type: node
 global: false
-flag_short: Apply
+flag_short: 'Apply Now'
 flag_long: ''
 flag_message: ''
 unflag_short: Applied

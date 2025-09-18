@@ -1000,7 +1000,7 @@ display:
         type: html_list
         options:
           grouping: {  }
-          row_class: 'col-md-4 job-card-wrapper'
+          row_class: 'col-md-4 job-card-wrapper my-2'
           default_row_class: true
           type: ul
           wrapper_class: 'item-list container'
@@ -1017,6 +1017,7 @@ display:
         fields: false
         filters: false
         filter_groups: false
+        footer: false
       relationships:
         flag_relationship:
           id: flag_relationship
@@ -1047,6 +1048,20 @@ display:
             'group_node:landing_page': '0'
             'group_node:news': '0'
             'group_node:page': '0'
+      footer:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<div class="cta-wrapper  d-flex justify-content-center"><a href="/jobs" class="button button--secondary">View More</a></div>'
+            format: full_html
+          tokenize: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1

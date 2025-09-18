@@ -1,0 +1,48 @@
+<?php
+
+use Drupal\social_links_block\Form\Cache;
+
+/**
+ * Implements hook_views_data().
+ */
+function social_links_block_views_data() {
+  $data = [];
+
+  $data['social_links_subscribers']['table'] = [
+    'group' => t('Subscribers'),
+    'provider' => 'social_links_block',
+    'base' => [
+      'field' => 'sid', // Primary key column
+      'title' => t('Subscribers'),
+      'help' => t('Stores newsletter subscribers.'),
+    ],
+    'cache tag' => 'social_links_subscribers_list',
+  ];
+
+  // Subscriber ID field.
+  $data['social_links_subscribers']['sid'] = [
+    'title' => t('Subscriber ID'),
+    'help' => t('Primary key'),
+    'field' => ['id' => 'numeric'],
+    'sort'  => ['id' => 'standard'],
+  ];
+
+  // Email field.
+  $data['social_links_subscribers']['email'] = [
+    'title' => t('Email'),
+    'help' => t('Subscriber email address.'),
+    'field' => ['id' => 'standard'],
+    'filter' => ['id' => 'string'],
+    'sort' => ['id' => 'standard'],
+  ];
+
+  // Created timestamp.
+  $data['social_links_subscribers']['created'] = [
+    'title' => t('Created'),
+    'help' => t('Date subscribed'),
+    'field' => ['id' => 'date'],
+    'sort' => ['id' => 'date'],
+  ];
+
+  return $data;
+}
