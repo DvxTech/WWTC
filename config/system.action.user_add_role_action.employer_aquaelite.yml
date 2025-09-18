@@ -1,0 +1,14 @@
+uuid: 94614358-a824-42fb-98a8-ee54ba1d0d4d
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquaelite
+  module:
+    - user
+id: user_add_role_action.employer_aquaelite
+label: 'Add the Employer – AquaElite role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employer_aquaelite

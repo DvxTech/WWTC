@@ -1,0 +1,14 @@
+uuid: 3dd9716a-23c6-4fa1-98a5-65f374e86415
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_free_starter
+  module:
+    - user
+id: user_add_role_action.employee_aqua_free_starter
+label: 'Add the Employee – Aqua Free Starter role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_free_starter

@@ -1,0 +1,14 @@
+uuid: f1d0402b-2c1a-41ef-9b31-aada1fa64112
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_flex
+  module:
+    - user
+id: user_add_role_action.employer_aquahire_flex
+label: 'Add the Employer – AquaHire Flex role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employer_aquahire_flex

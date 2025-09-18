@@ -1,0 +1,14 @@
+uuid: 99c0ad36-d3f6-4199-9bb3-4c29bc7358ff
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_free_starter
+  module:
+    - user
+id: user_remove_role_action.employee_aqua_free_starter
+label: 'Remove the Employee – Aqua Free Starter role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employee_aqua_free_starter

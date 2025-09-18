@@ -1,0 +1,14 @@
+uuid: f6cadd91-3435-4c51-82dd-ad6b22412240
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_specialist
+  module:
+    - user
+id: user_remove_role_action.employee_aqua_specialist
+label: 'Remove the Employee – Aqua Specialist role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employee_aqua_specialist

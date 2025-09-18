@@ -1,0 +1,14 @@
+uuid: 55711d8a-610f-43bb-8f32-9e885e43caa2
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_job_ready
+  module:
+    - user
+id: user_add_role_action.employee_aqua_job_ready
+label: 'Add the Employee – Aqua Job Ready role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_job_ready

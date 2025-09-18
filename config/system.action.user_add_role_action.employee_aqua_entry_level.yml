@@ -1,0 +1,14 @@
+uuid: 70030951-3486-45b6-a026-c8cc2ec30ea5
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_entry_level
+  module:
+    - user
+id: user_add_role_action.employee_aqua_entry_level
+label: 'Add the Employee – Aqua Entry Level role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_entry_level

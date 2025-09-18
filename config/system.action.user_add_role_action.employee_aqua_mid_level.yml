@@ -1,0 +1,14 @@
+uuid: 57940b94-ed02-4a83-8d5d-112676ee1a3e
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_mid_level
+  module:
+    - user
+id: user_add_role_action.employee_aqua_mid_level
+label: 'Add the Employee – Aqua Mid Level role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_mid_level

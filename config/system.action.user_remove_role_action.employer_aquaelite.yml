@@ -1,0 +1,14 @@
+uuid: f6e2011e-e8a2-4dc0-9565-3d90af629312
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquaelite
+  module:
+    - user
+id: user_remove_role_action.employer_aquaelite
+label: 'Remove the Employer – AquaElite role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employer_aquaelite

@@ -1,0 +1,14 @@
+uuid: 1984d901-f110-46f5-9d57-a9aa15a5d7ae
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_specialist
+  module:
+    - user
+id: user_add_role_action.employee_aqua_specialist
+label: 'Add the Employee – Aqua Specialist role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_specialist

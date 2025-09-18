@@ -1,0 +1,14 @@
+uuid: b2b0b9c5-5912-41e5-99ca-f28bf702efa8
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_basic
+  module:
+    - user
+id: user_remove_role_action.employer_aquahire_basic
+label: 'Remove the Employer – AquaHire Basic role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employer_aquahire_basic

@@ -1,0 +1,15 @@
+uuid: 457a6006-389e-4992-a903-eae405209cd0
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: employee_aqua_international
+label: 'Employee – Aqua International'
+weight: 29
+is_admin: null
+permissions:
+  - 'flag apply'
+  - 'flag bookmark'
+  - 'unflag apply'
+  - 'unflag bookmark'

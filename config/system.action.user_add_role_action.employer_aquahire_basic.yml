@@ -1,0 +1,14 @@
+uuid: 15ef2171-87d8-4fd8-ba93-ec69b49b9ade
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_basic
+  module:
+    - user
+id: user_add_role_action.employer_aquahire_basic
+label: 'Add the Employer – AquaHire Basic role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employer_aquahire_basic

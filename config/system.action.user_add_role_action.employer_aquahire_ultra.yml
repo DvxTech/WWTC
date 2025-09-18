@@ -1,0 +1,14 @@
+uuid: a7bb5c01-3e83-4179-bef9-495d94df0b8d
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_ultra
+  module:
+    - user
+id: user_add_role_action.employer_aquahire_ultra
+label: 'Add the Employer – AquaHire Ultra role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employer_aquahire_ultra

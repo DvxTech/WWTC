@@ -1,9 +1,0 @@
-uuid: 2662c905-9ee5-40a7-99e6-de345979f7ab
-langcode: en
-status: true
-dependencies: {  }
-id: resume_screening_curation
-label: 'Resume Screening & Curation'
-weight: 20
-is_admin: null
-permissions: {  }

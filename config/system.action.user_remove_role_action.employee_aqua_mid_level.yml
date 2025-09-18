@@ -1,0 +1,14 @@
+uuid: 8d52343f-05fd-4f60-b837-33ff68500565
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_mid_level
+  module:
+    - user
+id: user_remove_role_action.employee_aqua_mid_level
+label: 'Remove the Employee – Aqua Mid Level role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employee_aqua_mid_level

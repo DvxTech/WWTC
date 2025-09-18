@@ -1,0 +1,14 @@
+uuid: a53109df-4bec-4b16-b18b-6926a4ea0da8
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_international
+  module:
+    - user
+id: user_add_role_action.employee_aqua_international
+label: 'Add the Employee – Aqua International role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employee_aqua_international

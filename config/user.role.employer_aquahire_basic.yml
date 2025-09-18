@@ -1,0 +1,27 @@
+uuid: d6ca77e1-e74e-410a-ab8f-bb67c17616d0
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.job_posting
+  module:
+    - filter
+    - flag
+    - node
+id: employer_aquahire_basic
+label: 'Employer – AquaHire Basic'
+weight: 31
+is_admin: null
+permissions:
+  - 'access user profiles'
+  - 'administer flags'
+  - 'create job_posting content'
+  - 'delete own job_posting content'
+  - 'edit own job_posting content'
+  - 'flag bookmark'
+  - 'revert job_posting revisions'
+  - 'unflag bookmark'
+  - 'use text format full_html'
+  - 'use text format restricted_html'

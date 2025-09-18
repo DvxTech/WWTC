@@ -1,9 +1,0 @@
-uuid: 29681940-a4e6-45c6-8c3e-b20b576d63b6
-langcode: en
-status: true
-dependencies: {  }
-id: aquaelite
-label: AquaElite
-weight: 17
-is_admin: null
-permissions: {  }

@@ -1,0 +1,14 @@
+uuid: 5665ea61-7e64-4e64-b664-59397df7f6a1
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_flex
+  module:
+    - user
+id: user_remove_role_action.employer_aquahire_flex
+label: 'Remove the Employer – AquaHire Flex role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employer_aquahire_flex

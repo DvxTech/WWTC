@@ -1,0 +1,14 @@
+uuid: d6a6b479-768e-48a0-8db9-0790f1dd43e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_international
+  module:
+    - user
+id: user_remove_role_action.employee_aqua_international
+label: 'Remove the Employee – Aqua International role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employee_aqua_international

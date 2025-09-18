@@ -1,0 +1,15 @@
+uuid: f0663165-3672-4a96-b9f8-5e91b0e1a2ae
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: employee_aqua_entry_level
+label: 'Employee – Aqua Entry Level'
+weight: 25
+is_admin: null
+permissions:
+  - 'flag apply'
+  - 'flag bookmark'
+  - 'unflag apply'
+  - 'unflag bookmark'

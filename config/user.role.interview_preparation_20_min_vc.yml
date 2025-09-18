@@ -1,9 +1,0 @@
-uuid: 6c242851-caaf-44b8-aedc-a2cd104d3a64
-langcode: en
-status: true
-dependencies: {  }
-id: interview_preparation_20_min_vc
-label: 'Interview Preparation (20 min VC)'
-weight: 19
-is_admin: null
-permissions: {  }

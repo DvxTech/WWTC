@@ -1,0 +1,15 @@
+uuid: 0348f5a5-84a3-42b0-b767-b966a65e0d75
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: employee_aqua_mid_level
+label: 'Employee – Aqua Mid Level'
+weight: 27
+is_admin: null
+permissions:
+  - 'flag apply'
+  - 'flag bookmark'
+  - 'unflag apply'
+  - 'unflag bookmark'

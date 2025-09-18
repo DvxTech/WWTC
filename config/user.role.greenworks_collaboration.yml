@@ -1,9 +1,0 @@
-uuid: fb604a74-8f0d-4fb1-a649-b3a4b9ea8370
-langcode: en
-status: true
-dependencies: {  }
-id: greenworks_collaboration
-label: 'GreenWorks Collaboration'
-weight: 18
-is_admin: null
-permissions: {  }

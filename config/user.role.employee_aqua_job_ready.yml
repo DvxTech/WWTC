@@ -1,0 +1,15 @@
+uuid: 814c84e2-bbf6-44e7-9fc8-63d902c8e17d
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: employee_aqua_job_ready
+label: 'Employee – Aqua Job Ready'
+weight: 28
+is_admin: null
+permissions:
+  - 'flag apply'
+  - 'flag bookmark'
+  - 'unflag apply'
+  - 'unflag bookmark'

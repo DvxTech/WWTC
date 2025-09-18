@@ -1,0 +1,14 @@
+uuid: 6688810a-62d1-4ade-98e0-f35c391bc419
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employee_aqua_job_ready
+  module:
+    - user
+id: user_remove_role_action.employee_aqua_job_ready
+label: 'Remove the Employee – Aqua Job Ready role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employee_aqua_job_ready

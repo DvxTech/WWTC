@@ -1,0 +1,14 @@
+uuid: 9f3921bb-0fed-42a9-adfe-d867f6f3fc6c
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_standard
+  module:
+    - user
+id: user_remove_role_action.employer_aquahire_standard
+label: 'Remove the Employer – AquaHire Standard role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employer_aquahire_standard

@@ -1,0 +1,27 @@
+uuid: 3dcc1935-d923-4783-bb73-da6d6b57967a
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.job_posting
+  module:
+    - filter
+    - flag
+    - node
+id: employer_aqua_access_free
+label: 'Employer – Aqua Access Free'
+weight: 30
+is_admin: null
+permissions:
+  - 'access user profiles'
+  - 'administer flags'
+  - 'create job_posting content'
+  - 'delete own job_posting content'
+  - 'edit own job_posting content'
+  - 'flag bookmark'
+  - 'revert job_posting revisions'
+  - 'unflag bookmark'
+  - 'use text format full_html'
+  - 'use text format restricted_html'

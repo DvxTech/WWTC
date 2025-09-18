@@ -1,0 +1,27 @@
+uuid: 4fb99b99-6ae0-4280-b1b1-5abe92cc9ca4
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.job_posting
+  module:
+    - filter
+    - flag
+    - node
+id: employer_aquahire_flex
+label: 'Employer – AquaHire Flex'
+weight: 34
+is_admin: null
+permissions:
+  - 'access user profiles'
+  - 'administer flags'
+  - 'create job_posting content'
+  - 'delete own job_posting content'
+  - 'edit own job_posting content'
+  - 'flag bookmark'
+  - 'revert job_posting revisions'
+  - 'unflag bookmark'
+  - 'use text format full_html'
+  - 'use text format restricted_html'

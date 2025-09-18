@@ -1,0 +1,14 @@
+uuid: 09da3350-8690-4cc0-9a0e-9fad3b7f63fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aqua_access_free
+  module:
+    - user
+id: user_add_role_action.employer_aqua_access_free
+label: 'Add the Employer – Aqua Access Free role to the selected user(s)'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: employer_aqua_access_free

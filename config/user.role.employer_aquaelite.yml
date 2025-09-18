@@ -1,0 +1,27 @@
+uuid: dc7fb0ed-c8fa-4977-ba89-1f42cdb623f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.full_html
+    - filter.format.restricted_html
+    - node.type.job_posting
+  module:
+    - filter
+    - flag
+    - node
+id: employer_aquaelite
+label: 'Employer – AquaElite'
+weight: 35
+is_admin: null
+permissions:
+  - 'access user profiles'
+  - 'administer flags'
+  - 'create job_posting content'
+  - 'delete own job_posting content'
+  - 'edit own job_posting content'
+  - 'flag bookmark'
+  - 'revert job_posting revisions'
+  - 'unflag bookmark'
+  - 'use text format full_html'
+  - 'use text format restricted_html'

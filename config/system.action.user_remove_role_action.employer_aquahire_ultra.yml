@@ -1,0 +1,14 @@
+uuid: 2063a2b8-ea78-405d-931a-8fadcc285b35
+langcode: en
+status: true
+dependencies:
+  config:
+    - user.role.employer_aquahire_ultra
+  module:
+    - user
+id: user_remove_role_action.employer_aquahire_ultra
+label: 'Remove the Employer – AquaHire Ultra role from the selected user(s)'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: employer_aquahire_ultra

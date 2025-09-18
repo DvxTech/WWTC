@@ -1,0 +1,15 @@
+uuid: aaf13115-3d7a-43a6-9bc8-3b077f56a45f
+langcode: en
+status: true
+dependencies:
+  module:
+    - flag
+id: employee_aqua_free_starter
+label: 'Employee – Aqua Free Starter'
+weight: 24
+is_admin: null
+permissions:
+  - 'flag apply'
+  - 'flag bookmark'
+  - 'unflag apply'
+  - 'unflag bookmark'
