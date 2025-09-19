@@ -2,9 +2,13 @@ uuid: 4c0a9cf5-dbeb-43d1-b436-570175233266
 langcode: en
 status: true
 dependencies:
+  config:
+    - user.role.administrator
+    - user.role.wwtc_editor
   module:
     - contextual
     - social_links_block
+    - user
 id: subscribers
 label: Subscribers
 module: views
@@ -265,8 +269,11 @@ display:
           sort_asc_label: Asc
           sort_desc_label: Desc
       access:
-        type: none
-        options: {  }
+        type: role
+        options:
+          role:
+            administrator: administrator
+            wwtc_editor: wwtc_editor
       cache:
         type: tag
         options: {  }
@@ -332,6 +339,7 @@ display:
       contexts:
         - 'languages:language_interface'
         - url.query_args
+        - user.roles
       tags: {  }
   page_1:
     id: page_1
@@ -346,4 +354,5 @@ display:
       contexts:
         - 'languages:language_interface'
         - url.query_args
+        - user.roles
       tags: {  }

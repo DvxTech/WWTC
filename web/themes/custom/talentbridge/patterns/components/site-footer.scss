@@ -14,6 +14,10 @@ body:not(.is-always-mobile-nav) .site-footer {
     }
   }
 
+  .footer-bottom {
+    border-top: 1px solid base.$border-color;
+  }
+
   .region-footer {
     display: flex;
     flex-direction: row;
@@ -111,6 +115,7 @@ body:not(.is-always-mobile-nav) .site-footer {
 
   .social-links-subscribe-form {
     display: flex;
+    align-items: center;
 
     .form-element {
       width: 100%;

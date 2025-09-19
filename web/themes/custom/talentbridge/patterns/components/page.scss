@@ -126,8 +126,17 @@ body {
     }
     .right-sidebar {
         border: 1px solid #eee;
-        padding: 30px;
+        padding: 16px;
         margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
 
         .menu--sidebar {
             padding: 0px;
@@ -146,8 +155,17 @@ body {
     }
     .left-side-content {
         border: 1px solid #eee;
-        padding: 30px;
+        padding: 16px;
         margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
     }
 }
 
