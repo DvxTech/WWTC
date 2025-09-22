@@ -1,0 +1,24 @@
+uuid: bdf6ee83-63b2-4af0-8994-12d63b10b759
+langcode: en
+status: true
+dependencies: {  }
+id: tax
+label: Tax
+plugin: custom
+configuration:
+  display_inclusive: true
+  display_label: gst
+  round: true
+  rates:
+    -
+      id: 67d7a0a5-2b24-403d-b3ed-c3ff2aedb8e3
+      label: GST
+      percentage: '0.18'
+  territories:
+    -
+      country_code: IN
+      administrative_area: ''
+      locality: null
+      dependent_locality: null
+conditions: {  }
+conditionOperator: AND
