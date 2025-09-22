@@ -20,21 +20,13 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 2
-    region: content
-  field_short_text:
-    type: text_summary_or_trimmed
-    label: hidden
-    settings:
-      trim_length: 250
-    third_party_settings: {  }
     weight: 1
     region: content
   title:
     type: string
     label: hidden
     settings:
-      link_to_entity: true
+      link_to_entity: false
     third_party_settings: {  }
     weight: 0
     region: content
@@ -44,13 +36,14 @@ content:
     settings:
       combine: true
     third_party_settings: {  }
-    weight: 3
+    weight: 2
     region: content
 hidden:
   created: true
   entity_print_view_epub: true
   entity_print_view_pdf: true
   entity_print_view_word_docx: true
+  field_short_text: true
   field_target_role: true
   stores: true
   uid: true

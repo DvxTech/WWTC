@@ -19,122 +19,153 @@
  */
 #}
 {% set due_date = invoice_entity.getDueDateTime %}
-{% if (logo_url) %}
-  <img src="{{ logo_url }}"/>
-{% endif %}
-<div class="invoice-header">
-  <table class="table-container fullwidth">
+<!-- Header -->
+<div style="max-width: 900px; margin: 20px auto; background: #fff; border: 1px solid #ddd; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">  
+  <!-- Header -->
+  <table style="width: 100%; background: #002b5c; color: #fff; padding: 15px; border-collapse: collapse;">
     <tr>
-      <td>
+      <td style="padding: 0; vertical-align: middle;">
+        {% if (logo_url) %}
+          <img src="{{ logo_url }}" alt="Company Logo" style="height:50px; margin-bottom:10px;"/>
+        {% endif %}
+      </td>
+      <td style="padding: 0; text-align: right; font-size: 13px; vertical-align: middle;">
+        <strong>Water World Talent Connect</strong><br>
+        Pune, Maharashtra <br>
+        Email: response@wwtc.co.in <br>
+        Mobile: +91 9009279191 <br>
+        GSTIN: 27AAFFW2008R1ZQ
+      </td>
+    </tr>
+  </table>
+
+  <!-- Title -->
+  <div style="text-align: center; font-size: 24px; margin: 20px 0; font-weight: bold;">
+    INVOICE
+  </div>
+
+  <!-- Details -->
+  <table style="width: 100%; margin-bottom: 20px; padding:0 15px; font-size: 14px; border-collapse: collapse;">
+    <tr>
+      <td style="padding: 0; vertical-align: top; width: 50%;">
+      {% if (invoice_entity.getInvoiceNumber) %}
+        <strong>Invoice No:</strong> {{ invoice_entity.getInvoiceNumber }} <br>
+      {% endif %}
+        
+        <strong>Start Date:</strong> {{ invoice_entity.getInvoiceDateTime|format_date('html_date') }} <br>
+        {% if (due_date) %}
+        <strong>End Date:</strong> {{ due_date|format_date('html_date') }}
+        {% endif %}
+      </td>
+      <td style="padding: 0; vertical-align: top; text-align: right; width: 50%;">
         {% if (invoice.billing_information) %}
           <div class="billing-information">
-            <h3>{{ 'Billed to'|t }}</h3>
+            <strong>{{ 'Billed to'|t }}</strong><br>
             {{ invoice.billing_information }}
           </div>
         {% endif %}
       </td>
-      <td>
-        <table class="invoice-table">
-          <tbody>
-          <tr>
-            <td>{{ 'Invoice'|t }}</td>
-            <td>{{ invoice_entity.getInvoiceNumber }}</td>
-          </tr>
-          <tr>
-            <td>{{ 'Date'|t }}</td>
-            <td>{{ invoice_entity.getInvoiceDateTime|format_date('html_date') }}</td>
-          </tr>
-          {% if (due_date) %}
-            <tr>
-              <td>{{ 'Due date'|t }}</td>
-              <td>{{ due_date|format_date('html_date') }}</td>
-            </tr>
-          {% endif %}
-          </tbody>
-        </table>
-      </td>
     </tr>
   </table>
-</div>
-<div class="invoice-items-container">
-  <table class="invoice-items">
-    <thead>
-    <tr>
-      <th>{{ 'Description'|t }}</th>
-      <th>{{ 'Unit price'|t }}</th>
-      <th>{{ 'Quantity'|t }}</th>
-      <th>{{ 'Total'|t }}</th>
-    </tr>
-    </thead>
-    <tbody>
-    {% block invoice_items %}
-      {% for invoice_item in invoice_entity.getItems %}
-        <tr>
-          <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
-          <td>{{ invoice_item.getUnitPrice|commerce_price_format }}</td>
-          <td>
-            {{ invoice_item.getQuantity|number_format }}
-          </td>
-          <td>
-            {{ invoice_item.getTotalPrice|commerce_price_format }}
-          </td>
-        </tr>
-      {% endfor %}
-    {% endblock %}
-    </tbody>
-  </table>
-</div>
-<div class="invoice-totals-container">
-  <table class="table-container fullwidth">
-    <tr>
-      <td>
-        <table class="invoice-table">
-          <tbody>
+
+  <div class="invoice-items-container">
+    <table class="invoice-items">
+      <thead>
+      <tr>
+        <th>{{ 'Item'|t }}</th>
+        <th>{{ 'Description'|t }}</th>
+        <th>{{ 'Unit price'|t }}</th>
+        <th>{{ 'Quantity'|t }}</th>
+        <th>{{ 'Total'|t }}</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% block invoice_items %}
+        {% for invoice_item in invoice_entity.getItems %}
           <tr>
             <td>
-              {{ 'Subtotal'|t }}
+              {{ invoice_item.getQuantity|number_format }}
+            </td>
+            <td>{{ invoice_item.label }} {{ invoice_item.getDescription }}</td>
+            <td>{{ invoice_item.getUnitPrice|commerce_price_format }}</td>
+            <td>
+              {{ invoice_item.getQuantity|number_format }}
             </td>
             <td>
-              {{ totals.subtotal|commerce_price_format }}
+              {{ invoice_item.getTotalPrice|commerce_price_format }}
             </td>
           </tr>
-          {% for adjustment in totals.adjustments %}
+        {% endfor %}
+      {% endblock %}
+      </tbody>
+    </table>
+  </div>
+  <div class="invoice-totals-container">
+    <table style="width: 100%; font-size: 14px; border-collapse: collapse;">
+      <tr>
+        <td style="text-align: center; vertical-align: middle; width:350px; border: 1px solid #ddd;">
+          <img src="/themes/custom/talentbridge/img/QR-wwtc.png" alt="QR Code" width="120" height="120" />
+        </td>
+        <td style="border: 1px solid #ddd;">
+          <table class="table-container fullwidth">
             <tr>
               <td>
-                {{ adjustment.label }}
-              </td>
-              <td>
-                {{ adjustment.total|commerce_price_format }}
+                <table class="invoice-table">
+                  <tbody>
+                  <tr>
+                    <td>
+                      {{ 'Subtotal'|t }}
+                    </td>
+                    <td>
+                      {{ totals.subtotal|commerce_price_format }}
+                    </td>
+                  </tr>
+                  {% for adjustment in totals.adjustments %}
+                    <tr>
+                      <td>
+                        {{ adjustment.label }}
+                      </td>
+                      <td>
+                        {{ adjustment.total|commerce_price_format }}
+                      </td>
+                    </tr>
+                  {% endfor %}
+                  <tr class="invoice-total">
+                    <td>
+                      {{ 'Invoice Total'|t }}
+                    </td>
+                    <td>
+                      {{ invoice_entity.getTotalPrice|commerce_price_format }}
+                    </td>
+                  </tr>
+                  </tbody>
+                </table>
               </td>
             </tr>
-          {% endfor %}
-          <tr class="invoice-total">
-            <td>
-              {{ 'Invoice Total'|t }}
-            </td>
-            <td>
-              {{ invoice_entity.getTotalPrice|commerce_price_format }}
-            </td>
-          </tr>
-          </tbody>
-        </table>
-      </td>
-    </tr>
-  </table>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+        
+  {% if (payment_terms) %}
+    <div class="invoice-payment-terms">
+      {{ payment_terms }}
+    </div>
+  {% endif %}
+  <!-- QR Section -->
+    <div style="text-align: center; margin: 0px;">
+      <div style="font-size: 12px; border: 1px solid #ddd;"><strong>This is a System Auto-Generated Invoice</strong></div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align: center; background: #002b5c; color: #fff; padding: 10px; font-size: 14px;">
+      Empowering the Water Sector — Bridging Talent and Opportunity <br>
+      THANK YOU FOR CONNECTING WWTC ~ Team WWTC
+    </div>
+  {% if (footer_text) %}
+    <div class="invoice-footer">
+      {{ footer_text }}
+    </div>
+  {% endif %}
 </div>
-{% if (payment_terms) %}
-  <div class="invoice-payment-terms">
-    {{ payment_terms }}
-  </div>
-{% endif %}
-<footer class="invoice-footer" style="margin-top:30px; font-size:12px; text-align:center; border-top:1px solid #ccc; padding-top:10px;">
-  <p><strong>Empowering the Water Sector — Bridging Talent and Opportunity</strong></p>
-  <p>Water World Talent Connect (WWTC)</p>
-  <p>Email: response@wwtc.co.in | Contact: 9009-27-9191</p>
-  <p>Address: Rose Gardenia, Flat no.304, B wing, SR.No. B/1/1B/1 Haveli, Pimpri Chinchwad, Pune (M Corp) - 412101</p>
-</footer>
-{% if (footer_text) %}
-  <div class="invoice-footer">
-    {{ footer_text }}
-  </div>
-{% endif %}
