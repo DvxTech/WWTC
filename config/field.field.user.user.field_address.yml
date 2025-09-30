@@ -13,7 +13,7 @@ entity_type: user
 bundle: user
 label: Address
 description: ''
-required: false
+required: true
 translatable: false
 default_value: {  }
 default_value_callback: ''
@@ -39,7 +39,7 @@ settings:
     sortingCode:
       override: hidden
     dependentLocality:
-      override: hidden
+      override: required
     locality:
       override: required
     administrativeArea:

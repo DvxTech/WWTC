@@ -6,7 +6,8 @@ id: tax
 label: Tax
 plugin: custom
 configuration:
-  display_inclusive: true
+  display_inclusive: false
+  display_tax_rate_in_label: true
   display_label: gst
   round: true
   rates:

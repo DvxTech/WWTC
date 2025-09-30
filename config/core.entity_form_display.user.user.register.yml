@@ -19,7 +19,6 @@ dependencies:
     - field.field.user.user.field_password_expiration
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
-    - field.field.user.user.field_preferred_locations
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.user_picture
@@ -118,16 +117,6 @@ content:
     weight: 5
     region: content
     settings:
-      size: 60
-      placeholder: ''
-    third_party_settings: {  }
-  field_preferred_locations:
-    type: entity_reference_autocomplete
-    weight: 11
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
       size: 60
       placeholder: ''
     third_party_settings: {  }

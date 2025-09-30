@@ -42,7 +42,9 @@
         "drupal/ckeditor_font": "^2.0@beta",
         "drupal/entity_print": "^2.18",
         "drupal/commerce_invoice": "^2.2",
-        "drupal/better_exposed_filters": "^7.0"
+        "drupal/better_exposed_filters": "^7.0",
+        "drupal/simple_pass_reset": "^1.4",
+        "drupal/password_eye": "^2.2"
     },
     "require-dev": {
         "drupal/core-dev": "^10"
