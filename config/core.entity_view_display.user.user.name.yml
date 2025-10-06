@@ -19,6 +19,7 @@ dependencies:
     - field.field.user.user.field_password_expiration
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
+    - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.user_picture
@@ -58,6 +59,7 @@ hidden:
   field_password_expiration: true
   field_pending_expire_sent: true
   field_phone_number: true
+  field_preferred_location: true
   field_resume_upload: true
   field_skills: true
   member_for: true

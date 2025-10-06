@@ -30,6 +30,11 @@
         .user-profile__label {
             margin-right: 15px;
         }
+
+        address {
+            text-align: left;
+
+        }
     }
 
 
@@ -87,6 +92,20 @@
                     text-decoration: none;
                     text-transform: uppercase;
                     pointer-events: none;
+                }
+            }
+        }
+        .address {
+            text-align: left;
+            br {
+                display: contents;
+            }
+            .country {
+                display: none;
+            }
+            .administrative-area {
+                &::before {
+                    content: ",";
                 }
             }
         }

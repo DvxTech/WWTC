@@ -15,23 +15,48 @@ use Drupal\group\Entity\Group;
  */
 function role_registration_form_user_login_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   if ($form['#form_id'] == 'user_login_form') {
-    // Add our own "Candidate Registration" link section.
-    $form['more-links']['register_button'] = [
+    // Wrap existing login form fields in a container.
+    $form['login_fields'] = [
+      '#type' => 'container',
+      '#weight' => -10,
+      '#attributes' => ['class' => ['login-fields-wrapper']],
+    ];
+
+    // Move username, password & submit into login_fields container.
+    foreach (['name', 'pass', 'actions'] as $element) {
+      if (isset($form[$element])) {
+        $form['login_fields'][$element] = $form[$element];
+        unset($form[$element]);
+      }
+    }
+
+    // Custom links container - will render below login_fields.
+    $form['register_links'] = [
+      '#type' => 'container',
+      '#weight' => 999,
+      '#attributes' => ['class' => ['register-links-wrapper']],
+    ];
+
+    // Candidate Registration link.
+    $form['register_links']['register_button'] = [
       '#type' => 'link',
       '#title' => t('I am Job Seeker'),
       '#url' => Url::fromUri('internal:/register/candidate'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
       ],
+      '#weight' => 1,
     ];
 
-    $form['more-links']['register_company_button'] = [
+    // Recruiter Registration link.
+    $form['register_links']['register_company_button'] = [
       '#type' => 'link',
       '#title' => t('I am Recruiter'),
       '#url' => Url::fromUri('internal:/register/company'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
       ],
+      '#weight' => 2,
     ];
   }
 }

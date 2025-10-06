@@ -18,6 +18,7 @@ dependencies:
     - field.field.user.user.field_password_expiration
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
+    - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.user_picture
@@ -38,7 +39,7 @@ mode: default
 content:
   field_address:
     type: address_default
-    label: above
+    label: hidden
     settings: {  }
     third_party_settings: {  }
     weight: 17
@@ -110,6 +111,13 @@ content:
       link_to_entity: false
     third_party_settings: {  }
     weight: 7
+    region: content
+  field_preferred_location:
+    type: address_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 18
     region: content
   field_resume_upload:
     type: file_default

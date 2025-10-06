@@ -25,6 +25,62 @@ body {
     }
 }
 
+.user-login-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+
+    @include breakpoint(lg) {
+        flex-direction: row;
+    }
+
+    .login-fields-wrapper {
+        width: 100%;
+
+        @include breakpoint(lg) {
+            width: 50%;
+            padding-right: 20px;
+            border-right: 1px solid base.$border-color;
+        }
+    }
+
+    .form-submit {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: base.$primary;
+        color: base.$color_white;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 300;
+
+        &:hover {
+        background-color: base.$Blue-3;
+        font-weight: 300;
+        }
+    }
+
+    .register-links-wrapper {
+        display: flex;
+        border-top: 1px solid base.$border-color;
+        width: 100%;
+        justify-content: center;
+
+        @include breakpoint(lg) {
+            flex-direction: row;
+            border-top: none;
+            width: 50%;
+        }
+    }
+}
+.region--highlighted {
+    [data-drupal-link-system-path="user/register"] {
+        display: none;
+    }
+}
+
 .page-wrapper {
     min-width: 100%;
 
@@ -67,7 +123,11 @@ body {
     }
 
     .page-content-wrapper {
-        padding: 80px 0;
+        padding: 20px 0;
+
+        @include breakpoint(lg) {
+            padding: 80px 0;
+        }
     }
 
     .main-content {

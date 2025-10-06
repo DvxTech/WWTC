@@ -18,6 +18,7 @@ dependencies:
     - field.field.user.user.field_password_expiration
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
+    - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.user_picture
@@ -117,6 +118,13 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_preferred_location:
+    type: address_default
+    weight: 15
+    region: content
+    settings:
+      wrapper_type: fieldset
     third_party_settings: {  }
   field_resume_upload:
     type: file_generic

@@ -55,11 +55,17 @@
                         <p class="user-profile__value mb-0">{{ content.field_phone_number }}</p>
                         </div>
                     {% endif %}
+                    {% if content.field_address %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Address : </h6>
+                        <p class="user-profile__value mb-0"><address>{{ content.field_address }}</address></p>
+                        </div>
+                    {% endif %}
 
-                    {% if content.field_preferred_locations %}
+                    {% if content.field_preferred_location %}
                         <div class="user-profile__locations mb-3">
                         <h6 class="user-profile__label fw-semibold mb-1">Preferred Locations : </h6>
-                        <p class="user-profile__value mb-0">{{ content.field_preferred_locations }}</p>
+                        <p class="user-profile__value mb-0"><address>{{ content.field_preferred_location }}</address></p>
                         </div>
                     {% endif %}
 
