@@ -258,3 +258,43 @@ a.use-ajax {
 .font-patrick {
   font-family: 'PatrickHand', Arial, sans-serif;
 }
+
+.commerce-checkout-flow {
+    .checkout-pane {
+        border: 1px solid #eee;
+        padding: 16px;
+        margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+    }
+    .form-actions {
+        align-items: center;
+
+        .link--previous {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: base.$primary;
+            color: base.$color_white;
+            font-family: "Open Sans", sans-serif;
+            font-weight: 300;
+            line-height: 28px;
+            text-decoration: none;
+
+            &:hover {
+                background-color: base.$Blue-3;
+                font-weight: 300;
+            }
+        }
+    }
+    
+}
