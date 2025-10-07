@@ -49,6 +49,13 @@
                         </div>
                     {% endif %}
 
+                    {% if content.field_gender %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Field of Study : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_field_of_study }}</p>
+                        </div>
+                    {% endif %}
+
                     {% if content.field_phone_number %}
                         <div class="user-profile__phone mb-3">
                         <h6 class="user-profile__label fw-semibold mb-1">Phone : </h6>

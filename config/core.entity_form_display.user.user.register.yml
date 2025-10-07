@@ -11,6 +11,7 @@ dependencies:
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
+    - field.field.user.user.field_field_of_study
     - field.field.user.user.field_full_name
     - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
@@ -167,6 +168,7 @@ hidden:
   contact: true
   customer_profiles: true
   field_address: true
+  field_field_of_study: true
   field_gender: true
   field_last_password_reset: true
   field_linkedin_profile_url: true

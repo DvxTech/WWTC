@@ -1,0 +1,9 @@
+uuid: d79dc8f1-c998-49c9-8ff7-402723d98c7c
+langcode: en
+status: true
+dependencies: {  }
+name: 'Field of Study'
+vid: field_of_study
+description: null
+weight: 0
+new_revision: false

@@ -11,6 +11,7 @@ dependencies:
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
+    - field.field.user.user.field_field_of_study
     - field.field.user.user.field_full_name
     - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
@@ -61,6 +62,7 @@ hidden:
   field_company_website: true
   field_education: true
   field_experience_summary: true
+  field_field_of_study: true
   field_gender: true
   field_languages_known: true
   field_last_password_reset: true

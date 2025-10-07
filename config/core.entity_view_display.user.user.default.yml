@@ -10,6 +10,7 @@ dependencies:
     - field.field.user.user.field_company_website
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
+    - field.field.user.user.field_field_of_study
     - field.field.user.user.field_full_name
     - field.field.user.user.field_gender
     - field.field.user.user.field_languages_known
@@ -72,6 +73,14 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 5
+    region: content
+  field_field_of_study:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 19
     region: content
   field_full_name:
     type: string
