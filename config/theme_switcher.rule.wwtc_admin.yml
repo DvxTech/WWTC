@@ -1,0 +1,11 @@
+uuid: e1ff14a7-c604-4fa5-8b16-77c2ce952c74
+langcode: en
+status: true
+dependencies: {  }
+id: wwtc_admin
+label: 'WWTC admin'
+weight: 0
+theme: talentbridge
+admin_theme: claro
+conjunction: and
+visibility: {  }
