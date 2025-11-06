@@ -88,3 +88,37 @@ function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, \D
     }
   }
 }
+
+/**
+ * Implements hook_preprocess_menu().
+ */
+function talentbridge_preprocess_menu(&$variables) {
+  $variables['#cache']['contexts'][] = 'url.path';
+  $current_path = \Drupal::service('path.current')->getPath();
+  $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  if (preg_match('#^/user/\d+#', $alias)) {
+    foreach ($variables['items'] as &$item) {
+      if ($item['url']->toString() == '/user') {
+        $item['in_active_trail'] = TRUE;
+      }
+    }
+  }
+
+  if (
+    preg_match('#^/cart#', $alias) ||
+    preg_match('#^/checkout(/.*)?$#', $alias)
+  ) {
+    foreach ($variables['items'] as &$item) {
+      if ($item['url']->toString() == '/checkout') {
+        if ($item['attributes'] instanceof \Drupal\Core\Template\Attribute) {
+          $item['attributes']->addClass('is-active');
+        }
+        else {
+          $item['attributes']['class'][] = 'is-active';
+        }
+        $item['in_active_trail'] = TRUE;
+      }
+    }
+  }
+}

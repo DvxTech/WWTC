@@ -211,6 +211,10 @@ body {
                     display: none;
                 }
 
+                &.menu__link--active-trail {
+                    color: base.$secondary;
+                }
+
                 &.is-active {
                     color: base.$secondary;
                 }
