@@ -725,6 +725,21 @@ display:
           hide_alter_empty: false
       defaults:
         fields: false
+        footer: false
+      footer:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<div class="cta-wrapper  d-flex justify-content-center"><a class="button button--secondary" href="/blog" class="button button--secondary">View More</a></div>'
+            format: full_html
+          tokenize: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -1248,6 +1263,21 @@ display:
         fields: false
         filters: false
         filter_groups: false
+        footer: false
+      footer:
+        area:
+          id: area
+          table: views
+          field: area
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: text
+          empty: false
+          content:
+            value: '<div class="cta-wrapper  d-flex justify-content-center"><a class="button button--secondary" href="/news" class="button button--secondary">View More</a></div>'
+            format: full_html
+          tokenize: false
       display_extenders: {  }
     cache_metadata:
       max-age: -1
