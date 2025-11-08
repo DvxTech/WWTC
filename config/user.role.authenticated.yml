@@ -14,6 +14,7 @@ dependencies:
     - contact
     - file
     - filter
+    - legal
     - media
     - search
     - shortcut
@@ -37,6 +38,7 @@ permissions:
   - 'skip comment approval'
   - 'use text format basic_html'
   - 'use text format webform_default'
+  - 'view Terms and Conditions'
   - 'view commerce_product'
   - 'view media'
   - 'view own commerce_order'

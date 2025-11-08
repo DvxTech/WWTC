@@ -171,7 +171,68 @@ function role_registration_entity_insert(\Drupal\Core\Entity\EntityInterface $en
       $plugin_id = 'group_node:job_posting';
       // Check if already related.
       // $existing = $group->getRelationship($entity, "group_node:{$entity->bundle()}");
-        $group->addRelationship($entity, $plugin_id);
+      $group->addRelationship($entity, $plugin_id);
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Alters the user edit form (/user/{uid}/edit).
+ */
+function role_registration_form_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $account = \Drupal::currentUser();
+  if (in_array('company_admin', $account->getRoles())) {
+    if (isset($form['field_skills'])) {
+      $form['field_skills']['#access'] = FALSE;
+    }
+    if (isset($form['field_preferred_location'])) {
+      $form['field_preferred_location']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_upload'])) {
+      $form['field_resume_upload']['#access'] = FALSE;
+    }
+    if (isset($form['field_field_of_study'])) {
+      $form['field_field_of_study']['#access'] = FALSE;
+    }
+    if (isset($form['field_experience_summary'])) {
+      $form['field_experience_summary']['#access'] = FALSE;
+    }
+    if (isset($form['field_education'])) {
+      $form['field_education']['#access'] = FALSE;
+    }
+    if (isset($form['field_languages_known'])) {
+      $form['field_languages_known']['#access'] = FALSE;
+    }
+    if (isset($form['user_picture'])) {
+      $form['user_picture']['#access'] = FALSE;
+    }
+  }
+  if (in_array('wwtc_editor', $account->getRoles())) {
+    if (isset($form['field_skills'])) {
+      $form['field_skills']['#access'] = FALSE;
+    }
+    if (isset($form['field_preferred_location'])) {
+      $form['field_preferred_location']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_upload'])) {
+      $form['field_resume_upload']['#access'] = FALSE;
+    }
+    if (isset($form['field_field_of_study'])) {
+      $form['field_field_of_study']['#access'] = FALSE;
+    }
+    if (isset($form['field_experience_summary'])) {
+      $form['field_experience_summary']['#access'] = FALSE;
+    }
+    if (isset($form['field_education'])) {
+      $form['field_education']['#access'] = FALSE;
+    }
+    if (isset($form['field_languages_known'])) {
+      $form['field_languages_known']['#access'] = FALSE;
+    }
+    if (isset($form['user_picture'])) {
+      $form['user_picture']['#access'] = FALSE;
     }
   }
 }
