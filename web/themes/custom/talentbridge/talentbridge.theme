@@ -1,6 +1,7 @@
 <?php
 
 use Drupal\Core\Url;
+use Drupal\Core\Form\FormStateInterface;
 
 /**
  * Implements YOURMODULE_theme_suggestions_alter() for user login form.
@@ -62,7 +63,7 @@ function talentbridge_theme_suggestions_user_alter(array &$suggestions, array $v
 /**
  * Implements hook_form_BASE_FORM_ID_alter().
  */
-function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   // Load current user's active carts.
   $carts = \Drupal::service('commerce_cart.cart_provider')->getCarts();
 
@@ -74,9 +75,9 @@ function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, \D
           unset($form['actions']['submit']);
 
           // Add "Go to Cart" link.
-          $form['actions']['go_to_cart'] = [
+          $form['actions']['buy_now'] = [
             '#type' => 'link',
-            '#title' => t('Go to cart'),
+            '#title' => t('Buy Now'),
             '#url' => Url::fromRoute('commerce_cart.page'),
             '#attributes' => [
               'class' => ['button', 'button--secondary'],
