@@ -113,13 +113,27 @@ body:not(.is-always-mobile-nav) .site-footer {
     font-weight: 400;
   }
 
-  .social-links-subscribe-form {
+  .social-links-subscribe-form,
+  .webform-submission-subscription-form {
     display: flex;
     align-items: center;
+
+    @include breakpoint(md) {
+      padding: 16px 0px;
+    }
+
+    @include breakpoint(lg) {
+      padding: 16px 0px;
+    }
+
+    .form-item-email {
+      margin: 0px;
+    }
 
     .form-element {
       width: 100%;
       border-radius: 0%;
+      height: 45px !important;
     }
 
     .form-submit {
@@ -132,6 +146,7 @@ body:not(.is-always-mobile-nav) .site-footer {
       color: #fff;
       font-size: 12px;
       padding: 7px 16px;
+      margin: 0px !important;
 
       &:hover {
         background-color: base.$secondary-hover;

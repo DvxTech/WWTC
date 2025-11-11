@@ -4,6 +4,7 @@ namespace Drupal\social_links_block\Plugin\Block;
 
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\webform\Entity\Webform;
 
 /**
  * Provides a 'SocialLinksBlock' block.
@@ -72,6 +73,7 @@ class SocialLinksBlock extends BlockBase {
         ];
       }
     }
+    $webform = Webform::load('join_mailing_list');
 
     return [
       '#type' => 'container',
@@ -88,7 +90,11 @@ class SocialLinksBlock extends BlockBase {
       'mailing_list_text' => [
         '#markup' => '<div class="subscribe-text">Join our mailing list to stay up to date and get notices about our new releases!</div>',
       ],
-      'subscribe_form' => \Drupal::formBuilder()->getForm('Drupal\\social_links_block\\Form\\SubscribeForm'),
+      // Replace the custom form with a Webform render.
+      'subscribe_form' => [
+        '#type' => 'webform',
+        '#webform' => Webform::load('subscription'),
+      ],
       '#attached' => [
         'library' => [
           'social_links_block/fontawesome',
