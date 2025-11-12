@@ -155,12 +155,16 @@
         if (statusText.toLowerCase() == 'coming soon') {
           console.log(statusText.toLowerCase());
           var $button = $package.find('.button--add-to-cart');
-          $button.text('Coming Soon').attr('value','Coming Soon').addClass('button--disabled').attr('disabled', true);
+          var $button_1 = $package.find('.button--go-to-cart');
+          $button.text('Coming Soon').attr('value','Coming Soon').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
+          $button_1.text('Coming Soon').attr('value','Coming Soon').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
         }
         if (statusText.toLowerCase() == 'customize') {
           console.log(statusText.toLowerCase());
           var $button = $package.find('.button--add-to-cart');
-          $button.text('Customize').attr('value','Customize').addClass('button--disabled').attr('disabled', true);
+          var $button_1 = $package.find('.button--go-to-cart');
+          $button.text('Customize').attr('value','Customize').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
+          $button_1.text('Customize').attr('value','Customize').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
         }
       });
     },

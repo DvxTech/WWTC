@@ -80,7 +80,7 @@ function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, Fo
             '#title' => t('Buy Now'),
             '#url' => Url::fromRoute('commerce_cart.page'),
             '#attributes' => [
-              'class' => ['button', 'button--secondary'],
+              'class' => ['button', 'button--secondary', 'button--go-to-cart'],
             ],
           ];
         }
