@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.subscription
     - field.field.commerce_product_variation.subscription.field_duration_days
+    - field.field.commerce_product_variation.subscription.field_status
     - field.field.commerce_product_variation.subscription.field_target_role
   module:
     - commerce_price
@@ -19,6 +20,12 @@ content:
     region: content
     settings:
       placeholder: ''
+    third_party_settings: {  }
+  field_status:
+    type: options_select
+    weight: 93
+    region: content
+    settings: {  }
     third_party_settings: {  }
   field_target_role:
     type: entity_reference_autocomplete

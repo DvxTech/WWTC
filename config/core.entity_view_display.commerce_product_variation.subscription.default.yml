@@ -5,9 +5,11 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.subscription
     - field.field.commerce_product_variation.subscription.field_duration_days
+    - field.field.commerce_product_variation.subscription.field_status
     - field.field.commerce_product_variation.subscription.field_target_role
   module:
     - commerce_price
+    - options
 id: commerce_product_variation.subscription.default
 targetEntityType: commerce_product_variation
 bundle: subscription
@@ -21,6 +23,13 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 1
+    region: content
+  field_status:
+    type: list_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
     region: content
   list_price:
     type: commerce_price_default
