@@ -23,6 +23,11 @@
 
         .button--secondary {
             margin-right: 0px;
+            background-color: base.$secondary;
+
+            .button--disabled {
+                background-color: base.$secondary-hover;
+            }
         }
     }
 
