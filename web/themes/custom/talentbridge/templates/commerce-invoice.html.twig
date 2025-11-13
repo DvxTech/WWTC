@@ -18,7 +18,7 @@
  * @ingroup themeable
  */
 #}
-{% set due_date = invoice_entity.getDueDateTime %}
+
 <!-- Header -->
 <div style="max-width: 900px; margin: 20px auto; background: #fff; border: 1px solid #ddd; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">  
   <!-- Header -->
@@ -53,8 +53,8 @@
       {% endif %}
         
         <strong>Start Date:</strong> {{ invoice_entity.getInvoiceDateTime|format_date('html_date') }} <br>
-        {% if (due_date) %}
-        <strong>End Date:</strong> {{ due_date|format_date('html_date') }}
+        {% if (due_date_formatted) %}
+        <strong>End Date:</strong> {{ due_date_formatted }}
         {% endif %}
       </td>
       <td style="padding: 0; vertical-align: top; text-align: right; width: 50%;">

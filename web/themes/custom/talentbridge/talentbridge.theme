@@ -2,6 +2,7 @@
 
 use Drupal\Core\Url;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Datetime\DrupalDateTime;
 
 /**
  * Implements YOURMODULE_theme_suggestions_alter() for user login form.
@@ -122,4 +123,62 @@ function talentbridge_preprocess_menu(&$variables) {
       }
     }
   }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for commerce_invoice.html.twig.
+ */
+function talentbridge_preprocess_commerce_invoice(array &$variables) {
+  /** @var \Drupal\commerce_invoice\Entity\InvoiceInterface|null $invoice */
+  $invoice = $variables['invoice_entity'] ?? NULL;
+  if (!$invoice) {
+    return;
+  }
+
+  $duration_days = 30; // Default
+  $invoice_date = $invoice->getInvoiceDateTime();
+
+  // Get Entity Type Manager.
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  // ✅ Loop through Invoice Items.
+  foreach ($invoice->getItems() as $invoice_item) {
+    // Invoice item links back to its order item.
+    if ($invoice_item->hasField('order_item_id') && !$invoice_item->get('order_item_id')->isEmpty()) {
+      /** @var \Drupal\commerce_order\Entity\OrderItemInterface $order_item */
+      $order_item = $invoice_item->get('order_item_id')->entity;
+
+      if ($order_item && method_exists($order_item, 'getPurchasedEntity')) {
+        // Get the product variation from the order item.
+        $variation = $order_item->getPurchasedEntity();
+
+        if ($variation && $variation->hasField('field_duration_days') && !$variation->get('field_duration_days')->isEmpty()) {
+          $value = (int) $variation->get('field_duration_days')->value;
+
+          // Pick the largest duration among all items.
+          if ($value > $duration_days) {
+            $duration_days = $value;
+          }
+        }
+      }
+    }
+  }
+
+  // ✅ Compute Due Date.
+  if ($invoice_date instanceof DrupalDateTime) {
+    $due_date = clone $invoice_date;
+    $due_date->modify("+{$duration_days} days");
+  }
+  else {
+    $due_date = new DrupalDateTime("now +{$duration_days} days");
+  }
+
+  // ✅ Format Date.
+  $date_formatter = \Drupal::service('date.formatter');
+  $formatted_due_date = $date_formatter->format($due_date->getTimestamp(), 'custom', 'Y-m-d');
+
+  // ✅ Pass variables to Twig.
+  $variables['duration_days'] = $duration_days;
+  $variables['due_date'] = $due_date;
+  $variables['due_date_formatted'] = $formatted_due_date;
 }
