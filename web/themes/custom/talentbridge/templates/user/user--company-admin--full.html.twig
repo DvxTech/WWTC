@@ -24,11 +24,11 @@
     <div class="row g-4">
         <!-- Profile Picture -->
         {% if content.user_picture.0 is not empty %}
-        <div class="col-md-3 text-center user-profile__picture">
+        <div class="col-md-3 text-center user-profile__picture free-size">
         {{ content.user_picture }}
         </div>
         {% else %}
-            <div class="col-md-3 text-center user-profile__picture">
+            <div class="col-md-3 text-center user-profile__picture free-size">
                 <img src="/themes/custom/talentbridge/img/wwtc-logo.svg" alt="{{ content.field_full_name.0 }}">
             </div>
         {% endif %}
