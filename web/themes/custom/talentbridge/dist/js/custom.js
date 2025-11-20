@@ -147,27 +147,28 @@
   };
 
   Drupal.behaviors.PackageStatus = {
-    attach: function (context, settings) {
-      // Use Drupal's once() function to ensure it runs once per element
+    attach: function (context) {
       $(once('PackageStatus', '.packages-item', context)).each(function () {
-        var $package = $(this);
-        var statusText = $package.find('.field--name-field-status').text().trim();
-        if (statusText.toLowerCase() == 'coming soon') {
-          console.log(statusText.toLowerCase());
-          var $button = $package.find('.button--add-to-cart');
-          var $button_1 = $package.find('.button--go-to-cart');
-          $button.text('Coming Soon').attr('value','Coming Soon').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
-          $button_1.text('Coming Soon').attr('value','Coming Soon').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
-        }
-        if (statusText.toLowerCase() == 'customize') {
-          console.log(statusText.toLowerCase());
-          var $button = $package.find('.button--add-to-cart');
-          var $button_1 = $package.find('.button--go-to-cart');
-          $button.text('Customize').attr('value','Customize').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
-          $button_1.text('Customize').attr('value','Customize').addClass('button--disabled').attr('disabled', true).css('pointer-event', 'none');
+        var $package = $(this),
+            status = $package.find('.field--name-field-status').text().trim().toLowerCase();
+  
+        if (['coming soon', 'customize'].includes(status)) {
+          var label = status.charAt(0).toUpperCase() + status.slice(1);
+
+          $package.find('.field--type-commerce-price').hide();
+  
+          $package.find('.button--add-to-cart, .button--go-to-cart')
+            .text(label)
+            .val(label)
+            .off('click')
+            .attr('href', '/contact-us')
+            .on('click', function(e) {
+              e.preventDefault();
+              window.location.href = '/contact-us';
+            })
         }
       });
-    },
+    }
   };
 
 })(jQuery, Drupal, once);
