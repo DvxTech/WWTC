@@ -161,3 +161,14 @@
         }
     }
 }
+
+.commerce-checkout-flow {
+    .checkout-pane-order-summary {
+        .views-field-purchased-entity {
+            margin-bottom: 15px;
+            .field--name-price {
+                display: none;
+            }
+        }
+    }
+}

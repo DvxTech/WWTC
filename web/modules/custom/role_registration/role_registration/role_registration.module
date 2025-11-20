@@ -6,9 +6,11 @@
  */
 
 use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\group\Entity\Group;
+use Drupal\profile\Entity\Profile;
 
 /**
  * Implements hook_form_FORM_ID_alter() for user_login_form.
@@ -142,7 +144,7 @@ function role_registration_register_company_admin_submit(array &$form, FormState
 /**
  * Implements hook_entity_insert().
  */
-function role_registration_entity_insert(\Drupal\Core\Entity\EntityInterface $entity) {
+function role_registration_entity_insert(EntityInterface $entity) {
   if ($entity->getEntityTypeId() !== 'node') {
     return;
   }
@@ -234,5 +236,80 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     if (isset($form['user_picture'])) {
       $form['user_picture']['#access'] = FALSE;
     }
+  }
+}
+
+/**
+ * Implement hook_form_FORM_ID_alter().
+ *
+ * Add consent checkbox before payment in Drupal Commerce checkout.
+ */
+function role_registration_form_commerce_checkout_flow_multistep_default_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $account = \Drupal::currentUser();
+  if (!empty($form['#step_id']) && in_array($form['#step_id'], ['order_information'])) {
+    /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+    $order = $form_state->getFormObject()->getOrder();
+    $billing_profile = $order->getBillingProfile();
+
+    if (!isset($form['payment_information']['billing_information'])) {
+
+      // Add container/details section.
+      $form['payment_information']['billing_information'] = [
+        '#type' => 'details',
+        '#title' => t('Billing Information'),
+        '#open' => TRUE,
+        '#weight' => -30,
+      ];
+
+      // Add billing profile form.
+      $form['payment_information']['billing_information']['billing_profile'] = [
+        '#type' => 'commerce_profile',
+        '#title' => t('Billing profile'),
+        '#profile_type' => 'customer',
+        '#default_value' => $billing_profile ?: Profile::create([
+          'type' => 'customer',
+          'uid' => $order->getCustomerId(),
+        ]),
+      ];
+    }
+
+  }
+
+  // Only show on review or payment step.
+  if (!empty($form['#step_id']) && in_array($form['#step_id'], ['review', 'payment'])) {
+
+    $concent_link = '/terms-and-conditions-Employees';
+    if (in_array('company_admin', $account->getRoles())) {
+      $concent_link = '/terms-and-Conditions-Employer';
+    }
+    if (in_array('candidate', $account->getRoles())) {
+      $concent_link = '/terms-and-conditions-Employees';
+    }
+    $form['consent_agreement'] = [
+      '#type' => 'checkbox',
+      '#title' => t(
+        'I agree to the <a href=":url" target="_blank">Terms & Conditions</a>.',
+        [':url' => $concent_link]
+      ),
+      '#required' => TRUE,
+      '#weight' => 50,
+      '#attributes' => ['class' => ['consent-checkbox']],
+    ];
+
+    // Add custom validation handler.
+    $form['#validate'][] = 'role_registration_checkout_consent_validate';
+  }
+}
+
+/**
+ * Validate consent checkbox on checkout.
+ */
+function role_registration_checkout_consent_validate(&$form, FormStateInterface $form_state) {
+
+  // Checkbox value.
+  $consent = $form_state->getValue('consent_agreement');
+
+  if (empty($consent)) {
+    $form_state->setErrorByName('consent_agreement', t('You must agree to the Terms & Conditions before proceeding.'));
   }
 }
