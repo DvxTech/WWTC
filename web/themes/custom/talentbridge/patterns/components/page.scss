@@ -71,11 +71,21 @@ body {
         border-top: 1px solid base.$border-color;
         width: 100%;
         justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
 
         @include breakpoint(lg) {
             flex-direction: row;
             border-top: none;
             width: 50%;
+        }
+
+        .register-links-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
         }
     }
 }

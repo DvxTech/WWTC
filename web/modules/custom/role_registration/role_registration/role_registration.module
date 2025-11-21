@@ -39,8 +39,17 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
       '#attributes' => ['class' => ['register-links-wrapper']],
     ];
 
+    $form['register_links']['common_text'] = [
+      '#markup' => '<h3 class="register-info"><strong>Select an option to create your account</strong></h3>',
+    ];
+
+    $form['register_links']['links_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['register-links-inner']],
+    ];
+
     // Candidate Registration link.
-    $form['register_links']['register_button'] = [
+    $form['register_links']['links_wrapper']['register_button'] = [
       '#type' => 'link',
       '#title' => t('I am Job Seeker'),
       '#url' => Url::fromUri('internal:/register/candidate'),
@@ -51,7 +60,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     ];
 
     // Recruiter Registration link.
-    $form['register_links']['register_company_button'] = [
+    $form['register_links']['links_wrapper']['register_company_button'] = [
       '#type' => 'link',
       '#title' => t('I am Recruiter'),
       '#url' => Url::fromUri('internal:/register/company'),
