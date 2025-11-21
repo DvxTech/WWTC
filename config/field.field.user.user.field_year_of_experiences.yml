@@ -1,0 +1,21 @@
+uuid: 924b4467-b08f-4e93-874c-f67be2770dd8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_year_of_experiences
+  module:
+    - options
+    - user
+id: user.user.field_year_of_experiences
+field_name: field_year_of_experiences
+entity_type: user
+bundle: user
+label: 'Year of Experiences'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_integer

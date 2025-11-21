@@ -23,6 +23,7 @@ dependencies:
     - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
+    - field.field.user.user.field_year_of_experiences
     - field.field.user.user.user_picture
   module:
     - file
@@ -72,6 +73,7 @@ hidden:
   field_phone_number: true
   field_preferred_location: true
   field_skills: true
+  field_year_of_experiences: true
   member_for: true
   role_expire: true
   user_picture: true

@@ -32,7 +32,7 @@
         &-wrapper-horizontal {
             border: 1px solid #f1f1f1;
             padding: 15px;
-            padding-bottom: 60px;
+            padding-bottom: 80px;
             display: block;
             margin-bottom: 15px;
             display: flex;
@@ -117,6 +117,12 @@
                     }
                 }
             }
+
+            .views-field-link-flag  {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+            }
         }
 
         &-image {
@@ -168,7 +174,7 @@
             bottom: 0;
             left: 0;
             right: 0;
-            height: 50px;
+            height: 60px;
             display: flex;
             justify-content: space-around;
             width: 100%;
@@ -261,6 +267,10 @@
                 font-weight: 300;
                 }
             }
+        }
+
+        .form-item-sort-by {
+            display: none;
         }
     }
 }

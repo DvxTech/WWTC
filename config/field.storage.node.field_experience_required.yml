@@ -1,18 +1,108 @@
-uuid: b7324a99-aa06-43b8-873b-2fc6d58fbc67
+uuid: 747be527-2204-48b2-9973-94f78da01fbc
 langcode: en
 status: true
 dependencies:
   module:
     - node
+    - options
 id: node.field_experience_required
 field_name: field_experience_required
 entity_type: node
-type: string
+type: list_integer
 settings:
-  max_length: 255
-  case_sensitive: false
-  is_ascii: false
-module: core
+  allowed_values:
+    -
+      value: 1
+      label: '1+ year'
+    -
+      value: 2
+      label: '2+ years'
+    -
+      value: 3
+      label: '3+ years'
+    -
+      value: 4
+      label: '4+ years'
+    -
+      value: 5
+      label: '5+ years'
+    -
+      value: 6
+      label: '6+ years'
+    -
+      value: 7
+      label: '7+ years'
+    -
+      value: 8
+      label: '8+ years'
+    -
+      value: 9
+      label: '9+ years'
+    -
+      value: 10
+      label: '10+ years'
+    -
+      value: 11
+      label: '11+ years'
+    -
+      value: 12
+      label: '12+ years'
+    -
+      value: 13
+      label: '13+ years'
+    -
+      value: 14
+      label: '14+ years'
+    -
+      value: 15
+      label: '15+ years'
+    -
+      value: 16
+      label: '16+ years'
+    -
+      value: 17
+      label: '17+ years'
+    -
+      value: 18
+      label: '18+ years'
+    -
+      value: 19
+      label: '19+ years'
+    -
+      value: 20
+      label: '20+ years'
+    -
+      value: 21
+      label: '21+ years'
+    -
+      value: 22
+      label: '22+ years'
+    -
+      value: 23
+      label: '23+ years'
+    -
+      value: 24
+      label: '24+ years'
+    -
+      value: 25
+      label: '25+ years'
+    -
+      value: 26
+      label: '26+ years'
+    -
+      value: 27
+      label: '27+ years'
+    -
+      value: 28
+      label: '28+ years'
+    -
+      value: 29
+      label: '29+ years'
+    -
+      value: 30
+      label: '30+ years'
+  allowed_values_function: ''
+module: options
 locked: false
 cardinality: 1
 translatable: true

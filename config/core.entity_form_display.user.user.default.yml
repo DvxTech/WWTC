@@ -22,6 +22,7 @@ dependencies:
     - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
+    - field.field.user.user.field_year_of_experiences
     - field.field.user.user.user_picture
     - image.style.thumbnail
   module:
@@ -153,6 +154,12 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_year_of_experiences:
+    type: options_select
+    weight: 17
+    region: content
+    settings: {  }
     third_party_settings: {  }
   path:
     type: path

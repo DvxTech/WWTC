@@ -36,12 +36,10 @@ content:
     settings: {  }
     third_party_settings: {  }
   field_experience_required:
-    type: string_textfield
-    weight: 7
+    type: options_select
+    weight: 26
     region: content
-    settings:
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_image:
     type: image_image

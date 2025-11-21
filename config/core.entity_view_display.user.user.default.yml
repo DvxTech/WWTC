@@ -22,6 +22,7 @@ dependencies:
     - field.field.user.user.field_preferred_location
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
+    - field.field.user.user.field_year_of_experiences
     - field.field.user.user.user_picture
     - image.style.large
   module:
@@ -143,6 +144,13 @@ content:
       link: true
     third_party_settings: {  }
     weight: 4
+    region: content
+  field_year_of_experiences:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 20
     region: content
   member_for:
     settings: {  }

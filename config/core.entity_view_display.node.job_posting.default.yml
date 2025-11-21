@@ -48,12 +48,11 @@ content:
     weight: 5
     region: content
   field_experience_required:
-    type: string
-    label: hidden
-    settings:
-      link_to_entity: false
+    type: list_default
+    label: above
+    settings: {  }
     third_party_settings: {  }
-    weight: 2
+    weight: 15
     region: content
   field_image:
     type: image
