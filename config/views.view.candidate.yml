@@ -372,7 +372,23 @@ display:
         type: tag
         options: {  }
       empty: {  }
-      sorts: {  }
+      sorts:
+        created:
+          id: created
+          table: users_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: user
+          entity_field: created
+          plugin_id: date
+          order: ASC
+          expose:
+            label: ''
+            field_identifier: ''
+          exposed: false
+          granularity: second
       arguments: {  }
       filters:
         status:
@@ -428,7 +444,7 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-          reduce_duplicates: false
+          reduce_duplicates: true
         field_full_name_value:
           id: field_full_name_value
           table: user__field_full_name
@@ -525,32 +541,47 @@ display:
               aquastart: '0'
               hydroboost: '0'
               bluestream_placement: '0'
-              aquaadvance: '0'
-              waterpro_global: '0'
-              ecochampion: '0'
               streamline_starter: '0'
-              flowpro_access: '0'
-              legacy_partner: '0'
-              smarthire_flex: '0'
-              aquaelite: '0'
-              greenworks_collaboration: '0'
-              interview_preparation_20_min_vc: '0'
-              resume_screening_curation: '0'
-              reference_checks: '0'
               featured_job_boost: '0'
+              wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
             reduce: false
           is_grouped: false
           group_info:
-            label: ''
+            label: 'Skills (field_skills)'
             description: ''
-            identifier: ''
+            identifier: field_skills_target_id
             optional: true
             widget: select
-            multiple: false
+            multiple: true
             remember: false
             default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
+            default_group_multiple:
+              All: 0
+            group_items:
+              1:
+                title: ''
+                operator: or
+                value: null
+              2:
+                title: ''
+                operator: or
+                value: null
+              3:
+                title: ''
+                operator: or
+                value: null
           reduce_duplicates: false
           vid: skills
           type: textfield
@@ -601,6 +632,7 @@ display:
           replica: false
           query_tags: {  }
       relationships: {  }
+      group_by: false
       header: {  }
       footer: {  }
       display_extenders: {  }

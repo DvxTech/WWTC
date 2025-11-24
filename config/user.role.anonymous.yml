@@ -11,7 +11,6 @@ dependencies:
     - commerce_product
     - contact
     - filter
-    - legal
     - media
     - search
     - system
@@ -29,6 +28,5 @@ permissions:
   - 'search content'
   - 'use text format basic_html'
   - 'use text format restricted_html'
-  - 'view Terms and Conditions'
   - 'view commerce_product'
   - 'view media'

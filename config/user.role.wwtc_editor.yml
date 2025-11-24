@@ -66,6 +66,7 @@ permissions:
   - 'administer commerce_product_variation form display'
   - 'administer flaggings'
   - 'administer flags'
+  - 'administer menu'
   - 'administer nodes'
   - 'administer taxonomy'
   - 'administer users'

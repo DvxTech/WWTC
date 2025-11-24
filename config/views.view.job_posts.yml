@@ -8,6 +8,7 @@ dependencies:
     - field.storage.node.field_job_type
     - field.storage.node.field_location
     - field.storage.node.field_locations
+    - field.storage.node.field_qualification
     - field.storage.node.field_skills
     - field.storage.node.field_status
     - flag.flag.apply
@@ -15,6 +16,7 @@ dependencies:
     - image.style.large
     - node.type.job_posting
     - system.menu.main
+    - taxonomy.vocabulary.qualification
     - taxonomy.vocabulary.skills
     - user.role.anonymous
     - user.role.authenticated
@@ -334,7 +336,7 @@ display:
           expose:
             label: 'Authored on'
             field_identifier: created
-          exposed: true
+          exposed: false
           granularity: second
       arguments: {  }
       filters:
@@ -392,8 +394,6 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
-        - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
         - user.permissions
@@ -973,6 +973,23 @@ display:
           role:
             anonymous: anonymous
             authenticated: authenticated
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: created
+          plugin_id: date
+          order: DESC
+          expose:
+            label: 'Authored on'
+            field_identifier: created
+          exposed: false
+          granularity: second
       filters:
         status:
           id: status
@@ -1058,6 +1075,7 @@ display:
         row: false
         relationships: false
         fields: false
+        sorts: false
         filters: false
         filter_groups: false
         footer: false
@@ -1111,8 +1129,6 @@ display:
       contexts:
         - 'languages:language_content'
         - 'languages:language_interface'
-        - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
         - user.roles
@@ -2287,12 +2303,44 @@ display:
           id: type
           table: node_field_data
           field: type
+          relationship: none
+          group_type: group
+          admin_label: ''
           entity_type: node
           entity_field: type
           plugin_id: bundle
+          operator: in
           value:
             job_posting: job_posting
           group: 1
+          exposed: false
+          expose:
+            operator_id: ''
+            label: ''
+            description: ''
+            use_operator: false
+            operator: ''
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: ''
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
         keys:
           id: keys
           table: node_search_index
@@ -2307,7 +2355,7 @@ display:
           exposed: true
           expose:
             operator_id: keys_op
-            label: Search
+            label: Position
             description: ''
             use_operator: false
             operator: keys_op
@@ -2328,20 +2376,21 @@ display:
               aquastart: '0'
               hydroboost: '0'
               bluestream_placement: '0'
-              aquaadvance: '0'
-              waterpro_global: '0'
-              ecochampion: '0'
               streamline_starter: '0'
-              flowpro_access: '0'
-              legacy_partner: '0'
-              smarthire_flex: '0'
-              aquaelite: '0'
-              greenworks_collaboration: '0'
-              interview_preparation_20_min_vc: '0'
-              resume_screening_curation: '0'
-              reference_checks: '0'
               featured_job_boost: '0'
               wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
           is_grouped: false
           group_info:
             label: ''
@@ -2368,7 +2417,7 @@ display:
           exposed: true
           expose:
             operator_id: combine_op
-            label: State/City
+            label: Location
             description: ''
             use_operator: false
             operator: combine_op
@@ -2439,7 +2488,7 @@ display:
           exposed: true
           expose:
             operator_id: tid_op
-            label: 'Filter by Skills'
+            label: Skills
             description: ''
             use_operator: false
             operator: tid_op
@@ -2460,20 +2509,21 @@ display:
               aquastart: '0'
               hydroboost: '0'
               bluestream_placement: '0'
-              aquaadvance: '0'
-              waterpro_global: '0'
-              ecochampion: '0'
               streamline_starter: '0'
-              flowpro_access: '0'
-              legacy_partner: '0'
-              smarthire_flex: '0'
-              aquaelite: '0'
-              greenworks_collaboration: '0'
-              interview_preparation_20_min_vc: '0'
-              resume_screening_curation: '0'
-              reference_checks: '0'
               featured_job_boost: '0'
               wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
             reduce: false
           is_grouped: false
           group_info:
@@ -2508,7 +2558,7 @@ display:
           exposed: true
           expose:
             operator_id: field_experience_required_value_op
-            label: 'Experience Required'
+            label: "Year's of Experience"
             description: ''
             use_operator: false
             operator: field_experience_required_value_op
@@ -2558,6 +2608,75 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+        field_qualification_target_id:
+          id: field_qualification_target_id
+          table: node__field_qualification
+          field: field_qualification_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_qualification_target_id_op
+            label: Qualification
+            description: ''
+            use_operator: false
+            operator: field_qualification_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_qualification_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+              candidate: '0'
+              company_hr: '0'
+              company_admin: '0'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              streamline_starter: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: qualification
+          type: textfield
+          hierarchy: false
+          limit: true
+          error_message: true
       filter_groups:
         operator: AND
         groups:
@@ -3289,8 +3408,8 @@ display:
           label: ''
           exclude: true
           alter:
-            alter_text: false
-            text: ''
+            alter_text: true
+            text: '{{ field_experience_required__value }}'
             make_link: false
             path: ''
             absolute: false
@@ -3340,6 +3459,69 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_qualification:
+          id: field_qualification
+          table: node__field_qualification
+          field: field_qualification
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: false
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         nothing:
           id: nothing
           table: views
@@ -3352,7 +3534,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-skills\"><label>Experience Required:</label> {{ field_experience_required }}</div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
+            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-skills\"><label>Qualification:</label>  {{ field_qualification }} </div>\r\n{%  if field_experience_required %}\r\n<div class=\"job-card-skills\"><label>Experience Required:</label> {{ field_experience_required }} + years</div>\r\n{% endif %}\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -3472,7 +3654,7 @@ display:
           exposed: true
           expose:
             operator_id: keys_op
-            label: 'Search by Job Title'
+            label: 'Search by Job position'
             description: ''
             use_operator: false
             operator: keys_op
@@ -3584,6 +3766,143 @@ display:
             default_group_multiple: {  }
             group_items: {  }
           reduce_duplicates: false
+        field_skills_target_id:
+          id: field_skills_target_id
+          table: node__field_skills
+          field: field_skills_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_skills_target_id_op
+            label: Skills
+            description: ''
+            use_operator: false
+            operator: field_skills_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_skills_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+              candidate: '0'
+              company_hr: '0'
+              company_admin: '0'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              streamline_starter: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: 'Required Skillset (field_skills)'
+            description: null
+            identifier: field_skills_target_id
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items:
+              1: {  }
+              2: {  }
+              3: {  }
+          reduce_duplicates: false
+          vid: skills
+          type: textfield
+          hierarchy: false
+          limit: true
+          error_message: true
+        name:
+          id: name
+          table: taxonomy_term_field_data
+          field: name
+          relationship: field_qualification
+          group_type: group
+          admin_label: ''
+          entity_type: taxonomy_term
+          entity_field: name
+          plugin_id: string
+          operator: word
+          value: ''
+          group: 1
+          exposed: true
+          expose:
+            operator_id: name_op
+            label: Qualification
+            description: ''
+            use_operator: false
+            operator: name_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: name
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+              candidate: '0'
+              company_hr: '0'
+              company_admin: '0'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              streamline_starter: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
+            placeholder: ''
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
         field_experience_required_value:
           id: field_experience_required_value
           table: node__field_experience_required
@@ -3638,16 +3957,19 @@ display:
             reduce: false
           is_grouped: false
           group_info:
-            label: ''
-            description: ''
-            identifier: ''
+            label: 'Experience Required (field_experience_required)'
+            description: null
+            identifier: field_experience_required_value
             optional: true
             widget: select
             multiple: false
             remember: false
             default_group: All
             default_group_multiple: {  }
-            group_items: {  }
+            group_items:
+              1: {  }
+              2: {  }
+              3: {  }
           reduce_duplicates: false
       filter_groups:
         operator: AND
@@ -3704,6 +4026,15 @@ display:
             'group_node:landing_page': '0'
             'group_node:news': '0'
             'group_node:page': '0'
+        field_qualification:
+          id: field_qualification
+          table: node__field_qualification
+          field: field_qualification
+          relationship: none
+          group_type: group
+          admin_label: 'field_qualification: Taxonomy term'
+          plugin_id: standard
+          required: false
       use_ajax: false
       display_extenders: {  }
       path: job-posts
@@ -3723,8 +4054,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - 'url.query_args:sort_by'
-        - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
         - user.permissions
@@ -3733,6 +4062,7 @@ display:
         - 'config:field.storage.node.field_job_type'
         - 'config:field.storage.node.field_location'
         - 'config:field.storage.node.field_locations'
+        - 'config:field.storage.node.field_qualification'
         - 'config:field.storage.node.field_skills'
         - 'config:field.storage.node.field_status'
         - flag.flag.apply
