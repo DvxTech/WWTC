@@ -21,6 +21,7 @@ dependencies:
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_location
+    - field.field.user.user.field_qualification
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.field_year_of_experiences
@@ -176,4 +177,5 @@ hidden:
   field_password_expiration: true
   field_pending_expire_sent: true
   field_preferred_location: true
+  field_qualification: true
   field_year_of_experiences: true

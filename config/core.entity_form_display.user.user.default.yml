@@ -20,6 +20,7 @@ dependencies:
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_location
+    - field.field.user.user.field_qualification
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.field_year_of_experiences
@@ -41,13 +42,13 @@ bundle: user
 mode: default
 content:
   account:
-    weight: 17
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
   field_address:
     type: address_default
-    weight: 13
+    weight: 14
     region: content
     settings:
       wrapper_type: fieldset
@@ -94,7 +95,7 @@ content:
     third_party_settings: {  }
   field_languages_known:
     type: entity_reference_autocomplete
-    weight: 10
+    weight: 11
     region: content
     settings:
       match_operator: CONTAINS
@@ -104,13 +105,13 @@ content:
     third_party_settings: {  }
   field_last_password_reset:
     type: datetime_default
-    weight: 16
+    weight: 17
     region: content
     settings: {  }
     third_party_settings: {  }
   field_linkedin_profile_url:
     type: string_textfield
-    weight: 11
+    weight: 12
     region: content
     settings:
       size: 60
@@ -118,7 +119,7 @@ content:
     third_party_settings: {  }
   field_password_expiration:
     type: boolean_checkbox
-    weight: 15
+    weight: 16
     region: content
     settings:
       display_label: true
@@ -133,10 +134,20 @@ content:
     third_party_settings: {  }
   field_preferred_location:
     type: address_default
-    weight: 14
+    weight: 15
     region: content
     settings:
       wrapper_type: fieldset
+    third_party_settings: {  }
+  field_qualification:
+    type: entity_reference_autocomplete
+    weight: 10
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
     third_party_settings: {  }
   field_resume_upload:
     type: file_generic
@@ -163,7 +174,7 @@ content:
     third_party_settings: {  }
   path:
     type: path
-    weight: 12
+    weight: 13
     region: content
     settings: {  }
     third_party_settings: {  }

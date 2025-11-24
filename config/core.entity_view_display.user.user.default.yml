@@ -20,6 +20,7 @@ dependencies:
     - field.field.user.user.field_pending_expire_sent
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_location
+    - field.field.user.user.field_qualification
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.field_year_of_experiences
@@ -44,14 +45,14 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 17
+    weight: 14
     region: content
   field_company_description:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 11
+    weight: 9
     region: content
   field_company_name:
     type: string
@@ -59,14 +60,14 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 12
+    weight: 10
     region: content
   field_education:
     type: text_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 8
+    weight: 7
     region: content
   field_experience_summary:
     type: basic_string
@@ -81,7 +82,7 @@ content:
     settings:
       link: false
     third_party_settings: {  }
-    weight: 19
+    weight: 16
     region: content
   field_full_name:
     type: string
@@ -96,7 +97,7 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 15
+    weight: 12
     region: content
   field_languages_known:
     type: entity_reference_label
@@ -104,7 +105,7 @@ content:
     settings:
       link: true
     third_party_settings: {  }
-    weight: 9
+    weight: 8
     region: content
   field_linkedin_profile_url:
     type: string
@@ -112,7 +113,7 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 16
+    weight: 13
     region: content
   field_phone_number:
     type: string
@@ -120,14 +121,22 @@ content:
     settings:
       link_to_entity: false
     third_party_settings: {  }
-    weight: 7
+    weight: 6
     region: content
   field_preferred_location:
     type: address_default
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 18
+    weight: 15
+    region: content
+  field_qualification:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 17
     region: content
   field_resume_upload:
     type: file_default
@@ -150,7 +159,7 @@ content:
     label: above
     settings: {  }
     third_party_settings: {  }
-    weight: 20
+    weight: 18
     region: content
   member_for:
     settings: {  }
@@ -160,7 +169,7 @@ content:
   role_expire:
     settings: {  }
     third_party_settings: {  }
-    weight: 13
+    weight: 11
     region: content
   user_picture:
     type: image

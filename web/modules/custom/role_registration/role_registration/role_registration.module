@@ -213,6 +213,12 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     if (isset($form['field_education'])) {
       $form['field_education']['#access'] = FALSE;
     }
+    if (isset($form['field_qualification'])) {
+      $form['field_qualification']['#access'] = FALSE;
+    }
+    if (isset($form['field_year_of_experiences'])) {
+      $form['field_year_of_experiences']['#access'] = FALSE;
+    }
     if (isset($form['field_languages_known'])) {
       $form['field_languages_known']['#access'] = FALSE;
     }
@@ -244,6 +250,12 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     }
     if (isset($form['user_picture'])) {
       $form['user_picture']['#access'] = FALSE;
+    }
+    if (isset($form['field_qualification'])) {
+      $form['field_qualification']['#access'] = FALSE;
+    }
+    if (isset($form['field_year_of_experiences'])) {
+      $form['field_year_of_experiences']['#access'] = FALSE;
     }
   }
 }
