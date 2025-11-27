@@ -3,6 +3,9 @@
 use Drupal\Core\Url;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
+use Drupal\node\NodeInterface;
+use Drupal\user\UserInterface;
+use Drupal\commerce_checkout\Entity\CheckoutFlowInterface;
 
 /**
  * Implements YOURMODULE_theme_suggestions_alter() for user login form.
@@ -12,7 +15,7 @@ function talentbridge_theme_suggestions_alter(array &$suggestions, array $variab
     $route_match = \Drupal::routeMatch();
     $node = $route_match->getParameter('node');
 
-    if ($node instanceof \Drupal\node\NodeInterface) {
+    if ($node instanceof NodeInterface) {
       $bundle = $node->bundle();
 
       // Add suggestion like page__article.
@@ -25,7 +28,7 @@ function talentbridge_theme_suggestions_alter(array &$suggestions, array $variab
     if ($route_name === 'entity.user.canonical') {
       $account = \Drupal::routeMatch()->getParameter('user');
 
-      if ($account instanceof \Drupal\user\UserInterface) {
+      if ($account instanceof UserInterface) {
         foreach ($account->getRoles() as $role) {
           if (!in_array($role, ['authenticated', 'anonymous'])) {
             // Add suggestion like: page--user--ROLE.html.twig.
@@ -45,7 +48,7 @@ function talentbridge_theme_suggestions_user_alter(array &$suggestions, array $v
   /** @var \Drupal\user\UserInterface $account */
   $account = $variables['elements']['#user'];
 
-  if ($account instanceof \Drupal\user\UserInterface) {
+  if ($account instanceof UserInterface) {
     $roles = $account->getRoles();
     $view_mode = $variables['elements']['#view_mode'] ?? 'default';
 
@@ -135,27 +138,50 @@ function talentbridge_preprocess_commerce_invoice(array &$variables) {
     return;
   }
 
-  $duration_days = 30; // Default
+  /** @var \Drupal\user\Entity\User $user */
+  $user = $invoice->getCustomer();
+
+  $customer_name = NULL;
+  $customer_email = NULL;
+  $customer_phone = NULL;
+  $customer_address = NULL;
+
+  if ($user) {
+    $customer_name = $user->getDisplayName();
+    $customer_email = $user->getEmail();
+    if ($user->hasField('field_full_name') && !$user->get('field_full_name')->isEmpty()) {
+      $customer_name = $user->get('field_full_name')->value;
+    }
+    if ($user->hasField('field_phone') && !$user->get('field_phone')->isEmpty()) {
+      $customer_phone = $user->get('field_phone')->value;
+    }
+    if ($user->hasField('field_address') && !$user->get('field_address')->isEmpty()) {
+      $address = $user->get('field_address')->first();
+      $customer_address = trim(implode(', ', array_filter([
+        $address->address_line1 ?? NULL,
+        $address->locality ?? NULL,
+        trim(($address->administrative_area ?? '') . ' - ' . ($address->postal_code ?? '')),
+        // $address->country_code ?? NULL,
+      ])));
+    }
+  }
+
+  $duration_days = 30;
   $invoice_date = $invoice->getInvoiceDateTime();
 
   // Get Entity Type Manager.
   $entity_type_manager = \Drupal::entityTypeManager();
 
-  // ✅ Loop through Invoice Items.
   foreach ($invoice->getItems() as $invoice_item) {
-    // Invoice item links back to its order item.
     if ($invoice_item->hasField('order_item_id') && !$invoice_item->get('order_item_id')->isEmpty()) {
       /** @var \Drupal\commerce_order\Entity\OrderItemInterface $order_item */
       $order_item = $invoice_item->get('order_item_id')->entity;
 
       if ($order_item && method_exists($order_item, 'getPurchasedEntity')) {
-        // Get the product variation from the order item.
         $variation = $order_item->getPurchasedEntity();
 
         if ($variation && $variation->hasField('field_duration_days') && !$variation->get('field_duration_days')->isEmpty()) {
           $value = (int) $variation->get('field_duration_days')->value;
-
-          // Pick the largest duration among all items.
           if ($value > $duration_days) {
             $duration_days = $value;
           }
@@ -164,7 +190,6 @@ function talentbridge_preprocess_commerce_invoice(array &$variables) {
     }
   }
 
-  // ✅ Compute Due Date.
   if ($invoice_date instanceof DrupalDateTime) {
     $due_date = clone $invoice_date;
     $due_date->modify("+{$duration_days} days");
@@ -173,12 +198,43 @@ function talentbridge_preprocess_commerce_invoice(array &$variables) {
     $due_date = new DrupalDateTime("now +{$duration_days} days");
   }
 
-  // ✅ Format Date.
   $date_formatter = \Drupal::service('date.formatter');
   $formatted_due_date = $date_formatter->format($due_date->getTimestamp(), 'custom', 'Y-m-d');
 
-  // ✅ Pass variables to Twig.
   $variables['duration_days'] = $duration_days;
   $variables['due_date'] = $due_date;
   $variables['due_date_formatted'] = $formatted_due_date;
+  $variables['customer_name'] = $customer_name;
+  $variables['customer_email'] = $customer_email;
+  $variables['customer_phone'] = $customer_phone ?: 'N/A';
+  $variables['customer_address'] = $customer_address ?: 'Not provided';
+}
+
+/**
+ * Implements hook_commerce_checkout_pane_info_alter().
+ */
+function talentbridge_commerce_checkout_pane_info_alter(array &$panes) {
+  // Disable billing information collection in the Payment pane.
+  if (isset($panes['payment_information'])) {
+    $panes['payment_information']['collect_billing_information'] = FALSE;
+  }
+
+  // If a dedicated billing pane exists, disable it.
+  if (isset($panes['billing_information'])) {
+    $panes['billing_information']['enabled'] = FALSE;
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function talentbridge_form_commerce_checkout_flow_multistep_default_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['payment_information']['billing_information'])) {
+    $form['payment_information']['billing_information']['#access'] = FALSE;
+  }
+
+  if (isset($form['billing_information'])) {
+    $form['billing_information']['#access'] = FALSE;
+  }
+  $form['payment_information']['#access'] = FALSE;
 }

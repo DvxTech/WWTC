@@ -58,12 +58,13 @@
         {% endif %}
       </td>
       <td style="padding: 0; vertical-align: top; text-align: right; width: 50%;">
-        {% if (invoice.billing_information) %}
-          <div class="billing-information">
-            <strong>{{ 'Billed to'|t }}</strong><br>
-            {{ invoice.billing_information }}
+        <div class="billing-information">
+          <strong>{{ 'Billed to'|t }}</strong><br>
+          <div class="customer-details">
+            <strong>Name:</strong> {{ customer_name }}<br>
+            <strong>Address:</strong> {{ customer_address }}<br>
           </div>
-        {% endif %}
+        </div>
       </td>
     </tr>
   </table>
