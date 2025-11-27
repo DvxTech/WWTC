@@ -217,6 +217,7 @@ body {
 
             .menu__link {
                 padding: 7px 0px;
+                border-bottom: 1px solid base.$border-color;
                 &::after {
                     display: none;
                 }
@@ -227,6 +228,9 @@ body {
 
                 &.is-active {
                     color: base.$secondary;
+                }
+                @include breakpoint(lg) {
+                    border-bottom: none;
                 }
             }
         }

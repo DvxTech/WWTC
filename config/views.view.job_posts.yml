@@ -336,7 +336,7 @@ display:
           expose:
             label: 'Authored on'
             field_identifier: created
-          exposed: false
+          exposed: true
           granularity: second
       arguments: {  }
       filters:
@@ -394,6 +394,8 @@ display:
         - 'languages:language_content'
         - 'languages:language_interface'
         - url.query_args
+        - 'url.query_args:sort_by'
+        - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
         - user.permissions
@@ -3522,6 +3524,83 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        created_1:
+          id: created_1
+          table: node_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: created
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: timestamp
+          settings:
+            date_format: medium
+            custom_date_format: ''
+            timezone: ''
+            tooltip:
+              date_format: long
+              custom_date_format: ''
+            time_diff:
+              enabled: true
+              future_format: '@interval hence'
+              past_format: '@interval ago'
+              granularity: 2
+              refresh: 60
+              description: ''
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         nothing:
           id: nothing
           table: views
@@ -3534,7 +3613,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-type\"><i class=\"fa-regular fa-clock\"></i> {{ field_job_type }}</div>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-skills\"><label>Qualification:</label>  {{ field_qualification }} </div>\r\n{%  if field_experience_required %}\r\n<div class=\"job-card-skills\"><label>Experience Required:</label> {{ field_experience_required }} + years</div>\r\n{% endif %}\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
+            text: "<h3 class=\"job-card-title\">{{ title }}</h3>\r\n<div class=\"job-card-company\"><label>Company Name:</label> {{ gid }}</div>\r\n<div class=\"job-card-skills\"><label>Required Skills:</label> {{ field_skills }}</div>\r\n<div class=\"job-card-skills\"><label>Qualification:</label>  {{ field_qualification }} </div>\r\n{%  if field_experience_required %}\r\n<div class=\"job-card-skills\"><label>Experience Required:</label> {{ field_experience_required }} + years</div>\r\n{% endif %}\r\n<br>\r\n<div class=\"job-card-skills\"><label>Posted:</label> {{ created_1 }} </div>\r\n<div class=\"job-card-footer\">\r\n<div class=\"job-card-location\"><i class=\"fa-solid fa-location-dot\"></i> {{ field_locations }}</div>\r\n<div class=\"job-card-actions\">{{ edit_node }}</div>\r\n</div>"
             make_link: false
             path: ''
             absolute: false
@@ -3577,10 +3656,10 @@ display:
           submit_button: Apply
           reset_button: false
           reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
+          exposed_sorts_label: 'Filter by'
           expose_sort_order: true
-          sort_asc_label: Asc
-          sort_desc_label: Desc
+          sort_asc_label: 'Older posts'
+          sort_desc_label: 'Newer Posts'
           text_input_required: 'Select any filter and click on Apply to see results'
           text_input_required_format: basic_html
           bef:
@@ -3595,6 +3674,16 @@ display:
               secondary_label: 'Advanced options'
               secondary_open: false
               reset_button_always_show: false
+            sort:
+              plugin_id: bef_links
+              advanced:
+                combine: false
+                combine_rewrite: ''
+                reset: false
+                reset_label: ''
+                collapsible: false
+                collapsible_label: 'Sort options'
+                is_secondary: false
             filter:
               keys:
                 plugin_id: default
@@ -3607,7 +3696,26 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
-              field_job_type_value:
+              field_skills_target_id:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
+                  rewrite:
+                    filter_rewrite_values: ''
+                    filter_rewrite_values_key: false
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              name:
+                plugin_id: default
+                advanced:
+                  placeholder_text: ''
+                  collapsible: false
+                  collapsible_disable_automatic_open: false
+                  is_secondary: false
+                  hide_label: false
+              field_experience_required_value:
                 plugin_id: default
                 advanced:
                   sort_options: false
@@ -3618,6 +3726,23 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+      sorts:
+        created:
+          id: created
+          table: node_field_data
+          field: created
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: created
+          plugin_id: date
+          order: DESC
+          expose:
+            label: 'Authored on'
+            field_identifier: created
+          exposed: true
+          granularity: second
       filters:
         status:
           id: status
@@ -3702,70 +3827,6 @@ display:
             default_group: All
             default_group_multiple: {  }
             group_items: {  }
-        field_job_type_value:
-          id: field_job_type_value
-          table: node__field_job_type
-          field: field_job_type_value
-          relationship: none
-          group_type: group
-          admin_label: ''
-          plugin_id: list_field
-          operator: or
-          value: {  }
-          group: 1
-          exposed: true
-          expose:
-            operator_id: field_job_type_value_op
-            label: 'Job Type'
-            description: ''
-            use_operator: false
-            operator: field_job_type_value_op
-            operator_limit_selection: false
-            operator_list: {  }
-            identifier: field_job_type_value
-            required: false
-            remember: false
-            multiple: false
-            remember_roles:
-              authenticated: authenticated
-              anonymous: '0'
-              content_editor: '0'
-              administrator: '0'
-              candidate: '0'
-              company_hr: '0'
-              company_admin: '0'
-              aquastart: '0'
-              hydroboost: '0'
-              bluestream_placement: '0'
-              streamline_starter: '0'
-              featured_job_boost: '0'
-              wwtc_editor: '0'
-              employee_aqua_free_starter: '0'
-              employee_aqua_entry_level: '0'
-              employee_aqua_specialist: '0'
-              employee_aqua_mid_level: '0'
-              employee_aqua_job_ready: '0'
-              employee_aqua_international: '0'
-              employer_aqua_access_free: '0'
-              employer_aquahire_basic: '0'
-              employer_aquahire_standard: '0'
-              employer_aquahire_ultra: '0'
-              employer_aquahire_flex: '0'
-              employer_aquaelite: '0'
-            reduce: false
-          is_grouped: false
-          group_info:
-            label: ''
-            description: ''
-            identifier: ''
-            optional: true
-            widget: select
-            multiple: false
-            remember: false
-            default_group: All
-            default_group_multiple: {  }
-            group_items: {  }
-          reduce_duplicates: false
         field_skills_target_id:
           id: field_skills_target_id
           table: node__field_skills
@@ -3994,6 +4055,7 @@ display:
         row: false
         relationships: false
         fields: false
+        sorts: false
         filters: false
         filter_groups: false
       relationships:
@@ -4054,6 +4116,8 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
+        - 'url.query_args:sort_by'
+        - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
         - user.permissions
