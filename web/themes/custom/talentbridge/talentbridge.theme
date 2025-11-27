@@ -5,7 +5,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Datetime\DrupalDateTime;
 use Drupal\node\NodeInterface;
 use Drupal\user\UserInterface;
-use Drupal\commerce_checkout\Entity\CheckoutFlowInterface;
+use Drupal\user\Entity\User;
 
 /**
  * Implements YOURMODULE_theme_suggestions_alter() for user login form.
@@ -98,11 +98,17 @@ function talentbridge_form_commerce_order_item_add_to_cart_form_alter(&$form, Fo
  * Implements hook_preprocess_menu().
  */
 function talentbridge_preprocess_menu(&$variables) {
+  $user_id = \Drupal::currentUser()->id();
+  $user = User::load($user_id);
+  $internal_path = $user->toUrl()->toString();
+  $current_user_alias = \Drupal::service('path_alias.manager')->getAliasByPath($internal_path);
+  $user_alias = "/user/" . $user_id;
+
   $variables['#cache']['contexts'][] = 'url.path';
   $current_path = \Drupal::service('path.current')->getPath();
   $alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
 
-  if (preg_match('#^/user/\d+#', $alias)) {
+  if ($current_user_alias == $alias || $user_alias == $alias) {
     foreach ($variables['items'] as &$item) {
       if ($item['url']->toString() == '/user') {
         $item['in_active_trail'] = TRUE;
@@ -168,9 +174,6 @@ function talentbridge_preprocess_commerce_invoice(array &$variables) {
 
   $duration_days = 30;
   $invoice_date = $invoice->getInvoiceDateTime();
-
-  // Get Entity Type Manager.
-  $entity_type_manager = \Drupal::entityTypeManager();
 
   foreach ($invoice->getItems() as $invoice_item) {
     if ($invoice_item->hasField('order_item_id') && !$invoice_item->get('order_item_id')->isEmpty()) {
