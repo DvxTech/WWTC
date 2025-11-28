@@ -18,8 +18,25 @@ dependencies:
     - system.menu.main
     - taxonomy.vocabulary.qualification
     - taxonomy.vocabulary.skills
+    - user.role.administrator
     - user.role.anonymous
+    - user.role.aquastart
     - user.role.authenticated
+    - user.role.employee_aqua_entry_level
+    - user.role.employee_aqua_free_starter
+    - user.role.employee_aqua_international
+    - user.role.employee_aqua_job_ready
+    - user.role.employee_aqua_mid_level
+    - user.role.employee_aqua_specialist
+    - user.role.employer_aqua_access_free
+    - user.role.employer_aquaelite
+    - user.role.employer_aquahire_basic
+    - user.role.employer_aquahire_flex
+    - user.role.employer_aquahire_standard
+    - user.role.employer_aquahire_ultra
+    - user.role.hydroboost
+    - user.role.streamline_starter
+    - user.role.wwtc_editor
   module:
     - address
     - better_exposed_filters
@@ -2369,6 +2386,20 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+      access:
+        type: role
+        options:
+          role:
+            administrator: administrator
+            aquastart: aquastart
+            hydroboost: hydroboost
+            wwtc_editor: wwtc_editor
+            employee_aqua_free_starter: employee_aqua_free_starter
+            employee_aqua_entry_level: employee_aqua_entry_level
+            employee_aqua_specialist: employee_aqua_specialist
+            employee_aqua_mid_level: employee_aqua_mid_level
+            employee_aqua_job_ready: employee_aqua_job_ready
+            employee_aqua_international: employee_aqua_international
       sorts:
         created:
           id: created
@@ -2794,6 +2825,7 @@ display:
         type: fields
         options: {  }
       defaults:
+        access: false
         exposed_form: false
         style: false
         row: false
@@ -2856,7 +2888,7 @@ display:
         - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_experience_required'
         - 'config:field.storage.node.field_job_type'
@@ -3824,6 +3856,19 @@ display:
                   collapsible_disable_automatic_open: false
                   is_secondary: false
                   hide_label: false
+      access:
+        type: role
+        options:
+          role:
+            administrator: administrator
+            streamline_starter: streamline_starter
+            wwtc_editor: wwtc_editor
+            employer_aqua_access_free: employer_aqua_access_free
+            employer_aquahire_basic: employer_aquahire_basic
+            employer_aquahire_standard: employer_aquahire_standard
+            employer_aquahire_ultra: employer_aquahire_ultra
+            employer_aquahire_flex: employer_aquahire_flex
+            employer_aquaelite: employer_aquaelite
       sorts:
         created:
           id: created
@@ -4147,6 +4192,7 @@ display:
         type: fields
         options: {  }
       defaults:
+        access: false
         use_ajax: false
         exposed_form: false
         style: false
@@ -4218,7 +4264,7 @@ display:
         - 'url.query_args:sort_order'
         - user
         - 'user.node_grants:view'
-        - user.permissions
+        - user.roles
       tags:
         - 'config:field.storage.node.field_experience_required'
         - 'config:field.storage.node.field_job_type'
