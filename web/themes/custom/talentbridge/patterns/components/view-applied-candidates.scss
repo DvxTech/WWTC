@@ -146,6 +146,7 @@
     flex-wrap: wrap;
     align-items: flex-start;
     justify-content: flex-start;
+    position: relative;
     gap: 2%;
 
     .form-item {
@@ -191,6 +192,38 @@
 
     .form-item-sort-by {
       display: none;
+    }
+    .form-item-sort-order {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: flex-end;
+
+      .form-item__label {
+          font-size: 0px;
+
+          &::after {
+              content: "Filter By";
+              font-size: 12px;
+          }
+      }
+
+      #edit-sort-order ul {
+        display: flex;
+        gap: 15px;
+        flex-direction: row;
+        padding: 0px;
+
+        li a {
+            font-size: 12px;
+            text-decoration: none;
+            color: base.$dark_blue_8;
+        }
+      }
     }
   }
 }

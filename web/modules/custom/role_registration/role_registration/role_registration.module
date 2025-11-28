@@ -50,7 +50,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     ];
 
     $form['register_links']['common_text'] = [
-      '#markup' => '<h2 class="register-info"><strong> Register As </strong></h2>',
+      '#markup' => '<h2 class="register-info"><strong> Register Here </strong></h2>',
     ];
 
     $form['register_links']['links_wrapper'] = [
