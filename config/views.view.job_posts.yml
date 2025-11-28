@@ -22,20 +22,14 @@ dependencies:
     - user.role.anonymous
     - user.role.aquastart
     - user.role.authenticated
+    - user.role.company_admin
     - user.role.employee_aqua_entry_level
     - user.role.employee_aqua_free_starter
     - user.role.employee_aqua_international
     - user.role.employee_aqua_job_ready
     - user.role.employee_aqua_mid_level
     - user.role.employee_aqua_specialist
-    - user.role.employer_aqua_access_free
-    - user.role.employer_aquaelite
-    - user.role.employer_aquahire_basic
-    - user.role.employer_aquahire_flex
-    - user.role.employer_aquahire_standard
-    - user.role.employer_aquahire_ultra
     - user.role.hydroboost
-    - user.role.streamline_starter
     - user.role.wwtc_editor
   module:
     - address
@@ -3861,14 +3855,8 @@ display:
         options:
           role:
             administrator: administrator
-            streamline_starter: streamline_starter
+            company_admin: company_admin
             wwtc_editor: wwtc_editor
-            employer_aqua_access_free: employer_aqua_access_free
-            employer_aquahire_basic: employer_aquahire_basic
-            employer_aquahire_standard: employer_aquahire_standard
-            employer_aquahire_ultra: employer_aquahire_ultra
-            employer_aquahire_flex: employer_aquahire_flex
-            employer_aquaelite: employer_aquaelite
       sorts:
         created:
           id: created
