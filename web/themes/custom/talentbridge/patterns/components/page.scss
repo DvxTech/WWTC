@@ -37,15 +37,51 @@ body {
 
     .login-fields-wrapper {
         width: 100%;
+        position: relative; 
+        border-bottom: 1px solid base.$border-color;
+        padding-bottom: 40px;
+    
+        &::after {
+            content: "OR";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translate(-50%, 50%);
+            background: base.$color_white;
+            padding: 0 8px;
+            font-weight: 600;
+            color: #666666;
+            font-size: 14px;
+            white-space: nowrap;
+            font-size: 24px;
+            padding: 20px;
 
+            @include breakpoint(lg) { 
+                left: auto;
+                top: 50%;
+                bottom: unset;
+                transform: translate(50%, -50%);
+                right: 0px;
+            }
+        }
         @include breakpoint(lg) {
             width: 50%;
-            padding-right: 20px;
+            padding-right: 40px;
+            padding-bottom: 16px;
+            border-bottom: none;
             border-right: 1px solid base.$border-color;
         }
-
         .form-text {
             width: 100%;
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+
+        @include breakpoint(lg) { 
+            justify-content: flex-start;
         }
     }
 
@@ -61,8 +97,8 @@ body {
         font-weight: 300;
 
         &:hover {
-        background-color: base.$Blue-3;
-        font-weight: 300;
+            background-color: base.$Blue-3;
+            font-weight: 300;
         }
     }
 
@@ -75,9 +111,11 @@ body {
         align-items: center;
         gap: 10px;
         padding: 16px;
+        flex-direction: column;
+        padding-top: 40px;
 
         @include breakpoint(lg) {
-            flex-direction: row;
+            flex-direction: column;
             border-top: none;
             width: 50%;
         }
@@ -87,6 +125,12 @@ body {
             flex-wrap: wrap;
             justify-content: center;
         }
+    }
+}
+.login-page {
+    .block-local-tasks-block {
+        height: 0px;
+        overflow: hidden;
     }
 }
 .region--highlighted {

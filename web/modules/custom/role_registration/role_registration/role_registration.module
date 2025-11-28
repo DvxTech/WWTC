@@ -31,6 +31,16 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
         unset($form[$element]);
       }
     }
+    $form['login_fields']['actions']['reset_password'] = [
+      '#type' => 'link',
+      '#title' => t('Reset Password'),
+      '#url' => Url::fromUri('internal:/user/password'),
+      '#attributes' => [
+        'class' => ['button', 'button--secondary', 'reset-password-button'],
+        'style' => 'margin-left:8px;',
+      ],
+      '#weight' => 10,
+    ];
 
     // Custom links container - will render below login_fields.
     $form['register_links'] = [
@@ -40,7 +50,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     ];
 
     $form['register_links']['common_text'] = [
-      '#markup' => '<h3 class="register-info"><strong>Select an option to create your account</strong></h3>',
+      '#markup' => '<h2 class="register-info"><strong> Register As </strong></h2>',
     ];
 
     $form['register_links']['links_wrapper'] = [
@@ -51,7 +61,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     // Candidate Registration link.
     $form['register_links']['links_wrapper']['register_button'] = [
       '#type' => 'link',
-      '#title' => t('I am Job Seeker'),
+      '#title' => t('Job Seeker'),
       '#url' => Url::fromUri('internal:/register/candidate'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
@@ -62,7 +72,7 @@ function role_registration_form_user_login_form_alter(&$form, FormStateInterface
     // Recruiter Registration link.
     $form['register_links']['links_wrapper']['register_company_button'] = [
       '#type' => 'link',
-      '#title' => t('I am Recruiter'),
+      '#title' => t('Recruiter'),
       '#url' => Url::fromUri('internal:/register/company'),
       '#attributes' => [
         'class' => ['register-button', 'button', 'button--secondary'],
@@ -81,7 +91,7 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
   $form['#attached']['library'][] = 'role_registration/gin_form_style';
   // For Candidate Registration.
   if (strpos($current_path, '/register/candidate') === 0) {
-    $form['#title'] = t('I am a Job Seeker');
+    $form['#title'] = t('Register As Job Seeker');
 
     // Assign role.
     $form['account']['roles'] = [
@@ -101,7 +111,7 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
 
   // For Company HR Registration.
   if (strpos($current_path, '/register/company') === 0) {
-    $form['#title'] = t('I am a Recruiter');
+    $form['#title'] = t('Register As Recruiter');
 
     // Assign role.
     $form['account']['roles'] = [
@@ -111,6 +121,8 @@ function role_registration_form_user_register_form_alter(array &$form, FormState
 
     // Show only relevant fields.
     $allowed_fields = ['field_full_name', 'field_phone_number', 'field_company_name', 'field_company_description'];
+
+    $form["user_picture"]["widget"][0]["#title"] = "Company Logo";
 
     foreach ($form as $key => $element) {
       if (strpos($key, 'field_') === 0 && !in_array($key, $allowed_fields)) {
@@ -221,9 +233,6 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     }
     if (isset($form['field_languages_known'])) {
       $form['field_languages_known']['#access'] = FALSE;
-    }
-    if (isset($form['user_picture'])) {
-      $form['user_picture']['#access'] = FALSE;
     }
   }
   if (in_array('wwtc_editor', $account->getRoles())) {
