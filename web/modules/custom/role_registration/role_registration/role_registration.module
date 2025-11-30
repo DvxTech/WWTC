@@ -8,6 +8,7 @@
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
 use Drupal\group\Entity\Group;
 use Drupal\profile\Entity\Profile;
@@ -163,6 +164,48 @@ function role_registration_register_company_admin_submit(array &$form, FormState
 }
 
 /**
+ * Implements hook_user_update().
+ */
+function role_registration_user_update(AccountInterface $account) {
+  $user = $account;
+  $userRoles = $user->getRoles();
+  if (in_array('company_admin', $userRoles)) {
+    role_registration_update_company_group($user);
+  }
+}
+
+/**
+ * Implements hook_update_company_group().
+ */
+function role_registration_update_company_group($user) {
+  // Only proceed if user is company_admin and field exists.
+  if (!$user->hasRole('company_admin') || $user->get('field_company_name')->isEmpty()) {
+    return;
+  }
+
+  $company_name = $user->get('field_company_name')->value;
+  $company_desc = Html::decodeEntities(strip_tags($user->get('field_company_description')->value ?? ''));
+
+  // Load existing company group created by this user.
+  $groups = \Drupal::entityTypeManager()
+    ->getStorage('group')
+    ->loadByProperties([
+      'type' => 'company',
+      'uid'  => $user->id(),
+    ]);
+
+  /** @var \Drupal\group\Entity\Group $group */
+  if ($groups) {
+    $group = reset($groups);
+
+    // Update group title and description.
+    $group->set('label', $company_name);
+    $group->set('field_description', $company_desc);
+    $group->save();
+  }
+}
+
+/**
  * Implements hook_entity_insert().
  */
 function role_registration_entity_insert(EntityInterface $entity) {
@@ -209,6 +252,9 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
   if (in_array('company_admin', $account->getRoles())) {
     if (isset($form['field_skills'])) {
       $form['field_skills']['#access'] = FALSE;
+    }
+    if (isset($form['user_picture'])) {
+      $form["user_picture"]["widget"][0]["#title"] = "Company Logo";
     }
     if (isset($form['field_preferred_location'])) {
       $form['field_preferred_location']['#access'] = FALSE;
@@ -265,6 +311,20 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     }
     if (isset($form['field_year_of_experiences'])) {
       $form['field_year_of_experiences']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_name'])) {
+      $form['field_company_name']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form['field_company_description']['#access'] = FALSE;
+    }
+  }
+  if (in_array('candidate', $account->getRoles())) {
+    if (isset($form['field_company_name'])) {
+      $form['field_company_name']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form['field_company_description']['#access'] = FALSE;
     }
   }
 }
