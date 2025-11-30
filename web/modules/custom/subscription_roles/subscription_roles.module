@@ -1,17 +1,22 @@
 <?php
 
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\commerce_order\Entity\OrderInterface;
+use Drupal\drupal_commerce_razorpay\PluginForm\RazorpayForm;
+use Drupal\profile\Entity\ProfileInterface;
+
 /**
  * Implements hook_form_alter().
  */
-function subscription_roles_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+function subscription_roles_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   // Target the Razorpay payment gateway form.
   if ($form_id === 'commerce_payment_gateway_forms__razorpay') {
     $order = $form_state->get('order');
-    if ($order && $order instanceof \Drupal\commerce_order\Entity\OrderInterface) {
+    if ($order && $order instanceof OrderInterface) {
       $profile = $order->getBillingProfile();
       $billing_address = [];
 
-      if ($profile instanceof \Drupal\profile\Entity\ProfileInterface) {
+      if ($profile instanceof ProfileInterface) {
         if ($profile->hasField('address') && !$profile->get('address')->isEmpty()) {
           $address_item = $profile->get('address')->first();
           if ($address_item) {
@@ -26,8 +31,11 @@ function subscription_roles_form_alter(&$form, \Drupal\Core\Form\FormStateInterf
   }
 }
 
-function subscription_roles_form_commerce_payment_gateway_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
-  if (isset($form['#inline_form']) && $form['#inline_form'] instanceof \Drupal\drupal_commerce_razorpay\PluginForm\RazorpayForm) {
+/**
+ * Implements hook_form_commerce_payment_gateway_form_alter().
+ */
+function subscription_roles_form_commerce_payment_gateway_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['#inline_form']) && $form['#inline_form'] instanceof RazorpayForm) {
     $order = $form_state->get('order');
     if ($order) {
       $profile = $order->getBillingProfile();

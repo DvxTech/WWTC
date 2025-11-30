@@ -331,8 +331,6 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
 
 /**
  * Implement hook_form_FORM_ID_alter().
- *
- * Add consent checkbox before payment in Drupal Commerce checkout.
  */
 function role_registration_form_commerce_checkout_flow_multistep_default_alter(&$form, FormStateInterface $form_state, $form_id) {
   $account = \Drupal::currentUser();

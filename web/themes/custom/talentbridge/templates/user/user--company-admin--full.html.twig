@@ -38,14 +38,7 @@
         <h2 class="user-profile__name fw-bold mb-2">
             {{ content.field_full_name }}
         </h2>
-
-        {% if content.field_company_name %}
-            <p class="user-profile__company text-muted mb-3">
-            {{ content.field_company_name }}
-            </p>
-        {% endif %}
-
-        <!-- Roles with Expiration -->
+         <!-- Roles with Expiration -->
         <div class="user-profile__roles">
             {% for i in content.role_expire['#items']|keys %}
                 <span class="badge bg-primary me-2">
@@ -53,6 +46,17 @@
                 </span>
             {% endfor %}
         </div>
+        <!-- Company Name & Description -->
+        {% if content.field_company_name %}
+            <p class="user-profile__company text-muted mb-3">
+            {{ content.field_company_name }}
+            </p>
+        {% endif %}
+        {% if content.field_company_description %}
+            <p class="user-profile__company text-muted mb-3">
+            {{ content.field_company_description }}
+            </p>
+        {% endif %}
         </div>
 
     </div>
