@@ -225,10 +225,14 @@ display:
       tags: {  }
   block_1:
     id: block_1
-    display_title: Block
+    display_title: Employee
     display_plugin: block
     position: 1
     display_options:
+      defaults:
+        css_class: false
+      css_class: employee-packages
+      display_description: ''
       display_extenders: {  }
     cache_metadata:
       max-age: -1
@@ -308,8 +312,10 @@ display:
           1: AND
       defaults:
         access: false
+        css_class: false
         filters: false
         filter_groups: false
+      css_class: employer-packages
       display_description: ''
       display_extenders: {  }
     cache_metadata:

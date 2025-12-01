@@ -9,7 +9,7 @@ id: commerce_product_variation.subscription.field_resume_download_limit
 field_name: field_resume_download_limit
 entity_type: commerce_product_variation
 bundle: subscription
-label: 'Resume Download Limit'
+label: 'Resume Download Upto'
 description: ''
 required: false
 translatable: false
