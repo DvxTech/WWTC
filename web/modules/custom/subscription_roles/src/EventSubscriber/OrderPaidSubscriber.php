@@ -4,6 +4,7 @@ namespace Drupal\subscription_roles\EventSubscriber;
 
 use Drupal\commerce_order\Event\OrderEvent;
 use Drupal\commerce_order\Event\OrderEvents;
+use PhpParser\Node\Expr\New_;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Drupal\role_expire\Entity\RoleExpire;
 use Drupal\Core\Datetime\DrupalDateTime;
@@ -32,11 +33,18 @@ class OrderPaidSubscriber implements EventSubscriberInterface {
       if ($purchased_entity && $purchased_entity->hasField('field_target_role') && $purchased_entity->hasField('field_duration_days')) {
         $role = $purchased_entity->get('field_target_role')->target_id;
         $duration = (int) $purchased_entity->get('field_duration_days')->value;
+        $resume_download_limit = (int) $purchased_entity->get('field_resume_download_limit')->value;
 
         if ($role && $duration) {
           // Assign role to the user.
           if (!$user->hasRole($role)) {
             $user->addRole($role);
+            $user->save();
+          }
+          if ($resume_download_limit > 0 && $user->hasField('field_resume_download_limit')) {
+            $current_download_limit = $user->get('field_resume_download_limit')->value;
+            $new_computed_limit = $current_download_limit + $resume_download_limit;
+            $user->set('field_resume_download_limit', $new_computed_limit);
             $user->save();
           }
 

@@ -1,0 +1,20 @@
+uuid: 6467c929-bafc-4e65-a9a1-6879efe13b9d
+langcode: en
+status: true
+dependencies:
+  module:
+    - user
+id: user.field_resume_download_limit
+field_name: field_resume_download_limit
+entity_type: user
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

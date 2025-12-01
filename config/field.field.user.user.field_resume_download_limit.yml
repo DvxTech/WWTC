@@ -1,0 +1,26 @@
+uuid: ba283064-cd9c-4dc4-9639-0b29fdf26226
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_resume_download_limit
+  module:
+    - user
+id: user.user.field_resume_download_limit
+field_name: field_resume_download_limit
+entity_type: user
+bundle: user
+label: 'Resume Download limit'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: 0
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

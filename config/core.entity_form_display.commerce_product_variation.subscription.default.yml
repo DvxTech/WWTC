@@ -5,6 +5,7 @@ dependencies:
   config:
     - commerce_product.commerce_product_variation_type.subscription
     - field.field.commerce_product_variation.subscription.field_duration_days
+    - field.field.commerce_product_variation.subscription.field_resume_download_limit
     - field.field.commerce_product_variation.subscription.field_status
     - field.field.commerce_product_variation.subscription.field_target_role
   module:
@@ -17,6 +18,13 @@ content:
   field_duration_days:
     type: number
     weight: 91
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_resume_download_limit:
+    type: number
+    weight: 94
     region: content
     settings:
       placeholder: ''

@@ -12,6 +12,8 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
 use Drupal\group\Entity\Group;
 use Drupal\profile\Entity\Profile;
+use Drupal\user\Entity\User;
+use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
  * Implements hook_form_FORM_ID_alter() for user_login_form.
@@ -280,6 +282,12 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     if (isset($form['field_languages_known'])) {
       $form['field_languages_known']['#access'] = FALSE;
     }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
   }
   if (in_array('wwtc_editor', $account->getRoles())) {
     if (isset($form['field_skills'])) {
@@ -318,6 +326,12 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     if (isset($form['field_company_description'])) {
       $form['field_company_description']['#access'] = FALSE;
     }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
   }
   if (in_array('candidate', $account->getRoles())) {
     if (isset($form['field_company_name'])) {
@@ -326,7 +340,48 @@ function role_registration_form_user_form_alter(&$form, FormStateInterface $form
     if (isset($form['field_company_description'])) {
       $form['field_company_description']['#access'] = FALSE;
     }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
   }
+}
+
+/**
+ * Implements hook_file_download().
+ */
+function role_registration_file_download($uri) {
+  // Get currently logged-in user.
+  $current_user = \Drupal::currentUser();
+
+  // Ignore anonymous users.
+  if ($current_user->isAnonymous()) {
+    return -1;
+  }
+  // Load user entity.
+  /** @var \Drupal\user\Entity\User $user */
+  $user = User::load($current_user->id());
+
+  if ($user->getRoles() && in_array('company_admin', $user->getRoles())) {
+    if ($user->hasField('field_download_count')) {
+
+      // Get current value.
+      $current_count = (int) $user->get('field_download_count')->value;
+      $field_resume_download_limit = (int) $user->get('field_resume_download_limit')->value;
+      if ($field_resume_download_limit > 0 && $current_count < $field_resume_download_limit) {
+        $user->set('field_download_count', $current_count + 1);
+        $user->save();
+        return [];
+      }
+      else {
+        \Drupal::messenger()->addError(t('You have exceeded your allowed download limit.'));
+        return -1;
+      }
+    }
+  }
+  return [];
 }
 
 /**

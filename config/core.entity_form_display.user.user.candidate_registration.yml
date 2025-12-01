@@ -9,6 +9,7 @@ dependencies:
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
+    - field.field.user.user.field_download_count
     - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
     - field.field.user.user.field_field_of_study
@@ -22,6 +23,7 @@ dependencies:
     - field.field.user.user.field_phone_number
     - field.field.user.user.field_preferred_location
     - field.field.user.user.field_qualification
+    - field.field.user.user.field_resume_download_limit
     - field.field.user.user.field_resume_upload
     - field.field.user.user.field_skills
     - field.field.user.user.field_year_of_experiences
@@ -67,6 +69,7 @@ hidden:
   field_company_description: true
   field_company_name: true
   field_company_website: true
+  field_download_count: true
   field_education: true
   field_experience_summary: true
   field_field_of_study: true
@@ -79,6 +82,7 @@ hidden:
   field_phone_number: true
   field_preferred_location: true
   field_qualification: true
+  field_resume_download_limit: true
   field_resume_upload: true
   field_skills: true
   field_year_of_experiences: true

@@ -35,28 +35,35 @@
 
         <!-- Profile Info -->
         <div class="col-md-9 user-profile__info">
-        <h2 class="user-profile__name fw-bold mb-2">
+          <h2 class="user-profile__name fw-bold mb-2">
             {{ content.field_full_name }}
-        </h2>
-         <!-- Roles with Expiration -->
-        <div class="user-profile__roles">
-            {% for i in content.role_expire['#items']|keys %}
-                <span class="badge bg-primary me-2">
-                {{ content.role_expire['#items'][i] }} 
-                </span>
-            {% endfor %}
-        </div>
-        <!-- Company Name & Description -->
-        {% if content.field_company_name %}
+          </h2>
+          <!-- Roles with Expiration -->
+          <div class="user-profile__roles">
+                {% for i in content.role_expire['#items']|keys %}
+                    <span class="badge bg-primary me-2">
+                    {{ content.role_expire['#items'][i] }} 
+                    </span>
+                {% endfor %}
+          </div>
+          <!-- Company Name & Description -->
+          {% if content.field_company_name %}
             <p class="user-profile__company text-muted mb-3">
             {{ content.field_company_name }}
             </p>
-        {% endif %}
-        {% if content.field_company_description %}
+          {% endif %}
+          {% if content.field_company_description %}
             <p class="user-profile__company text-muted mb-3">
             {{ content.field_company_description }}
             </p>
-        {% endif %}
+          {% endif %}
+            <!-- Resume Download Limit -->
+          {% if content.field_resume_download_limit %}
+            <div class="user-profile__download-limit mt-3">
+                <h6 class="user-profile__label fw-semibold mb-1">Resume Download: </h6>
+                <p class="user-profile__value mb-0">{{ content.field_download_count.0 }} / {{ content.field_resume_download_limit.0 }}</p>
+            </div>
+          {% endif %}
         </div>
 
     </div>

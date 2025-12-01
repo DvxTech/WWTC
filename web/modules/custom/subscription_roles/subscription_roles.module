@@ -46,4 +46,3 @@ function subscription_roles_form_commerce_payment_gateway_form_alter(&$form, For
     }
   }
 }
-

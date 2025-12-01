@@ -1,0 +1,25 @@
+uuid: 2a48ec02-e5c6-4b7f-99a2-65aaa2743383
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.subscription
+    - field.storage.commerce_product_variation.field_resume_download_limit
+id: commerce_product_variation.subscription.field_resume_download_limit
+field_name: field_resume_download_limit
+entity_type: commerce_product_variation
+bundle: subscription
+label: 'Resume Download Limit'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

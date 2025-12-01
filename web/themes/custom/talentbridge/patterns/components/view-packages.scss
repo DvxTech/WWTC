@@ -160,6 +160,13 @@
             font-weight: 300;
         }
     }
+
+    .field--name-field-status {
+        display: none;
+    }
+    .field--name-field-resume-download-limit {
+        display: none;
+    }
 }
 
 .commerce-checkout-flow {
@@ -170,5 +177,31 @@
                 display: none;
             }
         }
+    }
+    .field--name-field-status {
+        display: none;
+    }
+    .field--name-field-duration-days {
+        display: none;
+    }
+    .field--name-field-resume-download-limit {
+        display: none;
+    }
+}
+
+.employee-packages {
+    .packages-item {
+        .field--name-field-resume-download-limit {
+            display: none;
+        }
+    }
+}
+
+.employer-packages {
+    .field--name-field-resume-download-limit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 20px;
     }
 }
