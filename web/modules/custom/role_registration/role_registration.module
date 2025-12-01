@@ -251,12 +251,24 @@ function role_registration_entity_insert(EntityInterface $entity) {
  */
 function role_registration_form_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
   $account = \Drupal::currentUser();
+  if (isset($form['field_gender'])) {
+    $form["field_gender"]["widget"]["#required"] = TRUE;
+  }
+  if (isset($form['user_picture'])) {
+    $form["user_picture"]["widget"][0]["#required"] = TRUE;
+  }
   if (in_array('company_admin', $account->getRoles())) {
     if (isset($form['field_skills'])) {
       $form['field_skills']['#access'] = FALSE;
     }
     if (isset($form['user_picture'])) {
       $form["user_picture"]["widget"][0]["#title"] = "Company Logo";
+    }
+    if (isset($form['field_company_name'])) {
+      $form["field_company_name"]["widget"][0]['value']['#required'] = TRUE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form["field_company_description"]["widget"][0]["#required"] = TRUE;
     }
     if (isset($form['field_preferred_location'])) {
       $form['field_preferred_location']['#access'] = FALSE;

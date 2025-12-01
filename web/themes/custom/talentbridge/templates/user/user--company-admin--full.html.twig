@@ -61,7 +61,7 @@
           {% if content.field_resume_download_limit %}
             <div class="user-profile__download-limit mt-3">
                 <h6 class="user-profile__label fw-semibold mb-1">Resume Download: </h6>
-                <p class="user-profile__value mb-0">{{ content.field_download_count.0 }} / {{ content.field_resume_download_limit.0 }}</p>
+                <p class="user-profile__value mb-0">{{ content.field_download_count.0 }} File Downloaded out of {{ content.field_resume_download_limit.0 }}.</p>
             </div>
           {% endif %}
         </div>
