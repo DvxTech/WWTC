@@ -30,6 +30,7 @@ dependencies:
     - image.style.large
   module:
     - address
+    - address_formatter
     - file
     - image
     - options
@@ -43,9 +44,10 @@ bundle: user
 mode: default
 content:
   field_address:
-    type: address_default
+    type: address_html
     label: hidden
-    settings: {  }
+    settings:
+      options: ''
     third_party_settings: {  }
     weight: 14
     region: content

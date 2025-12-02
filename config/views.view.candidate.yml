@@ -4,8 +4,12 @@ status: true
 dependencies:
   config:
     - field.storage.user.field_full_name
+    - field.storage.user.field_phone_number
+    - field.storage.user.field_qualification
     - field.storage.user.field_resume_upload
     - field.storage.user.field_skills
+    - field.storage.user.field_year_of_experiences
+    - taxonomy.vocabulary.qualification
     - taxonomy.vocabulary.skills
     - user.role.administrator
     - user.role.candidate
@@ -13,6 +17,7 @@ dependencies:
     - user.role.company_hr
   module:
     - file
+    - options
     - taxonomy
     - user
 id: candidate
@@ -40,7 +45,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: Name
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -105,7 +110,7 @@ display:
           entity_field: init
           plugin_id: field
           label: Email
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -167,7 +172,7 @@ display:
           admin_label: ''
           plugin_id: field
           label: Skills
-          exclude: false
+          exclude: true
           alter:
             alter_text: false
             text: ''
@@ -292,7 +297,7 @@ display:
           admin_label: ''
           plugin_id: custom
           label: 'Resume link'
-          exclude: false
+          exclude: true
           alter:
             alter_text: true
             text: "{% if field_resume_upload %}\r\n<a href=\"{{ field_resume_upload }}\" class=\"resume-link\">Download</a>\r\n{% endif %}"
@@ -325,6 +330,243 @@ display:
           element_label_type: ''
           element_label_class: ''
           element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: false
+        field_qualification:
+          id: field_qualification
+          table: user__field_qualification
+          field: field_qualification
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: target_id
+          type: entity_reference_label
+          settings:
+            link: false
+          group_column: target_id
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_phone_number:
+          id: field_phone_number
+          table: user__field_phone_number
+          field: field_phone_number
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Phone No'
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: string
+          settings:
+            link_to_entity: false
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_year_of_experiences:
+          id: field_year_of_experiences
+          table: user__field_year_of_experiences
+          field: field_year_of_experiences
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: 'Experience in Years'
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: true
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: list_default
+          settings: {  }
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        nothing_1:
+          id: nothing_1
+          table: views
+          field: nothing
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: custom
+          label: ''
+          exclude: false
+          alter:
+            alter_text: true
+            text: "<div class=\"candidate-details\">\r\n\r\n  {% if field_full_name %}\r\n    <p><strong>Full Name:</strong> {{ field_full_name }}</p>\r\n  {% endif %}\r\n\r\n  {% if init %}\r\n    <p><strong>Email:</strong> {{ init }}</p>\r\n  {% endif %}\r\n\r\n  {% if field_skills %}\r\n    <p><strong>Skills:</strong> {{ field_skills }}</p>\r\n  {% endif %}\r\n\r\n  {% if nothing %}\r\n    <p><strong>Resume:</strong> {{ nothing }}</p>\r\n  {% endif %}\r\n\r\n  {% if field_qualification %}\r\n    <p><strong>Qualification:</strong> {{ field_qualification }}</p>\r\n  {% endif %}\r\n\r\n  {% if field_phone_number %}\r\n    <p><strong>Phone Number:</strong> {{ field_phone_number }}</p>\r\n  {% endif %}\r\n\r\n  {% if field_year_of_experiences %}\r\n    <p><strong>Experience:</strong> {{ field_year_of_experiences }}</p>\r\n  {% endif %}\r\n\r\n  {% if field_address %}\r\n    <p><strong>Address:</strong> {{ field_address }}</p>\r\n  {% endif %}\r\n</div>\r\n"
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: false
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
           element_wrapper_type: ''
           element_wrapper_class: ''
           element_default_classes: true
@@ -588,39 +830,88 @@ display:
           hierarchy: false
           limit: true
           error_message: true
+        field_qualification_target_id:
+          id: field_qualification_target_id
+          table: user__field_qualification
+          field: field_qualification_target_id
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: taxonomy_index_tid
+          operator: or
+          value: {  }
+          group: 1
+          exposed: true
+          expose:
+            operator_id: field_qualification_target_id_op
+            label: Qualification
+            description: ''
+            use_operator: false
+            operator: field_qualification_target_id_op
+            operator_limit_selection: false
+            operator_list: {  }
+            identifier: field_qualification_target_id
+            required: false
+            remember: false
+            multiple: false
+            remember_roles:
+              authenticated: authenticated
+              anonymous: '0'
+              content_editor: '0'
+              administrator: '0'
+              candidate: '0'
+              company_hr: '0'
+              company_admin: '0'
+              aquastart: '0'
+              hydroboost: '0'
+              bluestream_placement: '0'
+              streamline_starter: '0'
+              featured_job_boost: '0'
+              wwtc_editor: '0'
+              employee_aqua_free_starter: '0'
+              employee_aqua_entry_level: '0'
+              employee_aqua_specialist: '0'
+              employee_aqua_mid_level: '0'
+              employee_aqua_job_ready: '0'
+              employee_aqua_international: '0'
+              employer_aqua_access_free: '0'
+              employer_aquahire_basic: '0'
+              employer_aquahire_standard: '0'
+              employer_aquahire_ultra: '0'
+              employer_aquahire_flex: '0'
+              employer_aquaelite: '0'
+            reduce: false
+          is_grouped: false
+          group_info:
+            label: ''
+            description: ''
+            identifier: ''
+            optional: true
+            widget: select
+            multiple: false
+            remember: false
+            default_group: All
+            default_group_multiple: {  }
+            group_items: {  }
+          reduce_duplicates: false
+          vid: qualification
+          type: textfield
+          hierarchy: false
+          limit: true
+          error_message: true
       filter_groups:
         operator: AND
         groups:
           1: AND
       style:
-        type: table
+        type: html_list
         options:
           grouping: {  }
-          row_class: ''
+          row_class: 'col-md-12 my-3 border px-3 py-3 shadow-sm applied-candidate-item'
           default_row_class: true
-          columns:
-            name: name
-            field_skills: field_skills
-          default: '-1'
-          info:
-            name:
-              sortable: false
-              default_sort_order: asc
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-            field_skills:
-              align: ''
-              separator: ''
-              empty_column: false
-              responsive: ''
-          override: true
-          sticky: false
-          summary: ''
-          empty_table: false
-          caption: ''
-          description: ''
+          type: ul
+          wrapper_class: item-list
+          class: ''
       row:
         type: fields
       query:
@@ -646,8 +937,11 @@ display:
         - user.roles
       tags:
         - 'config:field.storage.user.field_full_name'
+        - 'config:field.storage.user.field_phone_number'
+        - 'config:field.storage.user.field_qualification'
         - 'config:field.storage.user.field_resume_upload'
         - 'config:field.storage.user.field_skills'
+        - 'config:field.storage.user.field_year_of_experiences'
   page_1:
     id: page_1
     display_title: Page
@@ -666,5 +960,8 @@ display:
         - user.roles
       tags:
         - 'config:field.storage.user.field_full_name'
+        - 'config:field.storage.user.field_phone_number'
+        - 'config:field.storage.user.field_qualification'
         - 'config:field.storage.user.field_resume_upload'
         - 'config:field.storage.user.field_skills'
+        - 'config:field.storage.user.field_year_of_experiences'

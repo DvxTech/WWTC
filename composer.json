@@ -47,7 +47,8 @@
         "drupal/password_eye": "^2.2",
         "drupal/theme_switcher": "^2.1",
         "drupal/legal": "^3.0",
-        "drupal/webform_views": "^5.5"
+        "drupal/webform_views": "^5.5",
+        "drupal/address_formatter": "^2.1@alpha"
     },
     "require-dev": {
         "drupal/core-dev": "^10"
