@@ -1,0 +1,5 @@
+_core:
+  default_config_hash: '-PaszVUUFEhNgkc53kiVEyfNc-E29soZ2PI9bYPdUU4'
+langcode: en
+password_required: 1
+login_destination: /user/%user/edit

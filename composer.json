@@ -48,7 +48,8 @@
         "drupal/theme_switcher": "^2.1",
         "drupal/legal": "^3.0",
         "drupal/webform_views": "^5.5",
-        "drupal/address_formatter": "^2.1@alpha"
+        "drupal/address_formatter": "^2.1@alpha",
+        "drupal/prlp": "^2.0"
     },
     "require-dev": {
         "drupal/core-dev": "^10"
