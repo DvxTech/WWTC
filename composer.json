@@ -64,7 +64,8 @@
             "drupal/commerce": {
                 "Null-safe #options for registration_form_mode in Login.php": "patches/login-formmode-null.patch",
                 "paymentstorage-type-null": "patches/fix-paymentstorage-type-null.patch",
-                "Fix for tax included in price": "https://www.drupal.org/files/issues/2020-06-01/allow-to-show-pretax-3143935-5.patch"
+                "Fix for tax included in price": "https://www.drupal.org/files/issues/2020-06-01/allow-to-show-pretax-3143935-5.patch",
+                "View any unpublished commerce_product": "https://www.drupal.org/files/issues/2023-06-26/3262938_simplified_check_parent.patch"
             },
             "drupal/drupal_commerce_razorpay": {
                 "razorpay-billing-null-check": "patches/razorpay-billing-null-check.patch",

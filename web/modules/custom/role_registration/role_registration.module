@@ -13,7 +13,6 @@ use Drupal\Core\Url;
 use Drupal\group\Entity\Group;
 use Drupal\profile\Entity\Profile;
 use Drupal\user\Entity\User;
-use Symfony\Component\HttpFoundation\RedirectResponse;
 
 /**
  * Implements hook_form_FORM_ID_alter() for user_login_form.
