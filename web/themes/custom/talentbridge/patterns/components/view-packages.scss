@@ -19,7 +19,7 @@
         height: 100%;
         justify-content: flex-start;
         position: relative;
-        padding-bottom: 210px;
+        padding-bottom: 150px;
 
         .button--secondary {
             margin-right: 0px;
@@ -198,6 +198,9 @@
 }
 
 .employer-packages {
+    article {
+        padding-bottom: 210px;
+    }
     .field--name-field-resume-download-limit {
         display: flex;
         flex-direction: column;
