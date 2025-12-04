@@ -123,9 +123,17 @@
   .site-branding {
     display: contents;
 
+    &__text {
+      margin-left: 0px;
+    }
+
     &__name a {
       color: base.$primary;
-      font-size: 0;
+      font-size: 32px;
+
+      @include breakpoint(md) {
+        font-size: 28px;
+      }
     }
 
     &__logo img {

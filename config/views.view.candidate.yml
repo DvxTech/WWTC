@@ -13,8 +13,12 @@ dependencies:
     - taxonomy.vocabulary.skills
     - user.role.administrator
     - user.role.candidate
-    - user.role.company_admin
-    - user.role.company_hr
+    - user.role.employer_aqua_access_free
+    - user.role.employer_aquaelite
+    - user.role.employer_aquahire_basic
+    - user.role.employer_aquahire_flex
+    - user.role.employer_aquahire_standard
+    - user.role.employer_aquahire_ultra
   module:
     - file
     - options
@@ -608,8 +612,12 @@ display:
         options:
           role:
             administrator: administrator
-            company_hr: company_hr
-            company_admin: company_admin
+            employer_aqua_access_free: employer_aqua_access_free
+            employer_aquahire_basic: employer_aquahire_basic
+            employer_aquahire_standard: employer_aquahire_standard
+            employer_aquahire_ultra: employer_aquahire_ultra
+            employer_aquahire_flex: employer_aquahire_flex
+            employer_aquaelite: employer_aquaelite
       cache:
         type: tag
         options: {  }

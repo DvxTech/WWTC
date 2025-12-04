@@ -14,6 +14,7 @@ dependencies:
   module:
     - commerce
     - commerce_checkout
+    - commerce_invoice
     - commerce_number_pattern
     - commerce_order
     - commerce_price
@@ -40,6 +41,7 @@ permissions:
   - 'access checkout'
   - 'access commerce administration pages'
   - 'access commerce_currency overview'
+  - 'access commerce_invoice overview'
   - 'access commerce_order overview'
   - 'access commerce_product overview'
   - 'access commerce_product_attribute overview'
@@ -125,9 +127,11 @@ permissions:
   - 'view any unpublished subscription commerce_product'
   - 'view article revisions'
   - 'view blog_post revisions'
+  - 'view commerce_invoice'
   - 'view commerce_product'
   - 'view commerce_product_attribute'
   - 'view commerce_store'
+  - 'view default commerce_invoice'
   - 'view default commerce_product'
   - 'view job_posting revisions'
   - 'view landing_page revisions'

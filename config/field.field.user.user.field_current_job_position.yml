@@ -1,0 +1,20 @@
+uuid: 2bb3690a-4b45-4759-a782-b3d889965ea9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_current_job_position
+  module:
+    - user
+id: user.user.field_current_job_position
+field_name: field_current_job_position
+entity_type: user
+bundle: user
+label: 'Current Job Position'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

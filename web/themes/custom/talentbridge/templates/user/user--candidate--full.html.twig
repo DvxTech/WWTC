@@ -103,6 +103,13 @@
                         </div>
                     {% endif %}
 
+                    {% if content.field_current_job_position %}
+                        <div class="user-profile__education mb-4">
+                        <h4 class="user-profile__heading fw-semibold mb-2">Current Job Position:</h4>
+                        <p class="user-profile__text">{{ content.field_current_job_position }}</p>
+                        </div>
+                    {% endif %}
+
                     {% if content.field_experience_summary %}
                         <div class="user-profile__experience mb-4">
                         <h4 class="user-profile__heading fw-semibold mb-2">Experience Summary</h4>
@@ -110,12 +117,6 @@
                         </div>
                     {% endif %}
 
-                    {% if content.field_education %}
-                        <div class="user-profile__education mb-4">
-                        <h4 class="user-profile__heading fw-semibold mb-2">Education</h4>
-                        <p class="user-profile__text">{{ content.field_education }}</p>
-                        </div>
-                    {% endif %}
                     </div>
 
                 </div>

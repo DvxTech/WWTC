@@ -8,8 +8,8 @@ dependencies:
     - field.field.user.user.field_company_description
     - field.field.user.user.field_company_name
     - field.field.user.user.field_company_website
+    - field.field.user.user.field_current_job_position
     - field.field.user.user.field_download_count
-    - field.field.user.user.field_education
     - field.field.user.user.field_experience_summary
     - field.field.user.user.field_field_of_study
     - field.field.user.user.field_full_name
@@ -66,6 +66,14 @@ content:
     third_party_settings: {  }
     weight: 10
     region: content
+  field_current_job_position:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 21
+    region: content
   field_download_count:
     type: number_integer
     label: above
@@ -74,13 +82,6 @@ content:
       prefix_suffix: true
     third_party_settings: {  }
     weight: 20
-    region: content
-  field_education:
-    type: text_default
-    label: hidden
-    settings: {  }
-    third_party_settings: {  }
-    weight: 7
     region: content
   field_experience_summary:
     type: basic_string
