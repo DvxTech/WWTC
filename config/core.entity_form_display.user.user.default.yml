@@ -30,7 +30,6 @@ dependencies:
     - image.style.thumbnail
   module:
     - address
-    - datetime
     - file
     - image
     - path
@@ -44,7 +43,7 @@ bundle: user
 mode: default
 content:
   account:
-    weight: 20
+    weight: 18
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -83,7 +82,7 @@ content:
     third_party_settings: {  }
   field_download_count:
     type: number
-    weight: 22
+    weight: 20
     region: content
     settings:
       placeholder: ''
@@ -130,12 +129,6 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-  field_last_password_reset:
-    type: datetime_default
-    weight: 19
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_linkedin_profile_url:
     type: string_textfield
     weight: 14
@@ -143,13 +136,6 @@ content:
     settings:
       size: 60
       placeholder: ''
-    third_party_settings: {  }
-  field_password_expiration:
-    type: boolean_checkbox
-    weight: 18
-    region: content
-    settings:
-      display_label: true
     third_party_settings: {  }
   field_phone_number:
     type: string_textfield
@@ -178,7 +164,7 @@ content:
     third_party_settings: {  }
   field_resume_download_limit:
     type: number
-    weight: 21
+    weight: 19
     region: content
     settings:
       placeholder: ''
@@ -225,6 +211,8 @@ hidden:
   contact: true
   customer_profiles: true
   field_company_website: true
+  field_last_password_reset: true
+  field_password_expiration: true
   field_pending_expire_sent: true
   language: true
   timezone: true
