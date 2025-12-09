@@ -1,0 +1,212 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+.view-packages {
+    .packages-item {
+        padding-bottom: 50px;
+        border-radius: 4px;
+        background: #fff; 
+        transition: all .3s linear;
+    }
+
+    article {
+        display: flex;
+        justify-content: flex-start;
+        flex-direction: column;
+        box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+        align-items: center;
+        border: 1px solid base.$border-color;
+        border-radius: 15px;
+        height: 100%;
+        justify-content: flex-start;
+        position: relative;
+        padding-bottom: 150px;
+
+        .button--secondary {
+            margin-right: 0px;
+            background-color: base.$secondary;
+
+            .button--disabled {
+                background-color: base.$secondary-hover;
+            }
+        }
+    }
+
+    .field--name {
+        &-title {
+            text-transform: uppercase;
+            font-size: 18px;
+            margin-bottom: 0px;
+            line-height: 1.4em;
+            padding-top: 25px;
+            padding-bottom: 20px;
+            padding-left: 16px;
+            padding-right: 16px;
+            text-align: center;
+            font-weight: 500;
+            color: #3C4858;
+            min-height: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+
+            a {
+                text-decoration: none;
+                color: base.$color_black;
+            }
+        }
+
+        &-price {
+            position: relative;
+            padding: 20px 0px;
+            background: #fff;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            border-top: 1px solid #eee;
+            margin-bottom: 10px;
+            width: 100%;
+
+            &,
+            .field__item {
+                font-size: 28px;
+                color: base.$secondary;
+                position: relative;
+                text-align: center;
+                font-weight: 700;
+                line-height: 1.75   ;
+            }
+        }
+
+        &-body,
+        &-field-short-text {
+            padding: 15px 20px;
+            p {
+                font-size: 12px;
+                font-family: 'Nunito Sans', sans-serif;
+                color: #999;
+                padding-bottom: 8px;
+                font-weight: 400;
+                letter-spacing: 0.5px;
+            }
+        }
+
+
+        &-field-duration-days {
+            text-align: center;
+            font-size: 14px;
+            font-family: 'Nunito Sans', sans-serif;
+            margin: 0;
+            line-height: 24px;
+            font-weight: 400;
+            position: absolute;
+            bottom: 100px;
+        }
+
+        &-field-status {
+            font-size: 0px;
+        }
+
+        &-variations {
+            position: absolute;
+            bottom: 16px;
+            margin: 0px;
+
+            .button--add-to-cart {
+                margin: 0px;
+                background-color: base.$secondary;
+
+                &:hover {
+                    background-color: base.$secondary-hover;
+                    border: none;
+                }
+            }
+        }
+    }
+}
+
+.view-commerce-cart-form {
+    form {
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+        align-items: stretch;
+    }
+
+    .views-table {
+        thead th {
+            padding: 16px;
+            font-weight: bold;
+            border: 1px solid base.$border-color;
+        }
+
+        tbody td {
+            padding: 16px;
+            border: 1px solid base.$border-color !important;
+        }
+    }
+
+    .button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: base.$secondary;
+        color: base.$color_white;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 300;
+
+        &:hover {
+            background-color: base.$secondary-hover;
+            font-weight: 300;
+        }
+    }
+
+    .field--name-field-status {
+        display: none;
+    }
+    .field--name-field-resume-download-limit {
+        display: none;
+    }
+}
+
+.commerce-checkout-flow {
+    .checkout-pane-order-summary {
+        .views-field-purchased-entity {
+            margin-bottom: 15px;
+            .field--name-price {
+                display: none;
+            }
+        }
+    }
+    .field--name-field-status {
+        display: none;
+    }
+    .field--name-field-duration-days {
+        display: none;
+    }
+    .field--name-field-resume-download-limit {
+        display: none;
+    }
+}
+
+.employee-packages {
+    .packages-item {
+        .field--name-field-resume-download-limit {
+            display: none;
+        }
+    }
+}
+
+.employer-packages {
+    article {
+        padding-bottom: 210px;
+    }
+    .field--name-field-resume-download-limit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-bottom: 20px;
+        position: absolute;
+        bottom: 150px;
+    }
+}

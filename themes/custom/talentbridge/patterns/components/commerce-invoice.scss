@@ -1,0 +1,98 @@
+/* === Header === */
+    .invoice-header {
+      background: #002b5c;
+      color: #fff;
+      padding: 20px;
+    }
+    .invoice-header img {
+      height: 50px;
+    }
+    .billing-information {
+      background: #fff;
+      color: #333;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .invoice-header .invoice-table {
+      background: #fff;
+      color: #333;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      width: 100%;
+    }
+    .invoice-header .invoice-table td {
+      padding: 6px 10px;
+      border-bottom: 1px solid #eee;
+    }
+    .invoice-header .invoice-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* === Invoice Items === */
+    .invoice-items-container { margin-top: 20px; }
+    .invoice-items {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .invoice-items th {
+      background: #f1f1f1;
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: left;
+    }
+    .invoice-items td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      vertical-align: top;
+    }
+
+    /* === Totals === */
+    .invoice-totals-container {
+      margin-top: 20px;
+      float: right;
+      width: 40%;
+    }
+    .invoice-totals-container .invoice-table {
+      width: 100%;
+      border: 1px solid #ddd;
+      border-collapse: collapse;
+    }
+    .invoice-totals-container .invoice-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: right;
+    }
+    .invoice-totals-container .invoice-table tr td:first-child {
+      text-align: left;
+    }
+    .invoice-totals-container .invoice-total {
+      font-weight: bold;
+      background: #f4f4f4;
+    }
+
+    /* === Payment Terms === */
+    .invoice-payment-terms {
+      margin-top: 30px;
+      font-size: 13px;
+      color: #555;
+      padding: 10px;
+      border: 1px dashed #aaa;
+      border-radius: 5px;
+      background: #fdfdfd;
+    }
+
+    /* === Footer === */
+    .invoice-footer {
+      margin-top: 50px;
+      font-size: 12px;
+      text-align: center;
+      border-top: 2px solid #002b5c;
+      padding-top: 15px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .invoice-footer strong {
+      color: #002b5c;
+    }

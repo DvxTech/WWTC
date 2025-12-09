@@ -1,0 +1,37 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\user\Entity\User;
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * Implements hook_form_alter().
+ */
+function job_skills_prefill_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Adjust this to the exposed form ID you found via Inspect Element.
+  if (!empty($form['#id']) && $form['#id'] === 'views-exposed-form-job-posts-page-1') {
+    $account = \Drupal::currentUser();
+    if ($account->isAuthenticated()) {
+      $user = User::load($account->id());
+      if ($user && $user->hasField('field_skills')) {
+        $skill_values = $user->get('field_skills')->getValue();
+        $tids = array_column($skill_values, 'target_id');
+        $terms = Term::loadMultiple($tids);
+        $labels = [];
+        foreach ($terms as $term) {
+        $labels[] = $term->label();
+        }
+        $labels_string = implode(',', $labels);
+        // Replace this with the actual exposed element key you saw in the form.
+        $element_name = 'tid';
+
+        if (!empty($tids) && isset($form[$element_name])) {
+          // For select list / multiselect widgets this works: set default selected TIDs.
+          $form[$element_name]['#default_value'] = $labels_string;
+          // If View uses AJAX, you might also want to ensure the field sees the values:
+          // $form[$element_name]['#value'] = $tids;
+        }
+      }
+    }
+  }
+}

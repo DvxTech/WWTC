@@ -1,0 +1,469 @@
+<?php
+
+/**
+ * @file
+ * role_registration.module
+ */
+
+use Drupal\Component\Utility\Html;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\Url;
+use Drupal\group\Entity\Group;
+use Drupal\profile\Entity\Profile;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for user_login_form.
+ */
+function role_registration_form_user_login_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if ($form['#form_id'] == 'user_login_form') {
+    // Wrap existing login form fields in a container.
+    $form['login_fields'] = [
+      '#type' => 'container',
+      '#weight' => -10,
+      '#attributes' => ['class' => ['login-fields-wrapper']],
+    ];
+
+    // Move username, password & submit into login_fields container.
+    foreach (['name', 'pass', 'actions'] as $element) {
+      if (isset($form[$element])) {
+        $form['login_fields'][$element] = $form[$element];
+        unset($form[$element]);
+      }
+    }
+    $form['login_fields']['actions']['reset_password'] = [
+      '#type' => 'link',
+      '#title' => t('Reset Password'),
+      '#url' => Url::fromUri('internal:/user/password'),
+      '#attributes' => [
+        'class' => ['button', 'button--secondary', 'reset-password-button'],
+        'style' => 'margin-left:8px;',
+      ],
+      '#weight' => 10,
+    ];
+
+    // Custom links container - will render below login_fields.
+    $form['register_links'] = [
+      '#type' => 'container',
+      '#weight' => 999,
+      '#attributes' => ['class' => ['register-links-wrapper']],
+    ];
+
+    $form['register_links']['common_text'] = [
+      '#markup' => '<h2 class="register-info"><strong> Register Here </strong></h2>',
+    ];
+
+    $form['register_links']['links_wrapper'] = [
+      '#type' => 'container',
+      '#attributes' => ['class' => ['register-links-inner']],
+    ];
+
+    // Candidate Registration link.
+    $form['register_links']['links_wrapper']['register_button'] = [
+      '#type' => 'link',
+      '#title' => t('Job Seeker'),
+      '#url' => Url::fromUri('internal:/register/candidate'),
+      '#attributes' => [
+        'class' => ['register-button', 'button', 'button--secondary'],
+      ],
+      '#weight' => 1,
+    ];
+
+    // Recruiter Registration link.
+    $form['register_links']['links_wrapper']['register_company_button'] = [
+      '#type' => 'link',
+      '#title' => t('Recruiter'),
+      '#url' => Url::fromUri('internal:/register/company'),
+      '#attributes' => [
+        'class' => ['register-button', 'button', 'button--secondary'],
+      ],
+      '#weight' => 2,
+    ];
+  }
+}
+
+/**
+ * Alter user register form: show fields based on custom registration path.
+ */
+function role_registration_form_user_register_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  $current_path = \Drupal::service('path.current')->getPath();
+
+  $form['#attached']['library'][] = 'role_registration/gin_form_style';
+  // For Candidate Registration.
+  if (strpos($current_path, '/register/candidate') === 0) {
+    $form['#title'] = t('Register As Job Seeker');
+
+    // Assign role.
+    $form['account']['roles'] = [
+      '#type' => 'value',
+      '#value' => ['candidate'],
+    ];
+
+    // Show only relevant fields.
+    $allowed_fields = ['field_full_name', 'field_phone_number', 'field_resume'];
+
+    foreach ($form as $key => $element) {
+      if (strpos($key, 'field_') === 0 && !in_array($key, $allowed_fields)) {
+        $form[$key]['#access'] = FALSE;
+      }
+    }
+  }
+
+  // For Company HR Registration.
+  if (strpos($current_path, '/register/company') === 0) {
+    $form['#title'] = t('Register As Recruiter');
+
+    // Assign role.
+    $form['account']['roles'] = [
+      '#type' => 'value',
+      '#value' => ['company_admin'],
+    ];
+
+    // Show only relevant fields.
+    $allowed_fields = ['field_full_name', 'field_phone_number', 'field_company_name', 'field_company_description'];
+
+    $form["user_picture"]["widget"][0]["#title"] = "Company Logo";
+
+    foreach ($form as $key => $element) {
+      if (strpos($key, 'field_') === 0 && !in_array($key, $allowed_fields)) {
+        $form[$key]['#access'] = FALSE;
+      }
+    }
+
+    // Add submit handler to create group after user registration.
+    $form['actions']['submit']['#submit'][] = 'role_registration_register_company_admin_submit';
+  }
+}
+
+/**
+ * Custom submit handler to create group after company_admin user registration.
+ */
+function role_registration_register_company_admin_submit(array &$form, FormStateInterface $form_state) {
+  /** @var \Drupal\user\Entity\User $user */
+  $user = $form_state->getFormObject()->getEntity();
+
+  // Confirm user is company_admin and company name field exists.
+  if ($user->hasRole('company_admin') && !$user->get('field_company_name')->isEmpty()) {
+    $company_name = $user->get('field_company_name')->value;
+    $company_desc = $user->get('field_company_description')->value;
+
+    $plain_description = Html::decodeEntities(strip_tags($company_desc));
+
+    // Create Group of type 'company'.
+    $group = Group::create([
+      'type' => 'company',
+      'label' => $company_name,
+      'uid' => $user->id(),
+      'field_description' => $plain_description,
+    ]);
+    $group->save();
+    // Add User into Group.
+    $group->addMember($user);
+  }
+}
+
+/**
+ * Implements hook_user_update().
+ */
+function role_registration_user_update(AccountInterface $account) {
+  $user = $account;
+  $userRoles = $user->getRoles();
+  if (in_array('company_admin', $userRoles)) {
+    role_registration_update_company_group($user);
+  }
+}
+
+/**
+ * Implements hook_update_company_group().
+ */
+function role_registration_update_company_group($user) {
+  // Only proceed if user is company_admin and field exists.
+  if (!$user->hasRole('company_admin') || $user->get('field_company_name')->isEmpty()) {
+    return;
+  }
+
+  $company_name = $user->get('field_company_name')->value;
+  $company_desc = Html::decodeEntities(strip_tags($user->get('field_company_description')->value ?? ''));
+
+  // Load existing company group created by this user.
+  $groups = \Drupal::entityTypeManager()
+    ->getStorage('group')
+    ->loadByProperties([
+      'type' => 'company',
+      'uid'  => $user->id(),
+    ]);
+
+  /** @var \Drupal\group\Entity\Group $group */
+  if ($groups) {
+    $group = reset($groups);
+
+    // Update group title and description.
+    $group->set('label', $company_name);
+    $group->set('field_description', $company_desc);
+    $group->save();
+  }
+}
+
+/**
+ * Implements hook_entity_insert().
+ */
+function role_registration_entity_insert(EntityInterface $entity) {
+  if ($entity->getEntityTypeId() !== 'node') {
+    return;
+  }
+
+  $account = \Drupal::currentUser();
+  if (!$account->hasRole('company_admin')) {
+    return;
+  }
+
+  $memberships = \Drupal::service('group.membership_loader')->loadByUser($account);
+  if (!empty($memberships)) {
+    foreach ($memberships as $membership) {
+      $group = $membership->getGroup();
+
+      // Only attach to "company" type groups (optional filter).
+      if ($group->bundle() !== 'company') {
+        continue;
+      }
+      $groups[] = $group;
+    }
+  }
+
+  foreach ($groups as $group) {
+    // Example: attach Job Posting nodes to group.
+    if ($entity->bundle() === 'job_posting') {
+      $plugin_id = 'group_node:job_posting';
+      // Check if already related.
+      // $existing = $group->getRelationship($entity, "group_node:{$entity->bundle()}");
+      $group->addRelationship($entity, $plugin_id);
+    }
+  }
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * Alters the user edit form (/user/{uid}/edit).
+ */
+function role_registration_form_user_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $account = \Drupal::currentUser();
+  if (isset($form['field_gender'])) {
+    $form["field_gender"]["widget"]["#required"] = TRUE;
+  }
+  if (isset($form['user_picture'])) {
+    $form["user_picture"]["widget"][0]["#required"] = TRUE;
+  }
+  if (in_array('company_admin', $account->getRoles())) {
+    if (isset($form['field_skills'])) {
+      $form['field_skills']['#access'] = FALSE;
+    }
+    if (isset($form['user_picture'])) {
+      $form["user_picture"]["widget"][0]["#title"] = "Company Logo";
+    }
+    if (isset($form['field_company_name'])) {
+      $form["field_company_name"]["widget"][0]['value']['#required'] = TRUE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form["field_company_description"]["widget"][0]["#required"] = TRUE;
+    }
+    if (isset($form['field_preferred_location'])) {
+      $form['field_preferred_location']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_upload'])) {
+      $form['field_resume_upload']['#access'] = FALSE;
+    }
+    if (isset($form['field_field_of_study'])) {
+      $form['field_field_of_study']['#access'] = FALSE;
+    }
+    if (isset($form['field_experience_summary'])) {
+      $form['field_experience_summary']['#access'] = FALSE;
+    }
+    if (isset($form['field_current_job_position'])) {
+      $form['field_current_job_position']['#access'] = FALSE;
+    }
+    if (isset($form['field_qualification'])) {
+      $form['field_qualification']['#access'] = FALSE;
+    }
+    if (isset($form['field_year_of_experiences'])) {
+      $form['field_year_of_experiences']['#access'] = FALSE;
+    }
+    if (isset($form['field_languages_known'])) {
+      $form['field_languages_known']['#access'] = FALSE;
+    }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
+  }
+  if (in_array('wwtc_editor', $account->getRoles())) {
+    if (isset($form['field_skills'])) {
+      $form['field_skills']['#access'] = FALSE;
+    }
+    if (isset($form['field_preferred_location'])) {
+      $form['field_preferred_location']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_upload'])) {
+      $form['field_resume_upload']['#access'] = FALSE;
+    }
+    if (isset($form['field_field_of_study'])) {
+      $form['field_field_of_study']['#access'] = FALSE;
+    }
+    if (isset($form['field_experience_summary'])) {
+      $form['field_experience_summary']['#access'] = FALSE;
+    }
+    if (isset($form['field_current_job_position'])) {
+      $form['field_current_job_position']['#access'] = FALSE;
+    }
+    if (isset($form['field_languages_known'])) {
+      $form['field_languages_known']['#access'] = FALSE;
+    }
+    if (isset($form['user_picture'])) {
+      $form['user_picture']['#access'] = FALSE;
+    }
+    if (isset($form['field_qualification'])) {
+      $form['field_qualification']['#access'] = FALSE;
+    }
+    if (isset($form['field_year_of_experiences'])) {
+      $form['field_year_of_experiences']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_name'])) {
+      $form['field_company_name']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form['field_company_description']['#access'] = FALSE;
+    }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
+  }
+  if (in_array('candidate', $account->getRoles())) {
+    if (isset($form['field_company_name'])) {
+      $form['field_company_name']['#access'] = FALSE;
+    }
+    if (isset($form['field_company_description'])) {
+      $form['field_company_description']['#access'] = FALSE;
+    }
+    if (isset($form['field_download_count'])) {
+      $form['field_download_count']['#access'] = FALSE;
+    }
+    if (isset($form['field_resume_download_limit'])) {
+      $form['field_resume_download_limit']['#access'] = FALSE;
+    }
+  }
+}
+
+/**
+ * Implements hook_file_download().
+ */
+function role_registration_file_download($uri) {
+  // Get currently logged-in user.
+  $current_user = \Drupal::currentUser();
+
+  // Ignore anonymous users.
+  if ($current_user->isAnonymous()) {
+    return -1;
+  }
+  // Load user entity.
+  /** @var \Drupal\user\Entity\User $user */
+  $user = User::load($current_user->id());
+
+  if ($user->getRoles() && in_array('company_admin', $user->getRoles())) {
+    if ($user->hasField('field_download_count')) {
+
+      // Get current value.
+      $current_count = (int) $user->get('field_download_count')->value;
+      $field_resume_download_limit = (int) $user->get('field_resume_download_limit')->value;
+      if ($field_resume_download_limit > 0 && $current_count < $field_resume_download_limit) {
+        $user->set('field_download_count', $current_count + 1);
+        $user->save();
+        return [];
+      }
+      else {
+        \Drupal::messenger()->addError(t('You have exceeded your allowed download limit.'));
+        return -1;
+      }
+    }
+  }
+  return [];
+}
+
+/**
+ * Implement hook_form_FORM_ID_alter().
+ */
+function role_registration_form_commerce_checkout_flow_multistep_default_alter(&$form, FormStateInterface $form_state, $form_id) {
+  $account = \Drupal::currentUser();
+  if (!empty($form['#step_id']) && in_array($form['#step_id'], ['order_information'])) {
+    /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+    $order = $form_state->getFormObject()->getOrder();
+    $billing_profile = $order->getBillingProfile();
+
+    if (!isset($form['payment_information']['billing_information'])) {
+
+      // Add container/details section.
+      $form['payment_information']['billing_information'] = [
+        '#type' => 'details',
+        '#title' => t('Billing Information'),
+        '#open' => TRUE,
+        '#weight' => -30,
+      ];
+
+      // Add billing profile form.
+      $form['payment_information']['billing_information']['billing_profile'] = [
+        '#type' => 'commerce_profile',
+        '#title' => t('Billing profile'),
+        '#profile_type' => 'customer',
+        '#default_value' => $billing_profile ?: Profile::create([
+          'type' => 'customer',
+          'uid' => $order->getCustomerId(),
+        ]),
+      ];
+    }
+
+  }
+
+  // Only show on review or payment step.
+  if (!empty($form['#step_id']) && in_array($form['#step_id'], ['review', 'payment'])) {
+
+    $concent_link = '/terms-and-conditions-Employees';
+    if (in_array('company_admin', $account->getRoles())) {
+      $concent_link = '/terms-and-Conditions-Employer';
+    }
+    if (in_array('candidate', $account->getRoles())) {
+      $concent_link = '/terms-and-conditions-Employees';
+    }
+    $form['consent_agreement'] = [
+      '#type' => 'checkbox',
+      '#title' => t(
+        'I agree to the <a href=":url" target="_blank">Terms & Conditions</a>.',
+        [':url' => $concent_link]
+      ),
+      '#required' => TRUE,
+      '#weight' => 50,
+      '#attributes' => ['class' => ['consent-checkbox']],
+    ];
+
+    // Add custom validation handler.
+    $form['#validate'][] = 'role_registration_checkout_consent_validate';
+  }
+}
+
+/**
+ * Validate consent checkbox on checkout.
+ */
+function role_registration_checkout_consent_validate(&$form, FormStateInterface $form_state) {
+
+  // Checkbox value.
+  $consent = $form_state->getValue('consent_agreement');
+
+  if (empty($consent)) {
+    $form_state->setErrorByName('consent_agreement', t('You must agree to the Terms & Conditions before proceeding.'));
+  }
+}

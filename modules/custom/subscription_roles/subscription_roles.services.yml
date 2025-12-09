@@ -1,0 +1,5 @@
+services:
+  subscription_roles.order_paid_subscriber:
+    class: Drupal\subscription_roles\EventSubscriber\OrderPaidSubscriber
+    tags:
+      - { name: event_subscriber }

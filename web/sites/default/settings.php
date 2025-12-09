@@ -38,3 +38,16 @@ $ddev_settings = __DIR__ . '/settings.ddev.php';
 if (getenv('IS_DDEV_PROJECT') == 'true' && is_readable($ddev_settings)) {
   require $ddev_settings;
 }
+// $databases['default']['default'] = array (
+//   'database' => 'u575258326_wwtc_db',
+//   'username' => 'u575258326_wwtc',
+//   'password' => 'WWTC@2k25',
+//   'prefix' => '',
+//   'host' => 'localhost',
+//   'port' => '3306',
+//   'isolation_level' => 'READ COMMITTED',
+//   'driver' => 'mysql',
+//   'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
+//   'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+// );
+// $settings['hash_salt'] = '4sjNCN-abIsVIl8NQVILv7H5y7xyLGdTfeFQ_gFztYCLHdPTh1SlVyY6haoSUm0VDKFQf-MhoQ';

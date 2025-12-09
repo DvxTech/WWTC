@@ -1,0 +1,366 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+body {
+    background-image: none;
+    font-family: 'NunitoSans', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 24px;
+    overflow-x: hidden;
+    color: #444;
+}
+
+.min-container {
+    max-width: 800px;
+    padding: 16px;
+    margin: 0 auto;
+} 
+
+.user-form {
+    .form-text,
+    .form-email,
+    .form-file {
+        width: 100%;
+    }
+}
+
+.user-login-form {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+
+    @include breakpoint(lg) {
+        flex-direction: row;
+    }
+
+    .login-fields-wrapper {
+        width: 100%;
+        position: relative; 
+        border-bottom: 1px solid base.$border-color;
+        padding-bottom: 40px;
+    
+        &::after {
+            content: "OR";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translate(-50%, 50%);
+            background: base.$color_white;
+            padding: 0 8px;
+            font-weight: 600;
+            color: #666666;
+            font-size: 14px;
+            white-space: nowrap;
+            font-size: 24px;
+            padding: 20px;
+
+            @include breakpoint(lg) { 
+                left: auto;
+                top: 50%;
+                bottom: unset;
+                transform: translate(50%, -50%);
+                right: 0px;
+            }
+        }
+        @include breakpoint(lg) {
+            width: 50%;
+            padding-right: 40px;
+            padding-bottom: 16px;
+            border-bottom: none;
+            border-right: 1px solid base.$border-color;
+        }
+        .form-text {
+            width: 100%;
+        }
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+
+        @include breakpoint(lg) { 
+            justify-content: flex-start;
+        }
+    }
+
+    .form-submit {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: base.$primary;
+        color: base.$color_white;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 300;
+
+        &:hover {
+            background-color: base.$Blue-3;
+            font-weight: 300;
+        }
+    }
+
+    .register-links-wrapper {
+        display: flex;
+        border-top: 1px solid base.$border-color;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 16px;
+        flex-direction: column;
+        padding-top: 40px;
+
+        @include breakpoint(lg) {
+            flex-direction: column;
+            border-top: none;
+            width: 50%;
+        }
+
+        .register-links-inner {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+    }
+}
+.login-page {
+    .block-local-tasks-block {
+        height: 0px;
+        overflow: hidden;
+    }
+}
+.region--highlighted {
+    [data-drupal-link-system-path="user/register"] {
+        display: none;
+    }
+}
+
+.page-wrapper {
+    min-width: 100%;
+
+    .social-bar {
+        display: none;
+    }
+
+    .page-header {
+        background-image: url('./../../img/banner1.jpg');
+        padding: 40px 0;
+        margin: 0;
+        border-top: 1px solid #999;
+        position: relative;
+        margin: 0 -16px;
+
+        .page-title {
+            font-size: 30px;
+            line-height: 38px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+            text-decoration: none;
+            a {
+                text-decoration: none;
+                color: base.$color_white;
+                pointer-events: none;
+            }
+        }
+
+        .breadcrumb-wrapper {
+            font-size: 14px;
+            color: #ff4f57;
+            border-radius: 0px;
+            background: transparent;
+            padding: 5px 0px;
+        }
+    }
+
+    .page-content-wrapper {
+        padding: 20px 0;
+
+        @include breakpoint(lg) {
+            padding: 80px 0;
+        }
+    }
+
+    .main-content {
+        margin: 0px;
+        width: 100%;
+        &__container {
+            padding: 20px 16px;
+        }
+    }
+
+    .region--highlighted {
+        .block-local-tasks-block {
+            margin-bottom: 0px;
+        }
+    }
+}
+
+.blog-page {
+
+    &-details {
+        padding: 8px 16px;
+    }
+
+    &-location,
+    &-postdate {
+        color: #999;
+        font-size: 14px;
+        line-height: 22px;
+        font-weight: 400;
+        margin-right: 10px;
+
+        i {
+            margin-right: 7px;
+        }
+    }
+
+    &-image {
+        img {
+            margin: 16px auto;
+        }
+    }
+
+    &-content p {
+        font-size: 14px;
+        font-family: 'Nunito Sans', sans-serif;
+        margin: 0;
+        line-height: 24px;
+        font-weight: 400;
+        padding: 16px;
+    }
+}
+
+.main-content {
+    &__container {
+        min-width: 100%;
+    }
+    .right-sidebar {
+        border: 1px solid #eee;
+        padding: 16px;
+        margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .menu--sidebar {
+            padding: 0px;
+
+            .menu__link {
+                padding: 7px 0px;
+                border-bottom: 1px solid base.$border-color;
+                &::after {
+                    display: none;
+                }
+
+                &.menu__link--active-trail {
+                    color: base.$secondary;
+                }
+
+                &.is-active {
+                    color: base.$secondary;
+                }
+                @include breakpoint(lg) {
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+    .left-side-content {
+        border: 1px solid #eee;
+        padding: 16px;
+        margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+    }
+}
+
+.commerce-product-page {
+    .variations-add-to-cart {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .commerce-order-item-add-to-cart-form {
+            display: flex;
+            justify-content: center;
+
+            .button--add-to-cart {
+                margin: 0;
+            }
+        }
+    }
+}
+
+a.use-ajax {
+    outline: none;
+}
+
+/* IndieFlower style */
+.font-indie {
+  font-family: 'IndieFlower', cursive, sans-serif;
+}
+
+/* PatrickHand style */
+.font-patrick {
+  font-family: 'PatrickHand', Arial, sans-serif;
+}
+
+.commerce-checkout-flow {
+    .checkout-pane {
+        border: 1px solid #eee;
+        padding: 16px;
+        margin-bottom: 30px;
+
+        @include breakpoint(md) {
+            padding: 16px;
+            margin-bottom: 30px;
+        }
+        @include breakpoint(lg) {
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+    }
+    .form-actions {
+        align-items: center;
+
+        .link--previous {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: base.$primary;
+            color: base.$color_white;
+            font-family: "Open Sans", sans-serif;
+            font-weight: 300;
+            line-height: 28px;
+            text-decoration: none;
+
+            &:hover {
+                background-color: base.$Blue-3;
+                font-weight: 300;
+            }
+        }
+    }
+    
+}

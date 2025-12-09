@@ -1,0 +1,25 @@
+.paragraph--type--text-block {
+    padding: 40px 16px;
+    .title {
+        font-size: 36px;
+        padding: 0 0 30px;
+        font-weight: 900;
+        padding-top: 40px;
+    }
+
+    .description {
+        font-size: 23px;
+        letter-spacing: 1px;
+        margin-bottom: 40px;
+    }
+
+    .gray-text {
+        color: #9FA7BA;
+    }
+
+    .box-wrapper {
+        border: 1px solid lightgray;
+        border-radius: 15px;
+        padding: 25px;
+    }
+}

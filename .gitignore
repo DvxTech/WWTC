@@ -6,15 +6,22 @@
 # Place local settings in settings.local.php
 /web/sites/*/settings.local.php
 /web/sites/*/services*.yml
+/sites/*/settings.local.php
+/sites/*/services*.yml
 !/web/sites/*/services.pantheon.*.yml
 !/web/sites/*/services.yml
+!/sites/*/services.pantheon.*.yml
+!/sites/*/services.yml
 
 # Ignore paths that contain user-generated content.
 /web/sites/*/files
 /web/sites/*/private
+/sites/*/files
+/sites/*/private
 
 # Ignore SimpleTest multi-site environment.
 /web/sites/simpletest
+/sites/simpletest
 
 
 # Ignore custom modules managed by Composer.
@@ -63,6 +70,13 @@
 /web/profiles/contrib/
 /web/libraries/
 /web/private/scripts/quicksilver
+/core/
+/modules/contrib/
+/themes/contrib/
+/themes/custom/talentbridge/node_modules/*
+/profiles/contrib/
+/libraries/
+/private/scripts/quicksilver
 
 
 # Generally you should only ignore the root vendor directory. It's important
@@ -87,7 +101,7 @@
 # files to other locations where it scaffolds files that are not
 # already ignored. We must also ignore these generated files.
 /web/**/.gitignore
-
+/**/.gitignore
 
 # Other common rules
 # ------------------
@@ -96,3 +110,15 @@
 
 # Ignore .env files as they are personal
 #/.env
+/.csslintrc
+/.eslintignore
+/.eslintrc.json
+/.ht.router.php
+/.htaccess
+/INSTALL.txt
+/autoload.php
+/example.gitignore
+/index.php
+/robots.txt
+/update.php
+/web.config

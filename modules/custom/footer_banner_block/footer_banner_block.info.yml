@@ -1,0 +1,5 @@
+name: 'Footer Banner Block'
+type: module
+description: 'Provides a footer block with banner and configurable text.'
+core_version_requirement: ^10
+package: Custom

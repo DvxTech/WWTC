@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * Add subscribers table for newsletter signup.
+ */
+function social_links_block_update_9001() {
+  $schema = \Drupal::database()->schema();
+
+  if (!$schema->tableExists('social_links_subscribers')) {
+    $schema->createTable('social_links_subscribers', [
+      'fields' => [
+        'sid' => [
+          'type' => 'serial',
+          'not null' => TRUE,
+        ],
+        'email' => [
+          'type' => 'varchar',
+          'length' => 255,
+          'not null' => TRUE,
+        ],
+        'created' => [
+          'type' => 'int',
+          'not null' => TRUE,
+        ],
+      ],
+      'primary key' => ['sid'],
+      'unique keys' => [
+        'email' => ['email'],
+      ],
+    ]);
+  }
+}

@@ -1,0 +1,5 @@
+name: Job Skills Prefill
+type: module
+description: Prefill the Job Posts exposed skills filter with current user's skills.
+core_version_requirement: ^8 || ^9 || ^10
+package: Custom

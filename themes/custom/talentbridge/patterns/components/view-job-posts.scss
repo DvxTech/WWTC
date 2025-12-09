@@ -1,0 +1,310 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+.view-job-posts {
+    ul.row {
+        padding-left: 0;
+    }
+
+    .job-card {
+        position: relative;
+        height: 100%;
+        margin-bottom: 30px;
+        border: 1px solid #f1f1f1;
+        border-radius: 0px;
+        transition: all 0.15s ease;
+        padding-bottom: 50px;
+        transition: transform 0.2s linear, box-shadow 0.2s linear;
+
+        &:hover {
+            box-shadow: 0 13px 21px rgba(0, 0, 0, 0.13);
+        }
+        &-wrapper {
+            > .views-field-nothing {
+                height: 100%;
+                & > .field-content {
+                    height: 100%;
+                    display: block;
+                }
+            }
+        }
+
+        &-wrapper-horizontal {
+            border: 1px solid #f1f1f1;
+            padding: 15px;
+            padding-bottom: 80px;
+            display: block;
+            margin-bottom: 15px;
+            display: flex;
+
+            .job-card-title {
+                margin-bottom: 15px;
+                font-size: 24px;
+            }
+
+            .job-card-type {
+                display: inline;
+                font-size: 12px;
+                color: #fff;
+                text-transform: uppercase;
+                background: #2c3e50 !important;
+                border-radius: 50px;
+                margin-left: 0px;
+                padding: 7px 18px;
+            }
+
+            .job-card-company {
+                a {
+                    font-weight: 700;
+                    color: base.$color_black;
+                    text-decoration: none;
+                }
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 1.4em;
+                color: base.$color_black;
+                cursor: pointer;
+                text-align: left;
+                margin-top: 15px;
+                margin-bottom: 6px;
+            }
+
+            .job-card-skills {
+                color: #999;
+                font-size: 14px;
+                line-height: 22px;
+                margin: 0;
+                text-align: left;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+
+                ul {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 7px;
+                    padding-left: 0px;
+
+                    li {
+                        display: inline;
+                        font-size: 12px;
+                        color: #fff;
+                        text-transform: uppercase;
+                        background: #2c3e50 !important;
+                        border-radius: 50px;
+                        margin-left: 0;
+                        padding: 7px 18px;
+                    }
+                }
+            }
+
+            .job-card-actions {
+                a {
+                    font-size: 16px;
+                    font-weight: 400;
+                    line-height: 1.4em;
+                    text-decoration: none;
+                    color: base.$primary;
+                    text-transform: uppercase;
+                    margin: 0;
+                    cursor: pointer;
+                    padding: 10px 15px;
+                    border: 1px solid base.$primary;
+
+                    &:hover {
+                        color: base.$secondary;
+                        border: 1px solid base.$secondary;
+                    }
+                }
+            }
+
+            .views-field-link-flag  {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+            }
+        }
+
+        &-image {
+            display: block;
+            height: 200px;
+            margin: 8px;
+            background-color: base.$dark_blue_8;
+            img {
+                background-color: base.$dark_blue_8;
+                object-fit: cover;
+                width: 100%;
+                height: 100%;
+            }
+        }
+        
+        &-content {
+            padding: 10px 12px 10px;
+            width: 100%;
+        }
+
+        &-title {
+            margin: 0 0 4px 0;
+            font-family: 'Nunito Sans', sans-serif;
+            a {
+                font-size: 16px;
+                font-weight: 700;
+                line-height: 1.4em;
+                color: base.$color_black;
+                cursor: pointer;
+                text-transform: uppercase;
+                text-decoration: none;
+
+                &:hover {
+                    color: base.$secondary;
+                }
+            }
+        }
+
+        &-location {
+            color: #999;
+            font-size: 14px;
+            line-height: 22px;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        &-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            border-top: 1px solid #e5e5e5;
+            padding: 14px 20px;
+        }
+        &-time, 
+        &-type {
+            color: #999;
+            font-size: 14px;
+            line-height: 22px;
+            font-weight: 400;
+            margin-right: 10px;
+        }
+
+        &-cta {
+            position: relative;
+            bottom: 34px;
+            height: 40px;
+            width: 40px;
+            background-color: base.$secondary;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            &:hover {
+                background-color: base.$secondary-hover;
+            }
+
+            .fa-arrow-right {
+                color: base.$color_white;
+            }
+            a {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                font-size: 0px;
+            }
+        }
+    }
+
+    .views-exposed-form {
+        border: 1px solid base.$border-color;
+        padding: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 2%;
+        position: relative;
+
+        .form-item {
+            flex-basis: 100%;
+
+            @include breakpoint(xl) {
+                flex-basis: 48%;
+            }
+        }
+
+        .form-item-sort-order {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            align-items: flex-end;
+
+            .form-item__label {
+                font-size: 0px;
+
+                &::after {
+                    content: "Filter By";
+                    font-size: 12px;
+                }
+            }
+
+            #edit-sort-order ul {
+                display: flex;
+                gap: 15px;
+                flex-direction: row;
+                padding: 0px;
+
+                li a {
+                    font-size: 12px;
+                    text-decoration: none;
+                    color: base.$dark_blue_8;
+                }
+            }
+        }
+        
+        .form-element {
+            margin-top: 5px;
+            border: 1px solid base.$border-color;
+
+            &--type-text {
+                width: 100%;
+            }
+
+            &--type-select {
+                width: 100%;
+            }
+        }
+        .form-actions {
+            display: block;
+
+            .form-submit {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                background-color: base.$primary;
+                color: base.$color_white;
+                font-family: "Open Sans", sans-serif;
+                font-weight: 300;
+
+                &:hover {
+                background-color: base.$Blue-3;
+                font-weight: 300;
+                }
+            }
+        }
+
+        .form-item-sort-by {
+            display: none;
+        }
+    }
+}

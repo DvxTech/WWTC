@@ -1,0 +1,48 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\commerce_order\Entity\OrderInterface;
+use Drupal\drupal_commerce_razorpay\PluginForm\RazorpayForm;
+use Drupal\profile\Entity\ProfileInterface;
+
+/**
+ * Implements hook_form_alter().
+ */
+function subscription_roles_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Target the Razorpay payment gateway form.
+  if ($form_id === 'commerce_payment_gateway_forms__razorpay') {
+    $order = $form_state->get('order');
+    if ($order && $order instanceof OrderInterface) {
+      $profile = $order->getBillingProfile();
+      $billing_address = [];
+
+      if ($profile instanceof ProfileInterface) {
+        if ($profile->hasField('address') && !$profile->get('address')->isEmpty()) {
+          $address_item = $profile->get('address')->first();
+          if ($address_item) {
+            $billing_address = $address_item->toArray();
+          }
+        }
+      }
+
+      // Inject a safe billing_address into the form state for Razorpay.
+      $form_state->set('billing_address', $billing_address);
+    }
+  }
+}
+
+/**
+ * Implements hook_form_commerce_payment_gateway_form_alter().
+ */
+function subscription_roles_form_commerce_payment_gateway_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['#inline_form']) && $form['#inline_form'] instanceof RazorpayForm) {
+    $order = $form_state->get('order');
+    if ($order) {
+      $profile = $order->getBillingProfile();
+      if (!$profile || !$profile->hasField('address') || $profile->get('address')->isEmpty()) {
+        // Provide fallback values or prevent null access.
+        $form['#inline_form']->setBillingFallback($order);
+      }
+    }
+  }
+}

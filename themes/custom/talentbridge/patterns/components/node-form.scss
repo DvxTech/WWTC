@@ -1,0 +1,82 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+.node-form {
+    .form-text,
+    .form-file,
+    .form-number,
+    .form-date {
+        width: 100%;
+        border: 1px solid base.$border-color;
+    }
+    .form-textarea {
+        margin-top: .25rem;
+        font-size: .875em;
+        color: #6c757d;
+        border: none !important;
+        outline: 1px solid base.$border-color;
+    }
+    .field--type-entity-reference {
+        .field-multiple-table {
+            margin: 0px;
+        }
+        .tabledrag-toggle-weight-wrapper {
+            display: none;
+        }
+        .field-add-more-submit {
+            border: 1px solid base.$border-color;
+        }
+    }
+}
+
+.form-item-pass {
+    .password-suggestions {
+        display: none !important;
+    }
+    .shwpd {
+        margin-top: 20px !important;
+        width: 30px !important;
+    }
+}
+
+div#password-policy-status { 
+    table {
+        thead {
+            display: none !important;
+        }
+        tbody {
+            tr.password-policy-constraint-failed {
+                position: relative;
+                &::before {
+                    width: 15px;
+                    height: 15px;
+                    background-color: #ff0000;
+                    content: " ";
+                    display: block;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 3px;
+                }
+            }
+            tr.password-policy-constraint-passed {
+                position: relative;
+                &::before {
+                    width: 15px;
+                    height: 15px;
+                    background-color: #00ff00;
+                    content: " ";
+                    display: block;
+                    border-radius: 50%;
+                    position: absolute;
+                    top: 3px;
+                }
+            }
+            td {
+                display: none;
+            }
+            td:last-child {
+                display: block;
+                padding-left: 20px;
+            }
+        }
+    }
+}

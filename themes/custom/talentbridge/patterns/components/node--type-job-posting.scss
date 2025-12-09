@@ -1,0 +1,203 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+// Define optional variables (can be customized)
+$light-bg: #f8f9fa;
+$text-muted: #6c757d;
+$border-color: #dee2e6;
+$font-sm: 0.95rem;
+
+.node--type-job-posting {
+  header {
+    display: none;
+  }
+
+  .node__content {
+    display: flex;
+    flex-wrap: wrap;
+
+  }
+
+  .field {
+    flex-basis: 50%;
+
+    .field__label {
+      margin-bottom: 15px;
+    }
+  }
+
+  .field--name-field {
+    &-job-description {
+      flex-basis: 100%;
+    }
+
+    &-number-of-vacancy {
+      font-weight: 700;
+    }
+
+    &-job-type {
+      text-transform: uppercase;
+      display: block;
+      text-decoration: none;
+      color: base.$color_white;
+      background: #2c3e50 !important;
+      border-radius: 50px;
+      margin-left: 0;
+      padding: 7px 18px;
+    }
+
+    &-location,
+    &-qualification,
+    &-skills {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 7px 0px;
+
+      a {
+        text-transform: uppercase;
+        display: inline-block;
+        text-decoration: none;
+        color: base.$color_white;
+        background: #2c3e50 !important;
+        border-radius: 50px;
+        margin-left: 0;
+        padding: 7px 18px;
+      }
+    }
+  }
+
+  .header-detail {
+    .job-type {
+      display: inline;
+      font-size: 12px;
+      color: #fff;
+      text-transform: uppercase;
+      background: #2c3e50 !important;
+      border-radius: 50px;
+      margin-left: 0;
+      padding: 7px 18px;
+    }
+  }
+
+  .flag {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .flag-apply,
+  .flag-bookmark {
+    margin: 7px 0px;
+
+    a {
+      color: base.$secondary;
+      padding: 20px 25px;
+      background-color: base.$color_white;
+      text-align: center;
+      font-weight: 700;
+      width: 100%;
+      text-decoration: none;
+      border: 1px solid base.$secondary;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+
+
+      &:hover {
+        border: 1px solid base.$secondary;
+        background-color: base.$secondary;
+        color: base.$color_white;
+      }
+    }
+  }
+
+  .job-header {
+    border-bottom: 1px solid $border-color;
+    padding-bottom: 1rem;
+  }
+
+  .job-title {
+    a {
+      text-decoration: none;
+      color: base.$primary;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .job-overview {
+    background-color: $light-bg;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    h3 {
+      font-weight: 600;
+    }
+
+    p {
+      font-size: $font-sm;
+      color: $text-muted;
+    }
+  }
+
+  .job-details-wrapper {
+    background-color: #fff;
+
+    .job-description {
+      background-color: #fff;
+
+      h4 {
+        margin-bottom: 1rem;
+      }
+    }
+
+    .job-sidebar {
+      border-left: 2px solid $border-color;
+      background-color: $light-bg;
+
+      h4 {
+        margin-bottom: 1rem;
+      }
+
+      ul {
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+
+        li {
+          margin-bottom: 0.5rem;
+          font-size: $font-sm;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-content: flex-start;
+          flex-wrap: wrap;
+          gap: 7px;
+
+          strong {
+            display: inline-block;
+            width: 110px;
+            color: #212529;
+          }
+        }
+      }
+    }
+  }
+
+  // Responsive
+  @media (max-width: 767.98px) {
+    .job-sidebar {
+      ul {
+        li {
+          strong {
+            width: auto;
+            display: block;
+            margin-bottom: 0.2rem;
+          }
+        }
+      }
+    }
+  }
+
+}

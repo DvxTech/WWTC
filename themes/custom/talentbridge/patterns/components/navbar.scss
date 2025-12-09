@@ -1,0 +1,284 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+.header-wrapper {
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.menu-wrapper nav {
+  ul:not(.contextual-links) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+}
+
+.navigation .menu__item a.menu__link {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgb(136, 136, 136);
+  font-family: 'NunitoSans';
+}
+
+.site-header {
+  min-height: 0px;
+  border: none;
+
+  &__inner {
+    background-color: base.$oxford-blue;
+
+    &__container {
+      height: 100px;
+
+      @include breakpoint(xxl) {
+        width: 1320px !important;
+      }
+    }
+
+    .mobile-buttons {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  &__fixable {
+    box-shadow: 0 0 3px rgba(0, 0, 0, 0.2);
+
+    &.is-fixed .site-header__inner__container {
+      height: unset;
+    }
+
+    &.is-fixed {
+      @include breakpoint(xl) {
+        height: 150px;
+        min-width: 100%;
+      }
+
+      &:not(.is-expanded) {
+        pointer-events: auto;
+      }
+    }
+
+    .primary-nav {
+      &__menu {
+        &-item {
+
+          a,
+          span {
+            font-size: 16px;
+            font-weight: 700;
+            color: base.$primary;
+            font-family: 'NunitoSans';
+          }
+        }
+
+        &-link,
+        &-link--nolink {
+          &:hover {
+            span {
+              color: base.$secondary;
+            }
+          }
+
+          &:focus {
+            outline: none;
+          }
+        }
+
+        &-link-inner {
+          &::after {
+            display: none;
+          }
+        }
+
+        &--level-2 {
+          @include breakpoint(xl) {
+            padding: 7px 12px !important;
+            background-color: #282828 !important;
+          }
+        }
+      }
+
+      &__button-toggle {
+        @include breakpoint(xl) {
+          display: none;
+        }
+
+        .icon--menu-toggle {
+
+          &::before,
+          &::after {
+            border-color: base.$color_white;
+          }
+        }
+      }
+    }
+  }
+
+  .site-branding {
+    display: contents;
+
+    &__text {
+      margin-left: 0px;
+    }
+
+    &__name a {
+      color: base.$primary;
+      font-size: 32px;
+
+      @include breakpoint(md) {
+        font-size: 28px;
+      }
+    }
+
+    &__logo img {
+      width: 200px;
+      height: auto;
+      max-height: 100px;
+      object-fit: cover;
+
+      @include breakpoint(md) {
+        width: 200px;
+      }
+    }
+  }
+
+  .header-nav {
+    background-color: base.$oxford-blue;
+    color: base.$color_white;
+
+    &.is-active {
+      border-top: 0px;
+      padding-top: 20%;
+
+      @include breakpoint(xl) {
+        padding-top: 0;
+      }
+    }
+  }
+}
+
+.secondary-nav {
+  align-items: center;
+  &__menu {
+    align-items: flex-start;
+    flex-direction: column;
+
+    @include breakpoint(xl) {
+      flex-direction: row;
+    }
+
+    a {
+      font-size: 16px;
+      font-weight: 700;
+      color: base.$primary;
+      font-family: 'NunitoSans';
+
+      &:focus {
+        padding: 0px !important;
+      }
+
+      &:hover {
+        color: base.$secondary;
+        text-decoration: none;
+
+        &::after {
+          border: none;
+        }
+      }
+    }
+  }
+}
+  
+.region--secondary-menu {
+  justify-content: space-between;
+  position: fixed;
+  bottom: 0px;
+  width: calc(100% - 40px);
+
+  @include breakpoint(xl) {
+      position: relative;
+      width: unset;
+  }
+}
+
+.mobile-buttons {
+  .mobile-nav {
+    &-button {
+      &__label {
+        display: none;
+      }
+
+      &__icon {
+        border-color: base.$color_white;
+
+        &::before,
+        &::after {
+          border-color: base.$color_white;
+        }
+      }
+    }
+  }
+}
+
+@media (min-width: 75rem) {
+  body:not(.is-always-mobile-nav) .site-header__fixable.is-fixed:not(.is-expanded) .site-header__inner {
+    transform: translateX(0%);
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 75rem) {
+  body:not(.is-always-mobile-nav) .site-header__initial {
+    display: none;
+  }
+}
+
+.cart--cart-block {
+  .cart-block {
+    &--summary {
+      &__count {
+        position: absolute;
+        top: -2px;
+        background-color: base.$primary;
+        right: -20px;
+        font-size: 7px;
+        color: #fff;
+        display: block;
+        border-radius: 10px;
+        padding: 0px 3px;
+        border: 1px solid #fff;
+      }
+    }
+
+    &--contents {
+      &__items {
+        .views-table {
+          margin: 0px;
+
+          td.views-field {
+            padding: 0px;
+          }
+        }
+      }
+
+      &__links {
+        a {
+          display: block;
+          padding: 7px;
+          width: 100%;
+          text-align: center;
+          background-color: base.$primary;
+          color: base.$color_white;
+        }
+      }
+    }
+  }
+
+}

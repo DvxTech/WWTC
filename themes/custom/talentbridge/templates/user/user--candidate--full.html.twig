@@ -1,0 +1,127 @@
+{#
+/**
+ * @file
+ * Default theme implementation to present all user data.
+ *
+ * This template is used when viewing a registered user's page,
+ * e.g., example.com/user/123. 123 being the user's ID.
+ *
+ * Available variables:
+ * - content: A list of content items. Use 'content' to print all content, or
+ *   print a subset such as 'content.field_example'. Fields attached to a user
+ *   such as 'user_picture' are available as 'content.user_picture'.
+ * - attributes: HTML attributes for the container element.
+ * - user: A Drupal User entity.
+ *
+ * @see template_preprocess_user()
+ *
+ * @ingroup themeable
+ */
+#}
+<article{{ attributes }}>
+  {% if content %}
+        <div class="my-5 user-profile">
+            <div class="row">
+                <div class="col-lg-10">
+
+                <div class="row g-5 align-items-start user-profile__layout">
+
+                    <!-- Left Column -->
+                    <div class="col-md-4 text-center user-profile__sidebar">
+                        {% if content.user_picture.0 is not empty %}
+                            <div class="user-profile__picture mb-3">
+                                {{ content.user_picture }}
+                            </div>
+                        {% else %}
+                            <div class="user-profile__picture mb-3">
+                                <img src="/themes/custom/talentbridge/img/profile-picture-vector.jpg" alt="{{ content.field_full_name.0 }}">
+                            </div>
+                        {% endif %}
+
+                    <h2 class="user-profile__name fw-bold mb-3">
+                        {{ content.field_full_name }}
+                    </h2>
+
+                    {% if content.field_gender %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Gender : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_gender }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_gender %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Field of Study : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_field_of_study }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_phone_number %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Phone : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_phone_number }}</p>
+                        </div>
+                    {% endif %}
+                    {% if content.field_address %}
+                        <div class="user-profile__phone mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Address : </h6>
+                        <p class="user-profile__value mb-0"><address>{{ content.field_address }}</address></p>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_preferred_location %}
+                        <div class="user-profile__locations mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Preferred Locations : </h6>
+                        <p class="user-profile__value mb-0"><address>{{ content.field_preferred_location }}</address></p>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_languages_known %}
+                        <div class="user-profile__locations mb-3">
+                        <h6 class="user-profile__label fw-semibold mb-1">Known Languages : </h6>
+                        <p class="user-profile__value mb-0">{{ content.field_languages_known }}</p>
+                        </div>
+                    {% endif %}
+                    
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-md-8 user-profile__main">
+                    {% if content.field_resume_upload %}
+                        <div class="user-profile__resume mb-4">
+                        <h4 class="user-profile__heading fw-semibold mb-2">Resume</h4>
+                        {{ content.field_resume_upload }}
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_skills %}
+                        <div class="user-profile__skills mb-4">
+                        <h4 class="user-profile__heading fw-semibold mb-2">Skills</h4>
+                        <div class="user-profile__skills-list d-flex flex-wrap gap-2">
+                            {{ content.field_skills }}
+                        </div>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_current_job_position %}
+                        <div class="user-profile__education mb-4">
+                        <h4 class="user-profile__heading fw-semibold mb-2">Current Job Position:</h4>
+                        <p class="user-profile__text">{{ content.field_current_job_position }}</p>
+                        </div>
+                    {% endif %}
+
+                    {% if content.field_experience_summary %}
+                        <div class="user-profile__experience mb-4">
+                        <h4 class="user-profile__heading fw-semibold mb-2">Experience Summary</h4>
+                        <p class="user-profile__text text-muted">{{ content.field_experience_summary }}</p>
+                        </div>
+                    {% endif %}
+
+                    </div>
+
+                </div>
+                </div>
+            </div>
+            </div>
+  {% endif %}
+</article>

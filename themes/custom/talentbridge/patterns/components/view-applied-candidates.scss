@@ -1,0 +1,262 @@
+@use '../base' as base;
+@use '../base/mixins' as *;
+
+.view-applied-candidates {
+
+  ul {
+    padding-left: 0px;
+  }
+
+  .views-field {
+    &-title {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.4em;
+      font-family: 'Nunito Sans', sans-serif;
+      color: base.$color_black;
+      display: inline;
+
+      a {
+        color: base.$color_black;
+        text-decoration: none;
+
+
+      }
+    }
+
+    &-field-job-type {
+      display: inline-block !important;
+      font-size: 12px;
+      color: #fff;
+      background: #2c3e50 !important;
+      border-radius: 50px;
+      margin-left: 10px;
+      padding: 7px 18px;
+
+      .field-content {
+        display: inline;
+      }
+    }
+
+    &-field-skills {
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 7px;
+
+      .field-content {
+        ul {
+          display: flex;
+          padding-left: 0px;
+          gap: 7px;
+          flex-wrap: wrap;
+        }
+
+        li {
+          font-size: 12px;
+          color: base.$color_white;
+          background: #2c3e50 !important;
+          border-radius: 50px;
+          margin-left: 0px;
+          padding: 7px 18px;
+        }
+      }
+    }
+
+    &-field-experience-required,
+    &-field-location {
+      display: flex;
+      justify-content: flex-start;
+      gap: 16px;
+      font-size: 14px;
+      font-family: 'Nunito Sans', sans-serif;
+      margin: 0;
+      line-height: 24px;
+
+      .views-label {
+        font-weight: 400;
+      }
+
+      .field-content {
+        font-weight: 700;
+      }
+    }
+
+    &-link-flag {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+
+      .flag-apply {
+        a {
+          color: base.$color_white;
+          background-color: base.$secondary;
+        }
+      }
+    }
+  }
+
+  .applied-candidate-item {
+    position: relative;
+    padding-right: 35px !important;
+
+
+    .views-field {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 12px;
+      align-items: center;
+      margin: 7px 0px;
+
+      .views-label {
+        font-weight: 700;
+      }
+
+      .field--name-field-full-name {
+        font-size: 16px;
+        text-transform: uppercase;
+        line-height: 1.4;
+        font-weight: 700;
+        text-decoration: none;
+        color: base.$gunmetal;
+      }
+
+      .field--name-field-skills {
+        display: flex;
+        gap: 7px;
+
+        .field__item {
+          font-size: 12px;
+          color: base.$color_white;
+          text-transform: uppercase;
+          background: #2c3e50 !important;
+          border-radius: 50px;
+          margin-left: 0px;
+          padding: 7px 18px;
+        }
+      }
+    }
+  }
+  .views-exposed-form {
+    border: 1px solid base.$border-color;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: relative;
+    gap: 2%;
+
+    .form-item {
+      flex-basis: 100%;
+
+      @include breakpoint(xl) {
+        flex-basis: 48%;
+      }
+    }
+    
+    .form-element {
+      margin-top: 5px;
+      border: 1px solid base.$border-color;
+
+      &--type-text {
+        width: 100%;
+      }
+
+      &--type-select {
+        width: 100%;
+      }
+    }
+    .form-actions {
+      display: block;
+
+      .form-submit {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background-color: base.$primary;
+        color: base.$color_white;
+        font-family: "Open Sans", sans-serif;
+        font-weight: 300;
+
+        &:hover {
+        background-color: base.$Blue-3;
+        font-weight: 300;
+      }
+    }
+    }
+
+    .form-item-sort-by {
+      display: none;
+    }
+    .form-item-sort-order {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      width: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: flex-end;
+
+      .form-item__label {
+          font-size: 0px;
+
+          &::after {
+              content: "Filter By";
+              font-size: 12px;
+          }
+      }
+
+      #edit-sort-order ul {
+        display: flex;
+        gap: 15px;
+        flex-direction: row;
+        padding: 0px;
+
+        li a {
+            font-size: 12px;
+            text-decoration: none;
+            color: base.$dark_blue_8;
+        }
+      }
+    }
+  }
+}
+
+.view-subscription-details {
+  .views-table {
+    position: relative;
+    caption {
+      position: absolute;
+      top: -30px;
+      font-size: 24px;
+      font-weight: 700;;
+      font-style: normal;
+      font-family: 'NunitoSans', sans-serif;
+    }
+
+    thead {
+      tr th {
+        text-transform: uppercase;
+        font-weight: bold;
+        padding-left: 16px;
+      }
+    }
+
+    tbody {
+      tr td {
+        padding-left: 16px;
+
+        a {
+          text-decoration: none;
+          color: base.$color_black;
+        }
+      }
+    }
+  }
+}

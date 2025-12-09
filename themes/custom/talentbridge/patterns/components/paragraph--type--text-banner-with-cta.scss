@@ -1,0 +1,36 @@
+.paragraph--type--text-banner-with-cta {
+    .hero-section {
+        padding: 100px 0;
+        position: relative;
+
+        &_background {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: -1;
+            filter: brightness(0.75);
+            background-color: #a7a7a7;
+        }
+
+        &_title {
+            font-size: 38px;
+            font-family: 'Nunito Sans', sans-serif;
+            text-transform: uppercase;
+            color: #fff;
+            margin-bottom: 30px;
+        }
+
+        &_desc {
+            font-family: 'Nunito Sans', sans-serif;
+            margin: 0;
+            line-height: 24px;
+            font-weight: 400;
+            color: #9FA7BA;
+            font-size: 23px;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+        }
+    }
+}

@@ -1,6 +1,6 @@
 name: talentbridge07
 type: drupal10
-docroot: web/
+docroot: ./
 php_version: "8.3"
 webserver_type: nginx-fpm
 xdebug_enabled: false

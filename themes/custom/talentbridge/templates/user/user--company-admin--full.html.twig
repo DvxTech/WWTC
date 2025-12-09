@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * Default theme implementation to present all user data.
+ *
+ * This template is used when viewing a registered user's page,
+ * e.g., example.com/user/123. 123 being the user's ID.
+ *
+ * Available variables:
+ * - content: A list of content items. Use 'content' to print all content, or
+ *   print a subset such as 'content.field_example'. Fields attached to a user
+ *   such as 'user_picture' are available as 'content.user_picture'.
+ * - attributes: HTML attributes for the container element.
+ * - user: A Drupal User entity.
+ *
+ * @see template_preprocess_user()
+ *
+ * @ingroup themeable
+ */
+#}
+<article{{ attributes }}>
+  {% if content %}
+    <div class="my-5 user-profile">
+    <div class="row g-4">
+        <!-- Profile Picture -->
+        {% if content.user_picture.0 is not empty %}
+        <div class="col-md-3 text-center user-profile__picture free-size">
+        {{ content.user_picture }}
+        </div>
+        {% else %}
+            <div class="col-md-3 text-center user-profile__picture free-size">
+                <img src="/themes/custom/talentbridge/img/wwtc-logo.svg" alt="{{ content.field_full_name.0 }}">
+            </div>
+        {% endif %}
+
+        <!-- Profile Info -->
+        <div class="col-md-9 user-profile__info">
+          <h2 class="user-profile__name fw-bold mb-2">
+            {{ content.field_full_name }}
+          </h2>
+          <!-- Roles with Expiration -->
+          <div class="user-profile__roles">
+                {% for i in content.role_expire['#items']|keys %}
+                    <span class="badge bg-primary me-2">
+                    {{ content.role_expire['#items'][i] }} 
+                    </span>
+                {% endfor %}
+          </div>
+          <!-- Company Name & Description -->
+          {% if content.field_company_name %}
+            <p class="user-profile__company text-muted mb-3">
+            {{ content.field_company_name }}
+            </p>
+          {% endif %}
+          {% if content.field_company_description %}
+            <p class="user-profile__company text-muted mb-3">
+            {{ content.field_company_description }}
+            </p>
+          {% endif %}
+            <!-- Resume Download Limit -->
+          {% if content.field_resume_download_limit %}
+            <div class="user-profile__download-limit mt-3">
+                <h6 class="user-profile__label fw-semibold mb-1">Resume Download: </h6>
+                <p class="user-profile__value mb-0">{{ content.field_download_count.0 }} File Downloaded out of {{ content.field_resume_download_limit.0 }}.</p>
+            </div>
+          {% endif %}
+        </div>
+
+    </div>
+    </div>
+  {% endif %}
+</article>

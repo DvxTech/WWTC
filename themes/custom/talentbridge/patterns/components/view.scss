@@ -1,0 +1,34 @@
+.view {
+    .form-submit {
+        margin-top: 0px;
+    }
+    .views-field-link-flag {
+        position: relative;
+        .flag-bookmark {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            a {
+                font-size: 0px;
+                display: flex;
+
+                &:focus {
+                    border: none;
+                    outline: none;
+                }
+
+                &::after {
+                    content: " ";
+                    width: 20px;
+                    height: 20px;
+                    display: block;
+                    background-image: url('/themes/custom/talentbridge/img/bookmark-icon.png');
+                    background-size: contain;
+                }
+            }
+            &.action-unflag a::after {
+                background-image: url('/themes/custom/talentbridge/img/bookmark-fill-icon.png');
+            }
+        }
+    }
+}
